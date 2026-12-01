@@ -330,7 +330,30 @@ Comme chaque élément de "F" a soit 0 antécédent, soit 1 (ou plus) antécéde
 </p>
 <math><mimp> <mforall>z <min> F, (<mexists>! a <min> E, f(a) = z) <mor> <mnot>(<mexists> a <min> E, f(a) = z)</math>
 
-<h4 id="bijection_is_injection_and_surjection">1.1.1.1</h4>
+<h4 id="cantor_theorem">1.1.1.1</h4>
+<p>
+Démontrons le théorème de Cantor, stipulant qu'il n'existe pas de surjection entre un ensemble et son ensemble des parties.
+Pour cela, nous allons adapter avec une grande rigueur l'argument diagonal vu dans le cours principal.
+Considérons un ensemble "E", et une application quelconque "f" allant de "E" vers son ensemble des parties.
+</p>
+<math>f : E <mto> P(E)</math>
+<p>
+Prenons la partie "A" de "E" (qui appartient donc à l'ensemble des parties de "E") constituée de tous les éléments de "E" qui n'appartiennent pas à leur image par "f".
+</p>
+<math>A = {x <min> E, x <mnotin> f(x)}</math>
+<p>
+Ici, on peut voir que cet ensemble n'a pas d'antécédent par "f".
+En effet, considérons un élément "y" de "E", tel que l'image de "y" par "f" soit "A".
+Comme "y" appartient à "E", on peut énoncer ce fait sur "y" : soit il appartient à "A", soit il n'appartient pas à "A".
+Si il appartient à "A", il appartient à son image.
+Cependant, par définition de "A", aucun élément de "A" n'appartient à son image : "y" ne devrait donc pas appartenir à "A", ce qui est une contradiction.
+Si "y" n'appartient pas à "A", alors il n'appartient pas à son image.
+Cependant, par définition de "A", un élément de "E" qui n'appartient pas à son image appartient à "A" : "y" devrait donc appartenir à "A", ce qui est une contradiction.
+Dans tous les cas, si l'image de "y" est "A", il y a une contradiction : aucun élément de "E" ne peut avoir "A" comme image.
+Donc, pour toute application allant de "E" vers son ensemble des parties, il existe un élément de l'ensemble des parties qui n'a pas d'antécédent : aucune de ces applications n'est donc une surjection.
+</p>
+
+<h4 id="bijection_is_injection_and_surjection">1.1.1.2</h4>
 <p>
 Démontrons que une application mathématique où tous les éléments de l'ensemble de d'arrivée sont reliés à exactement 1 objet équivaut à dire que l'application est injective et surjective.
 Procédons par double-implication.
@@ -365,7 +388,7 @@ Nous avons la définition exacte du fait que, pour tout élément de "F", il exi
 Par double implication, on conclut donc que le fait qu'une application mathématique où tous les éléments de l'ensemble de d'arrivée sont reliés à exactement 1 objet équivaut à dire que l'application est injective et surjective.
 </p>
 
-<h4 id="bijection_composition_is_bijection">1.1.1.2</h4>
+<h4 id="bijection_composition_is_bijection">1.1.1.3</h4>
 <p>
 Prouvons qu'une composition de bijections donne une bijection.
 Définissons trois applications différentes.
@@ -392,7 +415,7 @@ Or, cela représente exactement la définition d'une bijection.
 Donc, "h" est aussi une bijection, de "E" vers "G".
 </p>
 
-<h4 id="bijection_composition_made_of_injective_surjective">1.1.1.3</h4>
+<h4 id="bijection_composition_made_of_injective_surjective">1.1.1.4</h4>
 <p>
 Prouvons que si une application bijective est une composition "g rond f", "f" est injective et "g" est surjective.
 Définissons trois application différentes.
@@ -426,7 +449,7 @@ En fait, nous avons mené ici un raisonnement par contraposée.
 Donc, pour que "h" soit une bijection, il faut forcément que "f" soit injective et "g" surjective.
 </p>
 
-<h4 id="application_reciprocal_is_unique">1.1.1.4</h4>
+<h4 id="application_reciprocal_is_unique">1.1.1.5</h4>
 <p>
 Démontrons que si une applciation admet un application réciproque, cette application réciproque est unique.
 Définissons trois applications :
@@ -460,7 +483,7 @@ Finalement, nous obtenons l'égalité voulue.
 </p>
 <math>h = g</math>
 
-<h4 id="application_reciprocal_is_bijection">1.1.1.5</h4>
+<h4 id="application_reciprocal_is_bijection">1.1.1.6</h4>
 <p>
 Démontrons que une application mathématique où tous les éléments de l'ensemble d'arrivée sont reliés à exactement 1 objet équivaut à dire que l'application admet une application réciproque.
 Procédons par double-implication.
@@ -509,7 +532,7 @@ Donc, si "f" admet une application réciproque, elle est bijective.
 
 
 
-<h4 id="disjoint_support_implies_commutativity">1.1.1.6</h4>
+<h4 id="disjoint_support_implies_commutativity">1.1.1.7</h4>
 <p>
 Démontrons que si deux permutations ont des supports disjoints, alors on peut les échanger autour du symbôle de composition et quand même obtenir le même résultat.
 Définissons deux permutations :
@@ -602,6 +625,241 @@ Cela équivaut exactement à la définition de l'injectivité de "successeur".
 </p>
 <math><mforall> m, n <min> <mnatural>, successeur(m) = successeur(n) <mimp> m = n</math>
 
+
+
+<h3>Les relations d'ordre sur les nombres entiers naturels</h3>
+
+<h4 id="natural_number_inferior_relation">1.2.1.0</h4>
+<p>
+Prouvons que la relation "inférieur ou égal" est une relation d'ordre totale sur l'ensemble des nombres entiers naturels, avec comme relation d'ordre stricte associé la relation "strictement inférieur".
+Rappelons la définition de cette relation :
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mequi> a <min> b <mor> a = b</math>
+<p>
+Ici, la réflexivité est immédiate (grâce au "OU a = b").
+</p>
+<math><mforall> a <min> <mnatural>, a = a <mimp> a <mltequal> a</math>
+<p>
+Pour l'antisymétrie, procédons par contraposée.
+Rappelons déjà ce que représente l'antisymétrie pour une relation "#" sur un ensemble "E" :
+</p>
+<math><mforall> a, b <min> E, a # b <mand> b # a <mimp> a = b</math></br>
+<p>
+Considérons deux nombres entiers naturels "a" et "b" distincts.
+Dans ce cas, "a est inclus dans b ET b est inclus dans a" est faux (pour être précis, au moins un des deux est faux), ce qui équivaut à dire que "a" n'est pas inclus dans "b" ou "b" n'est pas inclus dans "a".
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mnotequal> b <mimp> <mnot>(a <mincluded> b <mand> b <mincluded> a) <mimp> <mnot>(a <mincluded> b) <mor> <mnot>(b <mincluded> a)</math></br>
+<p>
+On en déduit donc que "a" n'appartient pas à "b" ou que "b" n'appartient pas à "a" (par un résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="#successor_is_injective">juste ici</a>).
+</p>
+<math><mforall> a, b <min> <mnatural>, <mnot>(a <mincluded> b) <mor> <mnot>(b <mincluded> a) <mimp> <mnot>(a <min> b) <mor> <mnot>(b <min> a)</math></br>
+<p>
+Dans ce cas, "a &ltequal; b ET b &ltequal; a" est obligatoirement faux : le fait que "a" et "b" soient distincts implique que "a &ltequal; b ET b &ltequal; a" est faux.
+Par contraposée, si "a &ltequal; b ET b &ltequal; a" est vrai, alors "a" est forcément égal à "b".
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mand> b <mltequal> a <mimp> a = b</math></br>
+<p>
+Pour la transitivité, nous devons étudier quelques cas précis.
+Rappelons déjà ce que représente la transitivité pour une relation "#" sur un ensemble "E" :
+</p>
+<math><mforall> a, b, c <min> E, a # b <mand> b # c <mimp> a # c</math></br>
+<p>
+Imaginons 3 nombres entiers naturels "a", "b" et "c".
+Un premier cas exotique est le cas "a = c", qui est vrai par réflexivité.
+Si "a = b", on peut voir que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" en remplaçant "b" par "a" dans la deuxième partie du "ET".
+Si "a" est différent de "b" et que "b = c", on peut voir que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" en remplaçant "b" par "c" dans la première partie du "ET".
+Dans tous les autres cas (les 3 nombres différents), le fait que "b" appartient à "c" implique que "b" est inclus dans "c" (résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="demo#successor_is_injective">juste ici</a>), et comme "a" appartient à "b", "a" appartient aussi à "c", prouvant que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" (et même, comme tous les nombres sont distincts, que "a &lt; b ET b &lt; c" implique "a &lt; c").
+</p>
+<math><mforall> a, b, c <min> E, a <mnotequal> b <mand> a <mnotequal> c <mand> b <mnotequal> c <mand> a # b <mand> b # c <mimp> a # c <mimp> a <min> b <mand> b <min> c <mimp> b <mincluded> c <mimp> a <min> c <min> a <mltequal> c</math></br>
+<p>
+La relation est réflexive, antisymétrique et transitive : c'est une relation d'ordre.
+</p>
+<p>
+De plus, prouvons qu'elle est totale.
+Premièrement, prenons un nombre entier naturel quelconque.
+Il y a deux possibilités pour ce nombre : il est soit égal à 0 (et donc, à l'ensemble vide), soit pas égal à 0 (et donc, différent de l'ensemble vide).
+Si ce nombre est différent de l'ensemble vide, par construction de l'ensemble des nombres entiers naturels (où l'on prend le "dernier" et l'on construit le prochain en faisant l'union du singleton du dernier nombre et du dernier nombre lui même), si 0 appartient ou est égal au dernier nomber, il appartiendra aussi au prochain nombre.
+Comme le premier élément est égal à 0, il va se répendre dans tout l'ensemble, et pour chaque nombre entier naturel, il sera égal à 0 ou 0 lui appartiendra.
+</p>
+<math><mforall> a <min> <mnatural>, a = 0 <mor> 0 <min> a</math>
+<p>
+Maintenant, posons une proposition "P(b)" avec "b" un nombre entier naturel tel que "P(b)" soit "pour tout nombre entier naturel "c", le fait que "c" appartienne à "b" implique que "b" soit le successeur de "c", ou que le successeur de "c" appartienne à "b"".
+Si "b = 0", "b" est l'ensemble vide, il n'existe donc pas de "c" qui puisse invalider l'hypothèse : elle est vraie par vacuité, et "P(0)" est vrai.
+Prenons maintenant un nombre "e" tel que "P(e)" soit vrai.
+</p>
+<math><mforall> c <min> <mnatural>, c <min> e <mimp> e = successeur(c) <mor> successeur(c) <min> e</math>
+<p>
+Considérons un nombre entier naturel "f" tel que "f" appartienne au successeur de "e".
+Si "e = f", comme la fonction successeur est injective, on peut en obtenir une proposition équivalente : "successeur(e) = successeur(f)".
+</p>
+<math>f <min> successeur(e) <mimp> (e = f <mimp> successeur(e) = successeur(f))</math>
+<p>
+Cependant, si "e" n'est pas égal à "f", alors "f" appartient à "e", et donc soit "e = successeur(f)", soit "successeur(f)" appartient à "e".
+Si "e = successeur(f)", alors par construction de la fonction successeur, "successeur(f)" appartient à "successeur(e)".
+Si "successeur(f)" appartient à "e", alors par construction de la fonction successeur, "successeur(f)" appartient à "successeur(e)".
+</p>
+<math>f <min> successeur(e) <mimp> (e <mnotequal> f <mimp> successeur(f) <min> successeur(e))</math>
+<p>
+Dans tous les cas, si "f" appartient au successeur de "e", on a soit "successeur(e) = successeur(f)", soit "successeur(f)" appartient à "successeur(e)".
+</p>
+<math>f <min> successeur(e) <mimp> (successeur(e) = successeur(f) <mor> successeur(f) <min> successeur(e))</math>
+<p>
+Nous retrouvons exactement "P(successeur(e))".
+Donc, si "P(e)" est vrai, "P(successeur(e))" l'est aussi.
+Comme "P(0)" est vrai, "P(b)" est vraie pour tout "b" un nombre entier naturel.
+</p>
+<p>
+Maintenant, posons une nouvelle proposition "Q(g)" avec "g" un nombre entier naturel tel que "Q(g)" soit "pour tout nombre entier naturel "h", "h" appartient à "g", ou "g" appartient à "h", ou "g = h"".
+Si "g = 0", on sait que pour tout nombre entier naturel, "g" est égal à ce nombre (le cas "0") ou "g" appartient à ce nombre (les autres cas) : l'un des trois cas est vérifié, et "Q(0)" est vrai.
+Prenons maintenant un nombre "i" tel que "Q(i)" soit vrai.
+</p>
+<math><mforall> h <min> <mnatural>, h <min> i <mor> i <min> h <mor> h = i</math>
+<p>
+Si "h" appartient à "i" ou si "h = i", alors par construction de la fonction successeur, "h" appartiendra à "successeur(i)".
+Si "i" appartient à "h", alors on peut invoquer la proposition "P(h)" (qui est vrai) : pour tout nombre entier naturel "c", le fait que "c" appartienne à "b" implique que "b" soit le successeur de "c" ou que le successeur de "c" appartienne à "b".
+Comme "h" et "i" sont des nombres entiers naturels, on peut utiliser "i" à la place de "c" et "h" à la place de "b".
+Dans le premier cas, "h = successeur(i)".
+Dans le deuxième cas, "successeur(i)" appartient à "h".
+</p>
+<math><mforall> h <min> <mnatural>, h <min> successeur(i) <mor> successeur(i) <min> h <mor> h = successeur(i)</math>
+<p>
+Nous retrouvons exactement "Q(successeur(i))".
+Donc, "Q(i)" implique "Q(successeur(i))".
+Comme "Q(0)" est vrai, "Q(b)" est vraie pour tout "b" un nombre entier naturel.
+Pour rappel, dire que "a appartient à b" équivaut à dire que "a est strictement inférieur à b" : on peut donc démontrer la totalité de la relation "inférieur ou égal".
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mlt> b <mor> a = b <mor> b <mlt> a <mimp> a <mltequal> b <mor> b <mltequal> a</math>
+<p>
+Remarque intéressante : on peut prouver que dans la première proposition avant l'implication, seulement une seule proposition dans le "OU" peut être vraie en même temps.
+Pour commencer, montrons un petit lemme.
+Posons une proposition "R(j)" disant "j n'appartient pas à j".
+Si "j = 0", il est évident que "0" (l'ensemble vide) ne contient pas d'élément : il ne peut pas s'appartenir à lui-même, rendant "R(0)" vrai.
+Considérons un nombre entier naturel "k" tel que "R(k)" soit vrai.
+</p>
+<math>k <mnotin> k</math>
+<p>
+Supposons que "successeur(k)" appartienne à "successeur(k)".
+Dans ce cas, "successeur(k)" est égal à un élément quelconque de "successeur(k)".
+Si "successeur(k)" est égal à "k", comme "k" appartient à "successeur(k)" (par construction de l'application successeur), on peut substituer "successeur(k)" par "k", et on aurait "k" appartient à "k", ce qui est une contradiction (car "R(k)" est vrai).
+Si "successeur(k)" n'est pas égal à "k", il appartient donc à "k", et est donc inclus dans "k" (par un résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="#successor_is_injective">juste ici</a>).
+Cependant, "k" appartient à "successeur(k)", et donc "k" doit appartenir à "k", ce qui est une contradiction (car "R(k)" est vrai).
+Donc, si "R(k)" est vrai, la négation de "R(successeur(k))" mène toujours à une contradiction : "R(successeur(k))" est forcément vrai.
+</p>
+<math>successeur(k) <mnotin> successeur(k)</math>
+<p>
+Donc, si "R(k)" est vrai, "R(successeur(k))" l'est aussi.
+Comme "R(0)" est vrai, "R(j)" est vraie pour tout "j" un nombre entier naturel.
+</p>
+<math><mforall> a <min> <mnatural>, a <mnotin> a</math>
+<p>
+Dans ce cas, si "a appartient à b", le fait que "a = b" implique que "b appartient à a", et donc que "a appartient à a", ce qui est absurde (selon la proposition "R(a)").
+À l'inverse, si "b appartient à a", le fait que "a = b" est aussi absurde (selon le même raisonnement).
+De plus, si "a = b", le fait que "a appartient à b" ou que "b appartient à a" est absurde.
+Finalement, si "a appartient à b", le fait que "b appartient à a" implique que "a" est inclus dans "b" et que "b" est inclus dans "a", et donc (par double inclusion) que "a = b", ce qui rend le tout absurde.
+Comme "a appartient à b" équivaut à dire que "a est strictement inférieur à b", alors on retouver que soit "a est strictement inférieur à b", soit "b est strictement inférieur à a", soit "a = b", mais jamais deux d'entre eux en même temps.
+</p>
+<p>
+Avec tout cela, nous pouvons aussi dire que la relation "strictement inférieur" est antisymétrique et transitive.
+De plus, pour tout nombre entier naturel "a", "a" n'appartient pas à "a", alors la relation "strictement inférieur" est antiréflexive.
+On en conclut donc que la relation "strictement inférieur" (qui est donc la relation "(inférieur OU égal) ET pas égal") est bien l'ordre strict associé à la relation "inférieur ou égal".
+</p>
+
+<h4 id="natural_number_inferior_successor_stability">1.2.0.1</h4>
+<p>
+Prouvons que, pour tout nombre entier naturel "m" et "n", le fait que "m" est inférieur ou égal à "n" équivaut à dire que "successeur(m)" est inférieur ou égal à "successeur(n)".
+Pour rappel, si "m" est inférieur ou égal à "n", "m" est soit égal à "n", soit strictement inférieur à "n".
+</p>
+<math>m = n <mor> m <mlt> n</math>
+<p>
+Procédons par double implication.
+Commençons par démontrer que "m" inférieur ou égal à "n" implique "successeur(m)" inférieur ou égal à "successeur(n)".
+Si "m = n" :
+</p>
+<math>m = n <mequi> successeur(m) = successeur(n) <mimp> successeur(m) <mltequal> successeur(n)</math>
+<p>
+Si "m" est différent de "n", alors "m" est strictement inférieur à "n".
+Dans ce cas, "m" appartient à "n".
+</p>
+<math>m <mlt> n <mequi> m <min> n</math>
+<p>
+Nous savons donc que soit "n = successeur(m)", soit "successeur(m)" appartient à "n" (selon un résultat démontré en parallèle de la relation d'ordre totale "inférieur ou égal", <a href="#natural_number_inferior_relation">juste ici</a>).
+</p>
+<math>m <min> n <mimp> n = successeur(m) <mor> successeur(m) <min> n</math>
+<p>
+Si "n = successeur(m)", ça veut dire que "successeur(n) = successeur(successeur(m))", et comme "successeur(m)" appartient à "successeur(successeur(m))", cela implique que "successeur(m)" appartient à "successeur(n)" (ce qui implique que "successeur(m)" est strictement inférieur à "successeur(n)", et donc que "successeur(m)" est inférieur ou égal à "successeur(n)").
+</p>
+<math>n = successeur(m) <mimp> successeur(n) = successeur(successeur(m)) <mimp> successeur(m) <min> successeur(n) <mimp> successeur(m) <mlt> successeur(n) <mimp> successeur(m) <mltequal> successeur(n)</math>
+<p>
+Si "successeur(m)" appartient à "n", alors "successeur(m)" appartient aussi à "successeur(n)", ce qui implique que "successeur(m)" est strictement inférieur à "successeur(n)", et donc que "successeur(m)" est inférieur ou égal à "successeur(n)".
+</p>
+<math>successeur(m) <min> n <mimp> successeur(m) <min> successeur(n) <mimp> successeur(m) <mlt> successeur(n) <mimp> successeur(m) <mltequal> successeur(n)</math>
+<p>
+Dans tous les cas possibles, le fait que "m" soit inférieur ou égal à "n" implique que "successeur(m)" est inférieur ou égal à "successeur(n)" : cette implication est démontrée.
+Démontrons l'autre sens de l'implication ("successeur(m)" inférieur ou égal à "successeur(n)" implique "m" inférieur ou égal à "n").
+Si "successeur(m) = successeur(n)", on utilise l'exact même raisonnement que pour "m = n".
+</p>
+<math>successeur(m) = successeur(n) <mequi> m = n <mimp> m <mltequal> n</math>
+<p>
+Si "successeur(m)" est différent de "successeur(n)", alors "successeur(m)" est strictement inférieur à "successeur(n)".
+Dans ce cas, il y a deux cas possibles (par construction de l'application successeur) : soit "successeur(m) = n", soit "successeur(m)" appartient à "n".
+Si "successeur(m) = n", comme "m" appartient à "successeur(m)", cela implique que "m" appartient à "n", et donc que "m" est strictement inférieur à "n", et donc que "m" est inférieur ou égal à "n".
+</p>
+<math>successeur(m) = n <mimp> m <min> n <mimp> m <mlt> n</math>
+<p>
+Si "successeur(m)" appartient à "n", "successeur(m)" est inclus dans "n" (par un résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="#successor_is_injective">juste ici</a>).
+Comme "m" appartient à "successeur(m)", cela implique que "m" appartient à "n", et donc que "m" est strictement inférieur à "n", et donc que "m" est inférieur ou égal à "n".
+</p>
+<math>successeur(m) <min> n <mimp> successeur(m) <mincluded> n <mimp> m <min> n <mimp> m <mlt> n</math>
+<p>
+Dans tous les cas possibles, le fait que "successeur(m)" soit inférieur ou égal à "successeur(n)" implique que "m" est inférieur ou égal à "n" : cette implication est démontrée.
+Les deux implications sont démontrées : par double implication, le fait que "m" est inférieur ou égal à "n" équivaut à dire que "successeur(m)" est inférieur ou égal à "successeur(n)".
+</p>
+
+<h4 id="natural_number_injection_implies_inferior">1.2.0.2</h4>
+<p>
+Démontrons que le fait qu'il existe une injection entre deux nombres entiers naturels implique que le premier nombre est inférieur ou égal au second.
+Procédons par récurrence.
+Posons "P(m)" la proposition "pour tout nombre entier naturel n, le fait qu'il existe une injection entre m et n implique que m est inférieur ou égal à n".
+</p>
+<p>
+Vérifions le cas où "m = 0".
+Ici, pour tout nombre entier naturel "n", nous savons qu'il existe une application allant de "0" à "n" et étant une injection : l'application vide.
+De plus, nous savons que "n" est soit égal à "0", soit "0" appartient à "n" (par un résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="#successor_is_injective">juste ici</a>).
+Cela implique donc que pour tout "n", "0" est inférieur ou égal à "n".
+Comme pour tout "n", il existe une injection de "0" vers "n" et "0" est inférieur ou égal à "n", alors l'implication "il existe une injection entre "0" et "n" implique que "0" est inférieur ou égal à "n"" est vérifiée.
+</p>
+<p>
+Considérons un nombre entier naturel "i" tel que "P(i)" soit vrai.
+Posons un nombre entier naturel "j" tel qu'il existe une injection "f" allant de "successeur(i)" vers "j".
+Ici, on sait qu'il existe un élément dans "successeur(i)" (qui est "i"), il existe donc au moins un élément dans "j", et "j" est donc différent de "0".
+Appelons cet élément "k", où nous savons que "successeur(k) = j".
+</p>
+<math>successeur(k) = j</math>
+<p>
+Ici, "i" appartient à "successeur(i)" : "i" a donc une image par "f".
+On va ici définir une bijection "b" allant de "j" vers "j" qui ne modifie aucun élément, sauf "f(i)" et "k" (que nous allons donc permuter).
+</p>
+<math>b : j <mto> j</math></br>
+<math><mforall> a <min> j, (a = f(i) <mimp> b(a) = k) <mand> (a = k <mimp> b(a) = f(i)) <mand> (a <mnotequal> f(i) <mand> a <mnotequal> k <mimp> b(a) = a)</math>
+<p>
+Considérons une nouvelle application "c" allant de "successeur(i)" vers "j", représentant la composée de "f" par "b" ("c" étant donc une injection).
+</p>
+<math>c : successeur(i) <mto> j, c = b <mcomp> f</math></br>
+<p>
+Prenons un élément "l" appartenant à "i" : il appartient aussi à "successeur(i)", et a donc une image par "c".
+Or, comme "i" ne s'appartient pas à lui-même (selon un résultat démontré en parallèle de la relation d'ordre totale "inférieur ou égal", <a href="#natural_number_inferior_relation">juste ici</a>)., "i" et "l" sont forcément différents, et donc "c(i)" et "c(l)" aussi (par injectivité de "c").
+Cependant, comme on passe "f" à la bijection "b", "c(i)" est égal à "k", donc "c(l)" n'est pas égal à "k", ce qui veut dire qu'il appartient à "k" (par construction de la fonction successeur).
+Si on restreint "c" par "i" seulement, on obtient une application allant de "i" vers "j", étant toujours une injection.
+Cependant ici, "k" n'a pas d'antécédent dans la restriction de "c" par "i" (car "i" n'appartient pas à "i", et que "c(i) = k"), on peut donc restreindre l'ensemble d'arrivée à "k" seulement.
+Comme "P(i)" est vrai, le fait que cette injection existe implique que "i" est inférieur ou égal à "k".
+Comme le fait que "i" est inférieur ou égal à "k" équivaut à dire que "successeur(i)" est inférieur ou égal à "successeur(k)" (qui est égal à "j"), on a le résultat attendu.
+Ce résultat est exactement égal à "P(successeur(i))" : "P(i)" implique "P(successeur(i))".
+</p>
+<math>P(i) <mimp> P(successeur(i))</math>
+<p>
+Ici, "P(0)" est vrai et "P(i)" implique "P(successeur(i))" : "P(n)" est vrai pour tout nombre entier naturel "n".
+Donc, le fait qu'il existe une injection entre deux nombres entiers naturels implique que le premier est inférieur ou égal au second.
+</p>
 
 
 
@@ -1112,38 +1370,14 @@ Donc, par transitivité de l'équivalence :
 </p>
 <math><mforall>a, b <min> N, a <mgtequal> b <mequi> a - b <min> N</math>
 
-<h3>Les relations d'ordre</h3>
 
-<h4>1.2.5.0</h4>
-<p>
-Prouvons que, dans l'ensemble des nombres entiers naturels, la relation "supérieur ou égale" est une relation d'ordre.
-Rappelons la définition de cette relation :
-</p>
-<math><mforall> a, b <min> N, a <mgtequal> b <mequi> <mexists> c <min> N, a = b + c</math>
-<p>
-Vérifions si cette relation est réflexive.
-</p>
-<math><mforall> a <min> N, a <mgtequal> a <mequi> <mexists> c <min> N, a = a + c <mequi> a = a</math>
-<p>
-Ici, dire que "a" est supérieur ou égal à "a" est équivalent à dire que "a = a", ce qui est toujours vrai.
-Donc, la relation est réflexive.
-Vérifions si cette relation est antisymétrique.
-</p>
-<math><mforall> a <min> N, a <mgtequal> b <mand> b <mgtequal> a <mequi> <mexists> c, d <min> N, [a = b + c <mand> b = a + c] <mimp> [a = a + (a + c) = a + 2 * c <mequi> 2 * c = 0 <mequi> c = 0] <mimp> a = b</math>
-<p>
-Ici, supposer que "a est supérieur ou égal à b et b est supérieur ou égal à b" implique que "a = b".
-Donc, la relation est antisymétrique.
-Finalement, vérifions si cette relation est transitive.
-</p>
-<math><mforall> a, b, c <min> N, a <mgtequal> b <mand> b <mgtequal> c <mequi> <mexists> d, e <min> N, [a = b + d <mand> b = c + e] <mimp> [a = c + e + d <mequi> <mexists> f <min> N, f = e + d, a = c + f] <mimp> a <mgtequal> c</math>
-<p>
-Si "a est supérieur ou égal à b et b est supérieur ou égal à c", alors "a est supérieur ou égal à c".
-Donc, la relation est transitive.
-Cette relation est donc réflexive, antisymétrique et transitive : elle est une relation d'ordre.
-</p>
-<p>
-En modifiant stratégiquement les "supérieur ou égal" en "inférieur ou égal" et les "a" en "b", alors vous pouvez faire l'exact même démonstration avec la relation "inférieur ou égal".
-</p>
+
+
+
+
+
+
+<h3>Les relations d'ordre</h3>
 
 <h4>1.2.5.1</h4>
 <p>

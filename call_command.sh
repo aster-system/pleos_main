@@ -1,0 +1,1 @@
+./bin/Release/pleos_main.exe -f "command.txt"

@@ -733,7 +733,7 @@ Dans le cas où l'intervalle "C" représente l'ensemble des éléments qui succ�
 <math>C = {x <min> E | c ~ x <mand> x ~ d}</math>
 <p>
 Ce genre d'intervalles sont nommés des intervalles fermés.
-Il est aussi possible de faire des types d'intervalles utilisant l'ordre stricte de la relation d'ordre (ce qui est très utile dans beaucoup de domaines mathématiques).
+Il est aussi possible de faire des types d'intervalles utilisant l'ordre strict de la relation d'ordre (ce qui est très utile dans beaucoup de domaines mathématiques).
 Dans ce cas, on parle d'intervalles ouverts.
 Si l'on note "#" la relation d'ordre stricte associée à "~", on note :
 </p>
@@ -2827,6 +2827,7 @@ De plus, elle ne peut pas être l'image du deuxième élément de "E" dans les e
 C'est la même chose pour le troisième, quatrième, cinquième... autant de fois que nécessaire, jusqu'à avoir parcouru tout "E" (qu'il soit fini ou infini) : <span class="important">cette partie n'a pas d'antécédent par l'application</span>.
 Bien évidemment, cet argument fonctionne avec tous les types d'ensembles, et toutes les applications entre ces ensembles et leur ensemble des parties (bien qu'il soit infiniment plus simple de le visualiser sur un ensemble fini).
 Petite remarque : grâce à la construction de notre tableau, dire que l'image du premier élément de "E" dans les entrées contient le premier élément de "E" équivaut à dire que le premier élément de "E" appartient à son image (et c'est la même chose pour tous les éléments de "E").
+Il peut aussi être utilisé avec des résultats bien plus exotiques, mais trop compliqués pour être abordées aussi tôt.
 Donc, la diagonale représente l'ensemble des éléments de "E" qui appartiennent à leur image, <span class="important">et la partie que nous venons de construire (n'ayant donc pas d'antécédent) est l'ensemble des éléments de "E" qui n'appartiennent pas à leur image</span>.
 Tout ce que nous venons de dire est intuitif, mais c'est avec cette idée précise que l'on pourra démontrer rigoureusement le théorème de Cantor (<a href="demo#cantor_theorem">démonstration présente ici</a>).
 Cette fameuse partie s'écrit donc :

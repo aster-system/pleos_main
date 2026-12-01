@@ -8,33 +8,30 @@
 
 
 
-<h2>L'arithmétique élémentaire</h2>
+<h2>Définir les nombres</h2>
 
-<h3>Qu'est ce qu'est l'arithmétique ?</h3>
+
+
+
+
+
+<h3>Un concept simple, et très complexe</h3>
 <p>
-Souvent, quand vous demandez à quelqu'un sa définition des mathématiques, il est fort probable que sa définition ne soit pas celle des mathématiques générales... mais celle de l'arithmétique.
-En effet, <span class="important"><definition name="arithmetic"></span>.
+Souvent, quand vous demandez à quelqu'un ce que le mot "mathématique" lui fait penser, cette personne répondra le concept de "nombre".
+En effet, <span class="important">les nombres sont l'une des premières formes de savoir que les humains ont cherchés à étudier, plusieurs milliers d'années avant notre ère</span>.
+Il est aussi assez évident que notre monde moderne tourne autour de ce concept.
 Bien que cette partie n'est peut être pas la plus importante en mathématiques abstraites, il me semblait important de l'ajouter au premier cours, pour directement faire le lien "logique - nombres".
 De plus, elle permet de nous donner un premier objet défini "dans le marbre" pour présenter des concepts plus complexes, qui auront besoin d'une très grande rigueur.
 </p>
 <p>
-Comme pour la théorie des ensembles, l'arithmétique a subit de nombreux remaniement pendant son histoire.
-Historiquement, <span class="important">on retrouve des choses semblant ressembler à de l'arithmétique sur des pierres babyloniennes de plus datant d'environ 1800 avec J.C. (avec la pierre "Plimpton 322"), et on retrouve déjà des traces d'études précises des nombres 1000 ans avant J.C., via les phéniciens</span>.
-Plus récemment (dernier millénaire avec J.C.), les grecs se sont aussi emparés de l'affaire, avec de très grands noms : <scientist name="diophantus" type="presentation">, <scientist name="archimedian" type="presentation">, <scientist name="euclid" type="presentation">...
-L'évolution de cette discipline a en suite parcouru les siècle, avec les chinois (comme <scientist name="sunzi" type="presentation">), les indiens (comme <scientist name="aryabhata" type="presentation">), les perses (comme <scientist name="khayyam" type="presentation">), les arabes (comme <scientist name="kamil" type="presentation">)...
-Bien évidemment, cette liste est non-exhaustive : pourrait citer une quantité absurdes d'autres mathématiciens ayant contribué à cette discipline.
-Malgré toutes ces avancés aux 4 coins du monde, les résultats les plus connus aujourd'hui sont les résultats formulés par les occidentaux à partir du XVIIème siècle.
-On peut citer quelques noms célèbres : comme <scientist name="viete" type="presentation">, <scientist name="fermat" type="presentation">, <scientist name="bezout" type="presentation">...
-Plus le temps passait, plus les théorèmes devinez compliqué et abstrait, et plus la discipline s'émancipée.
-Bien que le concept de nombre puisse sembler simple, <span class="important">il existe encore beaucoup de problèmes modernes les concernant</span>.
-Par exemple, on problème résolu de ce type dont la résolution à fait beaucoup de bruit est le dernier théorème de Fermat (aussi nommé théorème de Fermat-Wiles), énoncé par Fermat en 1638, démontré par (entre autres) <scientist name="wiles" type="presentation"> en 1994, après plus de 350 ans de développement de la discipline.
-Cette discipline a donc accompagné les mathématiques pendant quasiment toute leur histoire.
+Dans ce qui va suivre, (et jusqu'à la partie traitant de l'arithmétique élémentaire), nous allons mélanger logique pure et nombres, et nous allons voir comment correctement définir le concept de "nombre", de manière à disposer de toute la rigueur nécessaire aux mathématiques modernes.
+Cependant, il y a quelque chose d'assez important à dire : <span class="important">une grande partie des résultats que nous allons voir sont extrêmement simples, et les démontrer peut sembler totalement inutile</span>.
+Néanmoins, <span class="important">la rigueur mathématique moderne nous oblige à démontrer des choses, même si elles semblent évidentes au premier abord</span>.
+Pour cela, une grande partie de ces prochains paragraphes peuvent paraître inutilement compliqués, mais nécessaire pour avoir une rigueur impeccable.
+Soyons cependant honnête : l'évidence apparente des résultats qui vont suivre peuvent faire qu'une grande partie (pas tout, mais une grande partie) de ce que l'on va dire ici ne va pas intéresser grand monde.
+De plus, le fait qu'une personne l'est déjà démontré dans l'histoire de manière (pour l'instant) incontestée peut rendre tout cela encore plus inutile.
+<span class="important">Voyez donc tout ce qui va suivre comme une curiosité, de comment construire l'infiniment simple avec de la logique pure</span>.
 </p>
-
-
-
-
-
 
 <h3>Axiomatiquement définir les nombres entiers naturels</h3>
 <p>
@@ -109,9 +106,9 @@ D'un point de vue vocabulaire, il est parfaitement évident que le successeur de
 
 <circle name=type_number() x=-10 y=0 radius_x=3/2 radius_y=4>
 <text name=type_number() content="0" x=-10 y=5/2></text>
-<text name=type_number() content="1" x=-10 y=1></text>
-<text name=type_number() content="2" x=-10 y=-1/2></text>
-<text name=type_number() content="3" x=-10 y=-3/2></text>
+<text name=type_number() content="1" x=-10 y=-5/2+15/4></text>
+<text name=type_number() content="2" x=-10 y=-5/2+5/2></text>
+<text name=type_number() content="3" x=-10 y=-5/2+5/4></text>
 <text name=type_number() content="..." x=-10 y=-5/2></text>
 
 <text name=type_number() font_size_in_scale=3/2 content="=" x=-7 y=-1/6></text>
@@ -156,6 +153,82 @@ Dans ce cas, <span class="important">il existe une application réciproque à ce
 </p>
 <math>predecesseur : <mnatural>* <mto> <mnatural></math></br>
 <math><mforall> m <min> <mnatural>*, <mforall> n <min> <mnatural>, m = successeur(n) <mequi> predecesseur(m) = n</math>
+
+
+
+<p>
+Avec tout ça, nous pouvons définir une relation d'ordre précise (et très simple) dans l'ensemble des nombres entiers naturels : inférieur ou égal.
+Intuitivement parlant, <span class="important"><definition name="natural_number-lower"></span>.
+En effet, on dit d'un nombre "a" qu'il est inférieur (ou plus petit) qu'un nombre "b" si "b" représente une plus grande quantité que "b".
+D'un point de vue mathématique, si on exclu la possibilité que "a = b", on dit que "a" est strictement inférieur à "b", et on le note avec un petit chapeau pointant vers la gauche : "a &lt; b".
+On peut le représenter via un simple dessin :
+</p>
+<graphic>
+<background_color white>
+<base draw=0>
+<text x=-5/2 y=3+1/4 font_size_in_scale=3/2>3</text>
+<circle x=-5/2 y=-1 radius_x=3/2 radius_y=3 border_width=5 border_color=black>
+<circle x=-5/2 y=1 radius=1/4 border_width=0 color=black>
+<circle x=-5/2 y=-1 radius=1/4 border_width=0 color=black>
+<circle x=-5/2 y=-3 radius=1/4 border_width=0 color=black>
+
+<text x=0 y=3+1/4 font_size_in_scale=3/2>&lt;</text>
+<text x=0 y=-1+1/8 font_size_in_scale=3/2>&lt;</text>
+
+<text x=5/2 y=3+1/4 font_size_in_scale=3/2>4</text>
+<circle x=5/2 y=-1 radius_x=3/2 radius_y=3 border_width=5 border_color=black>
+<circle x=5/2 y=1 radius=1/4 border_width=0 color=black>
+<circle x=5/2 y=-1/3 radius=1/4 border_width=0 color=black>
+<circle x=5/2 y=-5/3 radius=1/4 border_width=0 color=black>
+<circle x=5/2 y=-3 radius=1/4 border_width=0 color=black>
+</graphic>
+<p>
+Cette définition manque terriblement de rigueur.
+Cependant, notre définition des nombres entiers naturels donne une façon très simple de définir cette relation.
+En effet, pour rappel, un nombre entier naturel contient tous les nombres entiers naturels "avant" lui (et donc, tous les nombres entiers naturels strictement inférieurs à lui).
+Donc, <span class="important">dire qu'un nombre entier naturel "a" est strictement inférieur à un nombre entier naturel "b" équivaut à dire que "a" appartient à "b"</span>.
+La notation est la même que celle de "strictement inférieur", où l'on rajoute une barre sous le chapeau.
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mlt> b <mequi> a <min> b</math></br>
+<math>4 <mlt> 8</math>
+<p>
+On peut aussi modifier un peu cette définition, avec la relation "inférieur ou égal".
+En effet, <span class="important">un nombre entier naturel "a" est inférieur ou égal à un nombre entier naturel "b" si il est soit inférieur, soit égal à "b"</span>.
+On peut facilement vérifier que cette propriété permet de définir une relation binaire sur l'ensemble des nombres entiers naturels (pour toute pair de nombre entier naturel, on peut savoir si l'un est inférieur ou égal à l'autre).
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mequi> a <mlt> b <mor> a = b</math>
+<p>
+Ici, <span class="important">on peut facilement démontrer que cette relation "inférieur ou égal" est une relation d'ordre totale</span>.
+On peut en déduire directement que la relation "strictement inférieur" est sa relation d'ordre stricte.
+Toutes les démonstrations nécessaire sont <a href="demo#natural_number_inferior_relation">présentes ici</a> (attention, elles sont très longues et demandent beaucoup de lemmes intermédiaires).
+On peut aussi remarquer que dire qu'une nombre "a" est inférieur ou égal à un nombre "b" équivaut à dire qu'utiliser plusieurs fois l'application "successeur" sur "a" et ses images successives va finir par nous amener à "b".
+L'ensemble des nombres entiers naturels muni de cette relation est donc un ensemble ordonné.
+D'ailleurs, <span class="important">cette relation d'ordre est (et de loin) la relation la plus utilisée avec des nombres entiers naturels, c'est pour cela qu'on l'appelle généralement "ordre usuel"</span>.
+</p>
+<math>(<mnatural>, <mltequal>)</math>
+<p>
+Parmi toutes les propriétés intéressantes de cette relation, l'une d'elle se rapproche énormément de l'injectivité, mais avec cette relation.
+En effet, <span class="important">pour tout couple de nombre entier naturel "a" et "b", le fait que "a" soit inférieur ou égal à "b" équivaut à dire que "a" est inférieur ou égal à "b"</span>.
+Bien qu'assez évidente, cette propriété demande d'être démontrée, et c'est fait <a href="demo#natural_number_inferior_successor_stability">juste ici</a>.
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mequi> successeur(a) <mltequal> successeur(b)</math>
+<p>
+Il existe une autre propriété de cette forme, avec les applications.
+En effet, <span class="important">pour tout couple de nombre entier naturel "a" et "b", le fait qu'il existe une injection entre "a" et "b" implique que "a" soit inférieur ou égal "b"</span>.
+C'est assez logique : intuitivement parlant, si il existe une injection entre "a" et "b", ça veut dire que chaque élément de "a" à une image dans "b", et donc qu'il y a au moins autant d'éléments dans "b" que dans "a".
+Pareil, la démonstration se trouve <a href="demo#natural_number_injection_implies_inferior">juste ici</a>.
+</p>
+<math><mforall> a, b <min> <mnatural>, (<mexists> f <min> <mi>b</mi><msup>a</msup>, <mforall> x, y <min> a, x = y <mimp> f(x) = f(y)) <mimp> (a <mltequal> b)</math>
+<p>
+Une autre relation similaire existe : supérieur ou égal.
+Intuitivement parlant, <span class="important"><definition name="natural_number-bigger"></span>.
+Rigoureusement parlant, on va définir la relation d'ordre "supérieur ou égal" comme étant la relation d'ordre opposé de la relation d'ordre "inférieur ou égal".
+On va la noter en prenant la notation de la relation "inférieur ou égal", où l'on applique un effet de miroir horizontal (la gauche devient la droite, et la droite devient la gauche).
+C'est la même chose pour la relation "strictement supérieur".
+</p>
+<math><mforall> a, b <min> <mnatural>, b <mltequal> a <mequi> a <mgequal> b</math></br>
+<math><mforall> a, b <min> <mnatural>, b <mlt> a <mequi> a <mgt> b</math></br>
+<math>3 <mgt> 1</math>
 
 
 
@@ -339,44 +412,21 @@ Pour totalement comprendre cet outil, il nous faudra d'autres outils bien plus c
 
 
 
-<p>
-De plus, nous pouvons définir deux relations d'ordres précises dans l'ensemble des nombres entiers naturels : supérieur et inférieur.
-<span class="important"><definition name="natural_number-bigger"></span>.
-Dans ce cas, "b" est dit strictement inférieur à "a".
-<span class="important">Cette définition est parfaitement équivalente au fait d'imaginer "a" et "b" objets dans sa tête, de les mettre à côté, et de dire que "a" objets représente plus d'objets que "b" objets</span>.
-La relation "strictement supérieur" se note avec un chapeau tourné vers la droite, et la relation "strictement inférieur" avec un chapeau tourné vers la gauche :
-</p>
-<math><mforall> a, b <min> N, a <mgt> b <mequi> <mexists> c <min> N*, a = b + c</math></br>
-<math><mforall> a, b <min> N, a <mgt> b <mequi> b <mlt> a</math></br>
-<math><mi>successeur(successeur(0))</mi><mgt><mi>successeur(0)</mi></math></br>
-<math><mi>successeur(0)</mi><mlt><mi>successeur(successeur(0))</mi></math></br>
-<math><mi>2</mi><mgt><mi>1</mi></math></br>
-<math><mi>1</mi><mlt><mi>2</mi></math>
-<p>
-Une autre relation similaire existe : supérieur ou égal et inférieur ou égal.
-<span class="important"><definition name="natural_number-bigger_equal"></span>.
-C'est pour cela que nous éviterons d'utiliser les termes supérieur ou inférieur seules : on risque de se tromper d'opérateur.
-La relation "supérieur ou égal" se note avec un chapeau tourné vers la droite sous ligné, et la relation "inférieur ou égal" avec un chapeau tourné vers la gauche sous ligné :
-</p>
-<math><mforall> a, b <min> N, a <mgtequal> b <mequi> <mexists> c <min> N, a = b + c</math></br>
-<math><mi>successeur(successeur(0))</mi><mgtequal><mi>successeur(0)</mi></math></br>
-<math><mi>successeur(successeur(0))</mi><mgtequal><mi>successeur(successeur(0))</mi></math></br>
-<math><mi>successeur(0)</mi><mltequal><mi>successeur(successeur(0))</mi></math></br>
-<math><mi>successeur(successeur(0))</mi><mltequal><mi>successeur(successeur(0))</mi></math></br>
-<math><mi>2</mi><mgtequal><mi>1</mi></math></br>
-<math><mi>2</mi><mgtequal><mi>2</mi></math></br>
-<math><mi>1</mi><mltequal><mi>2</mi></math></br>
-<math><mi>2</mi><mltequal><mi>2</mi></math>
-<p>
-Bien évidemment, il existe une démonstration précise de pourquoi ces relations sont des relations d'ordres (<a href="demo">énumérées ici</a>).
-D'ailleurs, <span class="important">l'ensemble des nombres entiers naturels est bien ordonné par ces 4 relations</span>.
-On peut aussi facilement prouvé (et déduire) que, si deux nombres entiers naturels "a" et "b" vérifient la relation "a est supérieur ou égal à b", alors "a - b" est un nombre entier naturel (<a href="demo">démontré ici</a>).
-De plus, avec ces nombres entiers naturels, <span class="important">ces 4 relations permettent de former des équivalences via l'addition et la multiplication</span> (sauf dans le cas où l'on multiplie par 0 pour les relations "strictement inférieur" et "strictement supérieur") :
-</p>
-<math><mforall> a, b, c, d <min> N, a <mlt> b <mequi> a + c <mlt> b + c <mequi> a * d = b * d</math></br>
-<math><mforall> a, b, c, d <min> N, a <mgt> b <mequi> a + c <mgt> b + c <mequi> a * d = b * d</math></br>
-<math><mforall> a, b, c, d <min> N, a <mltequal> b <mequi> a + c <mltequal> b + c <mequi> a * d = b * d</math></br>
-<math><mforall> a, b, c, d <min> N, a <mgtequal> b <mequi> a + c <mgtequal> b + c <mequi> a * d = b * d</math>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <h3>Axiomatiquement définir les nombres entiers relatifs</h3>
 <p>
@@ -528,6 +578,52 @@ Nous avons cependant une extension de ces relations d'ordres : <span class="impo
 
 
 
+
+
+
+
+
+
+
+
+
+<h2>L'arithmétique élémentaire</h2>
+
+
+
+<h3>Qu'est ce qu'est l'arithmétique ?</h3>
+<p>
+Souvent, quand vous demandez à quelqu'un sa définition des mathématiques, il est fort probable que sa définition ne soit pas celle des mathématiques générales... mais celle de l'arithmétique.
+En effet, <span class="important"><definition name="arithmetic"></span>.
+</p>
+<p>
+Comme pour la théorie des ensembles, l'arithmétique a subit de nombreux remaniement pendant son histoire.
+Historiquement, <span class="important">on retrouve des choses semblant ressembler à de l'arithmétique sur des pierres babyloniennes de plus datant d'environ 1800 avec J.C. (avec la pierre "Plimpton 322"), et on retrouve déjà des traces d'études précises des nombres 1000 ans avant J.C., via les phéniciens</span>.
+Plus récemment (dernier millénaire avec J.C.), les grecs se sont aussi emparés de l'affaire, avec de très grands noms : <scientist name="diophantus" type="presentation">, <scientist name="archimedian" type="presentation">, <scientist name="euclid" type="presentation">...
+L'évolution de cette discipline a en suite parcouru les siècle, avec les chinois (comme <scientist name="sunzi" type="presentation">), les indiens (comme <scientist name="aryabhata" type="presentation">), les perses (comme <scientist name="khayyam" type="presentation">), les arabes (comme <scientist name="kamil" type="presentation">)...
+Bien évidemment, cette liste est non-exhaustive : pourrait citer une quantité absurdes d'autres mathématiciens ayant contribué à cette discipline.
+Malgré toutes ces avancés aux 4 coins du monde, les résultats les plus connus aujourd'hui sont les résultats formulés par les occidentaux à partir du XVIIème siècle.
+On peut citer quelques noms célèbres : comme <scientist name="viete" type="presentation">, <scientist name="fermat" type="presentation">, <scientist name="bezout" type="presentation">...
+Plus le temps passait, plus les théorèmes devinez compliqué et abstrait, et plus la discipline s'émancipée.
+Bien que le concept de nombre puisse sembler simple, <span class="important">il existe encore beaucoup de problèmes modernes les concernant</span>.
+Par exemple, on problème résolu de ce type dont la résolution à fait beaucoup de bruit est le dernier théorème de Fermat (aussi nommé théorème de Fermat-Wiles), énoncé par Fermat en 1638, démontré par (entre autres) <scientist name="wiles" type="presentation"> en 1994, après plus de 350 ans de développement de la discipline.
+Cette discipline a donc accompagné les mathématiques pendant quasiment toute leur histoire.
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <h3>Les équations mathématiques</h3>
 <p>
 Avec cette arithmétique, nous pouvons définir un concept très important en mathématiques : les équations.
@@ -587,6 +683,15 @@ Cependant, on peut aussi passer par des suites d'équivalences à des équations
 Voici un exemple d'inéquation :
 </p>
 <math>x + 8 <mgt> 35 <mequi> x + 8 + -8 <mgt> 35 + -8 <mequi> x <mgt> 27 <mequi> x <mgtequal> 26</math>
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,0 +1,9 @@
+graphic
+
+-p
+
+<graphic width=5000 height=5000>
+  <background_color white>
+  <base width=15 height=15>
+  <scalar_field formula=(x*y+3*x+2*y*-1)/(4*x+2*y+2*x*y*-1)>
+</graphic>

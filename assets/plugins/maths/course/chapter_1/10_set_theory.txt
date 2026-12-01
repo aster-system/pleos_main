@@ -370,9 +370,9 @@ Donc, l'équivalence est elle aussi parfaitement juste, mais n'est pas la "faço
 Pour prouver simplement que deux ensembles sont les mêmes, il existe une technique assez puissante : la double inclusion.
 <span class="important"><definition name="inclusion-double"></span>.
 Cette proposition <a href="demo">se démontre assez facilement grâce à cette axiome</a>.
-Encore une fois, on va noter une implication, mais l'équivalence serait aussi juste (mais trop forte).
+Encore une fois, on va noter une implication, mais l'équivalence serait aussi juste (il est évident que si "A = B", alors "A" est inclus dans "B" et "B" est inclus dans "A").
 </p>
-<math><mforall><mi>A</mi><mforall><mi>B</mi><mo>(</mo><mi>A</mi><mincluded><mi>B</mi><mand><mi>B</mi><mincluded><mi>A</mi><mequi><mi>A</mi><mimp><mi>B</mi><mo>)</mo></math>
+<math><mforall><mi>A</mi><mforall><mi>B</mi><mo>(</mo><mi>A</mi><mincluded><mi>B</mi><mand><mi>B</mi><mincluded><mi>A</mi><mimp><mi>A</mi>=<mi>B</mi><mo>)</mo></math>
 <p>
 Le deuxième axiome est l'axiome de l'ensemble vide.
 <span class="important"><definition name="set_theory-empty_set_axiom"></span>.

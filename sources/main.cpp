@@ -47,16 +47,61 @@ SCLS_INIT
 
 // Execute a command
 int command(int argc, char* argv[]) {
-	if(argc <= 1){return PLEOS_COMMAND_NOT_ENOUGH_PARAMETERS;};
+    if(argc <= 1){return PLEOS_COMMAND_NOT_ENOUGH_PARAMETERS;}
 
-	// Parameters
-	std::string command_name = argv[1];
-	std::string command_full = command_name;
-	std::vector<std::string> command_parameters = std::vector<std::string>(argc - 2);
-	for(int i = 0;i<argc - 2;i++){
-		command_parameters[i] = argv[2 + i];
-		command_full += std::string(" ") + argv[2 + i];
-	}
+    // Parameters
+    std::string command_name;
+    std::string command_full;
+    std::string command_full_direct;
+    std::vector<std::string> command_parameters;
+
+    // Command full direct
+    for(int i = 0;i<argc - 1;i++){if(i != 0){command_full_direct += std::string(" ");}command_full_direct += argv[1 + i];}
+
+    // Output
+    std::string log = std::string("./tests/log.png");
+    std::string output = std::string("./tests/solve.png");
+    if(!std::filesystem::exists(std::string("./tests/"))){log = std::string("./log.txt");output = std::string("./solve.png");}
+
+    // Log
+    double start = scls::time_ns();
+    std::string timestamp = scls::current_date().to_std_string();
+    scls::append_in_file(log, timestamp + " - Information : éxécution de la commande \"" + command_full_direct + "\"...\n");
+
+    // Log
+    #define LOG_FOR_END\
+    double time_end = scls::time_ns();\
+    timestamp = scls::current_date().to_std_string();\
+    scls::append_in_file(log, timestamp + " - Information : fin de la dernière commande (éxécutée en " + scls::format_number_to_text((time_end - start) / 1000000000.0, 5) + " secondes)\n");\
+
+    // Parameters values
+	if(std::string(argv[1]) == std::string_view("-f")){
+        if(argc >= 3){
+            if(!std::filesystem::exists(argv[2])){return PLEOS_COMMAND_UNKNOWN_FILE;}
+
+            std::string file_content = scls::read_file(argv[2]);
+            command_parameters = scls::cut_string(file_content, std::string("-p"), false, false);
+
+            command_name = command_parameters.at(0);
+            command_name = scls::remove_space(command_name);
+            command_name = scls::format_string_break_line(command_name, "");
+            command_full = command_name;
+
+            command_parameters.erase(command_parameters.begin());
+            for(std::size_t i = 0;i<command_parameters.size();i++){command_full += std::string(" ") + command_parameters.at(i);}
+        }
+        else{return PLEOS_COMMAND_NOT_ENOUGH_PARAMETERS;}
+    }
+    else {
+        // Parameters
+        command_name = argv[1];
+        command_full = command_name;
+        command_parameters = std::vector<std::string>(argc - 2);
+        for(int i = 0;i<argc - 2;i++){
+            command_parameters[i] = argv[2 + i];
+            command_full += std::string(" ") + argv[2 + i];
+        }
+    }
 
 	// Execute
 	try {
@@ -70,19 +115,23 @@ int command(int argc, char* argv[]) {
 
             // Error handling
             if(error < 0) {
-                std::string timestamp = scls::current_date().to_std_string();
-                scls::append_in_file("tests/log.txt", timestamp + " - Erreur : la commande \"" + command_full + "\" a généré l'erreur " + std::to_string(error) + "\n");
+                timestamp = scls::current_date().to_std_string();
+                scls::append_in_file(log, timestamp + " - Erreur : la commande \"" + command_full + "\" a généré l'erreur " + std::to_string(error) + "\n");
             }
+
+            LOG_FOR_END
             return error;
 	    }
 	    else {
 		#endif // OTL
 
-            int error = pleos::execute(command_name, "tests/solve.png", command_parameters);
+            int error = pleos::execute(command_name, output, command_parameters);
             if(error < 0) {
-                std::string timestamp = scls::current_date().to_std_string();
-                scls::append_in_file("tests/log.txt", timestamp + " - Erreur : la commande \"" + command_full + "\" a généré l'erreur " + std::to_string(error) + "\n");
+                timestamp = scls::current_date().to_std_string();
+                scls::append_in_file(log, timestamp + " - Erreur : la commande \"" + command_full + "\" a généré l'erreur " + std::to_string(error) + "\n");
             }
+
+            LOG_FOR_END
             return error;
 
 		#ifdef OTL
@@ -93,6 +142,10 @@ int command(int argc, char* argv[]) {
 	    std::cout << "B " << std::endl;
 	    return PLEOS_COMMAND_INTERNAL_ERROR;
 	}
+
+	// Undef
+	#undef LOG_FOR_END
+
 	return 0;
 }
 
@@ -153,7 +206,8 @@ double temp_v = 0;
 scls::Complex temp(scls::Complex c){return (c - scls::Complex(temp_v)) * (c - scls::Complex(-temp_v)) * (c - scls::Complex(0, temp_v)) * (c - scls::Complex(0, -temp_v));}
 
 int main(int argc, char* argv[]) {
-    //return command(argc, argv);
+    // Command
+    if(argc > 1){return command(argc, argv);}
 
     //std::shared_ptr<scls::__Balise_Container> b = std::make_shared<scls::__Balise_Container>();b.get()->__load_built_in_balises_html();
     //std::shared_ptr<scls::XML_Text_Base> t = scls::xml(b, "<math>4 * 5 + 2x - 2, <mfrac><mrow>f'(c) - f'(a)</mrow><mrow>2 * (c - a)</mrow></mfrac> = <mfrac><mrow>f''(d) * (c - a)</mrow><mrow>2 * (c - a)</mrow></mfrac> = <mfrac><mrow>f''(d)</mrow><mrow>2</mrow></mfrac></math>");
