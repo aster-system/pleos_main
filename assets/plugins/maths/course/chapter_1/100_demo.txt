@@ -190,7 +190,7 @@ Cet ensemble existe donc pour tout ensemble E et F.
 <h2>Relations et applications</h2>
 
 <h3>Les bases des applications</h3>
-<h4 id="partial_function_definition_equivalence">1.1.0.0</h4>
+<h4 id="partial_function_definition_equivalence">1.1.0.0 : Équivalence dans la définition d'une fonction partielle</h4>
 <p>
 Considérons un triplet d'ensembles :
 </p>
@@ -218,7 +218,7 @@ On peut donc écrire :
 Or, nous retrouvons ici exactement "Q", ce qui justifie que "P" équivaut à "Q".
 </p>
 
-<h4 id="function_composition_associativity">1.1.0.1</h4>
+<h4 id="function_composition_associativity">1.1.0.1 : Ordre dans le parenthésage de fonctions</h4>
 <p>
 Considérons 5 fonctions "a", "b", "c", "d", "e" tel qu'il soit possible d'écrire :
 </p>
@@ -284,7 +284,7 @@ Ici, ces deux fonctions ont le même ensemble de départ, d'arrivée, de défini
 
 
 <h3>Les injections, surjections et bijections</h3>
-<h4 id="injection_definition_equivalence">1.1.1.0</h4>
+<h4 id="injection_definition_equivalence">1.1.1.0 : Équivalence dans la définition d'une injection</h4>
 <p>
 Définissons une application "f".
 </p>
@@ -330,7 +330,7 @@ Comme chaque élément de "F" a soit 0 antécédent, soit 1 (ou plus) antécéde
 </p>
 <math><mimp> <mforall>z <min> F, (<mexists>! a <min> E, f(a) = z) <mor> <mnot>(<mexists> a <min> E, f(a) = z)</math>
 
-<h4 id="cantor_theorem">1.1.1.1</h4>
+<h4 id="cantor_theorem">1.1.1.1 : Théorème de Cantor</h4>
 <p>
 Démontrons le théorème de Cantor, stipulant qu'il n'existe pas de surjection entre un ensemble et son ensemble des parties.
 Pour cela, nous allons adapter avec une grande rigueur l'argument diagonal vu dans le cours principal.
@@ -353,7 +353,7 @@ Dans tous les cas, si l'image de "y" est "A", il y a une contradiction : aucun �
 Donc, pour toute application allant de "E" vers son ensemble des parties, il existe un élément de l'ensemble des parties qui n'a pas d'antécédent : aucune de ces applications n'est donc une surjection.
 </p>
 
-<h4 id="bijection_is_injection_and_surjection">1.1.1.2</h4>
+<h4 id="bijection_is_injection_and_surjection">1.1.1.2 : Une bijection est une injection et une surjection</h4>
 <p>
 Démontrons que une application mathématique où tous les éléments de l'ensemble de d'arrivée sont reliés à exactement 1 objet équivaut à dire que l'application est injective et surjective.
 Procédons par double-implication.
@@ -388,7 +388,7 @@ Nous avons la définition exacte du fait que, pour tout élément de "F", il exi
 Par double implication, on conclut donc que le fait qu'une application mathématique où tous les éléments de l'ensemble de d'arrivée sont reliés à exactement 1 objet équivaut à dire que l'application est injective et surjective.
 </p>
 
-<h4 id="bijection_composition_is_bijection">1.1.1.3</h4>
+<h4 id="bijection_composition_is_bijection">1.1.1.3 : La composée de bijections est une bijection</h4>
 <p>
 Prouvons qu'une composition de bijections donne une bijection.
 Définissons trois applications différentes.
@@ -415,7 +415,7 @@ Or, cela représente exactement la définition d'une bijection.
 Donc, "h" est aussi une bijection, de "E" vers "G".
 </p>
 
-<h4 id="bijection_composition_made_of_injective_surjective">1.1.1.4</h4>
+<h4 id="bijection_composition_made_of_injective_surjective">1.1.1.4 : Une bijection ne peut être composée que d'une injection et d'une surjection</h4>
 <p>
 Prouvons que si une application bijective est une composition "g rond f", "f" est injective et "g" est surjective.
 Définissons trois application différentes.
@@ -449,7 +449,7 @@ En fait, nous avons mené ici un raisonnement par contraposée.
 Donc, pour que "h" soit une bijection, il faut forcément que "f" soit injective et "g" surjective.
 </p>
 
-<h4 id="application_reciprocal_is_unique">1.1.1.5</h4>
+<h4 id="application_reciprocal_is_unique">1.1.1.5 : Unicité de l'application réciproque d'une bijection</h4>
 <p>
 Démontrons que si une applciation admet un application réciproque, cette application réciproque est unique.
 Définissons trois applications :
@@ -483,7 +483,7 @@ Finalement, nous obtenons l'égalité voulue.
 </p>
 <math>h = g</math>
 
-<h4 id="application_reciprocal_is_bijection">1.1.1.6</h4>
+<h4 id="application_reciprocal_is_bijection">1.1.1.6 : Équivalence entre bijection et application réciproque</h4>
 <p>
 Démontrons que une application mathématique où tous les éléments de l'ensemble d'arrivée sont reliés à exactement 1 objet équivaut à dire que l'application admet une application réciproque.
 Procédons par double-implication.
@@ -524,6 +524,78 @@ Donc, "f" est bijective et surjective : "f" est donc une bijection (et "g" aussi
 Donc, si "f" admet une application réciproque, elle est bijective.
 </p>
 
+<h4 id="cantor_bernstein_theorem">1.1.1.7 : Théorème de Cantor-Bernstein</h4>
+<p>
+Démontrons le théorème de Cantor-Bernstein, stipulant que pour tout ensemble "E" et "F", l'existence d'une injection allant de "E" vers "F" et d'une autre injection allant de "F" vers "E" implique l'existence d'une bijection entre "E" et "F".
+Cette preuve est inspirée de la preuve de Julius König, résumée sur <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein#Troisi%C3%A8me_d%C3%A9monstration" target="blank">Wikipédia</a>.
+Ici, posons deux ensembles disjoints "E" et "F", et nommons l'injection "f" entre "E" et "F", et nommons "g" l'injection entre "F" et "E".
+</p>
+<math>f : E <mto> F, <mforall> x, y <min> E, f(x) = f(y) <mimp> x = y</math></br>
+<math>g : F <mto> E, <mforall> x, y <min> F, g(x) = g(y) <mimp> x = y</math></br>
+<p>
+Nous allons ici via les éléments de "E" construire un objet permettant d'étudier les éléments de "E".
+Considérons un élément "x" de "E".
+L'objet que nous allons construire est une suite "x indice n" (potentiellement finie) telle que le premier élément de la suite est égal à "x".
+</p>
+<math><mrow>(<mi>x</mi><msub>n</msub>)</mrow><msub>n <min> <mnatural></msub></math>
+<p>
+Nous allons définir un moyen récursif d'obtenir le prochain élément de la suite via "x indice n" (nous noterons cet élément "x indice n + 1", même si "x indice successeur(n)" serait logiquement mieux, pour des raisons de simplicité).
+Il y a cependant une information à prendre en compte : un élément "x indice n + 1" ne sera pas forcément un élément de "E".
+En effet, si (pour un nombre entier naturel "n" quelconque) "x indice n" est un élément de "E", alors nous allons dire que "x indice n + 1" est l'élément de "F" tel que son antécédent par "g" est égal à "x indice n".
+Comme "g" est une injection, elle admet un unique antécédent, rendant cette notation cohérente.
+Cependant, si (pour un autre nombre entier naturel "n" quelconque) "x indice n" est un élément de "F", alors nous allons dire que "x indice n + 1" est l'élément de "E" tel que son antécédent par "f" est égal à "x indice n".
+Comme "f" est une injection, elle admet un unique antécédent, rendant cette notation cohérente.
+Il y a cependant une autre possibilité : "x indice n" (qu'il soit dans "E" ou dans "F") n'admet pas d'antécédent par (respectivement) "g" ou par "f".
+Dans ce cas, on considère que la suite se finie ici.
+Tous les cas possibles pour un élément de "E" sont traités.
+</p>
+<math>(<mi>x</mi><msup>0</msup>, <mi>x</mi><msup>1</msup>, <mi>x</mi><msup>2</msup>, ...)</math>
+<p>
+En toute logique, "x indice 0" est dans "E", "x indice 1" dans "F", "x indice 2" dans "E"...
+Il est à noter que nous pouvons obtenir l'exacte même construction en remplaçant "E" par "F".
+Dans ce cas, "x" est un élément de "F", et donc "x indice 0" est un élément de "F" aussi.
+De plus, "x indice 1" est dans "E", "x indice 2" est dans "F"...
+</p>
+<p>
+Maintenant, procédons à un découpage de "E" selon le comportement de ces éléments avec cette suite.
+En effet, pour un élément "x" de "E", il y a 3 cas précis possible pour sa suite.
+Le premier cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "E" (nous appelerons l'ensemble de ces éléments "E indice E").
+Le deuxième cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "F" (nous appelerons l'ensemble de ces éléments "E indice F").
+Le troisième cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "E" (nous appelerons l'ensemble de ces éléments "E indice infini").
+Comme l'ensemble des cas possible est traité et que seul un de ces cas peut être vrai à la fois, ces 3 ensembles forment une partition de "E".
+Nous pouvons procéder à une découpe similaire de "F".
+En effet, pour un élément "x" de "F", il y a 3 cas précis possible pour sa suite.
+Le premier cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "E" (nous appelerons l'ensemble de ces éléments "F indice E").
+Le deuxième cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "F" (nous appelerons l'ensemble de ces éléments "F indice F").
+Le troisième cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "E" (nous appelerons l'ensemble de ces éléments "F indice infini").
+Comme l'ensemble des cas possible est traité et que seul un de ces cas peut être vrai à la fois, ces 3 ensembles forment une partition de "F".
+</p>
+<math><mi>E</mi><msub>E</msub>, <mi>E</mi><msub>F</msub>, <mi>E</mi><msub><minf></msub></math></br>
+<math><mi>F</mi><msub>E</msub>, <mi>F</mi><msub>F</msub>, <mi>F</mi><msub><minf></msub></math>
+<p>
+Ici, prenons un élément "x" de "F exposant infini".
+Si l'on prend sa suite et que l'on obtient en enlevant le premier élément "x", on obtient une nouvelle suite commençant par "x indice 1", qui est un élément de "E".
+Cette suite est toujours infinie, et représente en fait la suite de "x indice 1", qui est donc un élément de "E indice infini".
+Donc, pour tout élément de "F exposant infini", cet élément à un unique antécédent par "f" dans "E" : "f" est donc une bijection de "E indice infini" vers "F indice infini".
+</p>
+<p>
+En suite, prenons un élément "x" de "F exposant E".
+Si l'on prend sa suite et que l'on obtient en enlevant le premier élément "x", on obtient une nouvelle suite commençant par "x indice 1", qui est un élément de "E".
+Cette suite est toujours finie, et représente en fait la suite de "x indice 1", qui est donc un élément de "E indice F".
+Donc, pour tout élément de "F exposant E", cet élément à un unique antécédent par "f" dans "E" : "f" est donc une bijection de "E indice E" vers "F indice E".
+</p>
+<p>
+En suite, prenons un élément "x" de "E exposant F".
+Si l'on prend sa suite et que l'on obtient en enlevant le premier élément "x", on obtient une nouvelle suite commençant par "x indice 1", qui est un élément de "F".
+Cette suite est toujours finie, et représente en fait la suite de "x indice 1", qui est donc un élément de "F indice F".
+Donc, pour tout élément de "E exposant F", cet élément à un unique antécédent par "g" dans "E" : "g" est donc une bijection de "F indice F" vers "E indice F".
+Cette application "g" a donc une application réciproque (que nous nommerons "h"), étant une bijection allant de "E exposant F" vers "F exposant E".
+</p>
+<p>
+Finalement, chaque partie de la partition composée de "E exposant E", "E exposant F" et "E exposant infini" est relié à (respectivement) "F exposant E", "F exposant F" et "F exposant infini" (qui est une partition de "F").
+On peut donc obtenir une bijection entre "E" et "F" en "collant" des 3 bijections entre elles.
+Donc, le fait qu'il existe une injection entre "E" et "F" et une injection entre "F" et "E" permet de dire qu'il existe une bijection entre "E" et "F".
+</p>
 
 
 
@@ -532,7 +604,8 @@ Donc, si "f" admet une application réciproque, elle est bijective.
 
 
 
-<h4 id="disjoint_support_implies_commutativity">1.1.1.7</h4>
+
+<h4 id="disjoint_support_implies_commutativity">1.1.1.8</h4>
 <p>
 Démontrons que si deux permutations ont des supports disjoints, alors on peut les échanger autour du symbôle de composition et quand même obtenir le même résultat.
 Définissons deux permutations :
