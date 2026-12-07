@@ -207,6 +207,13 @@ D'ailleurs, <span class="important">cette relation d'ordre est (et de loin) la r
 </p>
 <math>(<mnatural>, <mltequal>)</math>
 <p>
+Ce résultat repose sur un principe simple : la trichotomie.
+<span class="important"><definition name="trichotomy"></span>.
+En d'autres termes, pour deux nombres (ici, entiers naturels), soit le premier est plus grand que le second, soit le second est plus grande que le premier, soit ils sont égaux.
+La démonstration se situe avec la démonstration de la totalité de la relation d'ordre "inférieur ou égal".
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mlt> b <mor> a = b <mor> a <mgt> b</math>
+<p>
 Parmi toutes les propriétés intéressantes de cette relation, l'une d'elle se rapproche énormément de l'injectivité, mais avec cette relation.
 En effet, <span class="important">pour tout couple de nombre entier naturel "a" et "b", le fait que "a" soit inférieur ou égal à "b" équivaut à dire que "a" est inférieur ou égal à "b"</span>.
 Bien qu'assez évidente, cette propriété demande d'être démontrée, et c'est fait <a href="demo#natural_number_inferior_successor_stability">juste ici</a>.
@@ -229,6 +236,71 @@ C'est la même chose pour la relation "strictement supérieur".
 <math><mforall> a, b <min> <mnatural>, b <mltequal> a <mequi> a <mgequal> b</math></br>
 <math><mforall> a, b <min> <mnatural>, b <mlt> a <mequi> a <mgt> b</math></br>
 <math>3 <mgt> 1</math>
+<p>
+Avec tout ce que nous avons construit ici, nous allons pouvoir re-définir de manière ultra rigoureuse un objet que nous avons déjà croisé : le cardinal d'un ensemble fini.
+Pour rappel, intuitivement parlant, <span class="important"><definition name="cardinal"></span>.
+Cependant, cette définition n'est qu'intuitive, et pas ultra rigoureuse.
+Néanmoins, nous pouvons donner ici la définition la plus rigoureuse du cardinal d'un ensemble fini.
+En effet, <span class="important"><definition name="cardinal-set_finite_rigorous"></span>.
+Généralement, quand il existe une bijection entre deux ensembles, on dit que ces ensembles sont équipotents.
+Par exemple, pour notre ensemble "{A, B, C, D, E}", on peut définir facilement une bijection entre cet ensemble et "5" (qui, pour rappel, est par construction l'ensemble "{{4}, {3}, {2}, {1}, {0}}").
+Et là, nous pouvons confirmer un fait qui peut paraître assez évident : <span class="important">dire qu'il existe une bijection entre deux ensembles finis équivaut à dire qu'ils ont le même nombre d'éléments</span>.
+</p>
+<graphic>
+<background_color white>
+<base draw=0>
+
+<circle x=-2 y=0 radius_x=3/2 radius_y=4>
+<text x=-2 y=2 content="A"></text>
+<text x=-2 y=1 content="B"></text>
+<text x=-2 y=0 content="C"></text>
+<text x=-2 y=-1 content="D"></text>
+<text x=-2 y=-2 content="E"></text>
+
+<circle x=2 y=0 radius_x=3/2 radius_y=4>
+<text x=2 y=2 content="0"></text>
+<text x=2 y=1 content="1"></text>
+<text x=2 y=0 content="2"></text>
+<text x=2 y=-1 content="3"></text>
+<text x=2 y=-2 content="4"></text>
+
+<line x_1=-3/2 y_1=2 x_2=3/2 y_2=2 color=black>
+<line x_1=-3/2 y_1=1 x_2=3/2 y_2=1 color=black>
+<line x_1=-3/2 y_1=0 x_2=3/2 y_2=0 color=black>
+<line x_1=-3/2 y_1=-1 x_2=3/2 y_2=-1 color=black>
+<line x_1=-3/2 y_1=-2 x_2=3/2 y_2=-2 color=black>
+</graphic>
+<p>
+Continuons d'énumérer quelques faits (évidents) sur cette nouvelle définition du cardinal.
+Pour commencer, disons un fait fondamental : <span class="important">le cardinal d'un ensemble est unique (si un ensemble à un cardinal égal à "n", alors il n'a pas d'autres cardinaux différents de "n")</span>.
+Bien que ce résultat puisse sembler évident (si un ensemble a une taille "n", alors sa taille n'est pas un autre nombre que "n"), il demande une démonstration utilisant notre définition rigoureuse du cardinal.
+La démonstration est assez simple, et repose sur des choses que nous avons déjà démontré.
+Imaginons un ensemble "E" de cardinal "n".
+Prenons un autre nombre entier naturel "m" quelconque.
+Selon le principe de trichotomie, soit "m" est strictement inférieur à "n", soit "m" est strictement supérieur à "n", soit "m = n".
+Nous avons démontré plus haut que le fait qu'il existe une bijection entre un nombre entier naturel et un autre implique que le premier nombre est inférieur ou égal au second.
+Par contraposée, on peut voir que si un nombre est strictement supérieur à un autre, alors il n'existe pas d'injection entre le premier nombre et le second nombre.
+Si "m" est strictement inférieur à "n", alors "n" est strictement supérieur à "m" : il n'existe pas d'injection de "n" vers "m", il n'existe donc pas de bijection entre "n" et "m", et il n'en existe pas non plus entre "m" et "n" (si il en existait une, alors elle aurait forcément une réciproque entre "n" et "m", ce qui est absurd).
+Dans ce cas, le cardinal de "E" ne peut pas être "m".
+Si "m" est strictement supérieur à "n", alors il n'existe pas d'injection de "m" vers "n", il n'existe donc pas de bijection entre "m" et "n", et il n'en existe pas non plus entre "n" et "m" (si il en existait une, alors elle aurait forcément une réciproque entre "m" et "n", ce qui est absurd).
+Dans ce cas, le cardinal de "E" ne peut pas être "m".
+Dans tous les cas, la seule possibilité pour que le cardinal de "E" soit "m" est la possibilité que "m = n" : <span class="important">on a prouvé l'unicité du cardinal de "E"</span>.
+<p>
+<math><mforall> E, <mforall> m <min> <mnatural>, Card(E) = m <mimp> (<mforall> n <min> <mnatural> Card(E) = n <mimp> m = n)</math>
+</p>
+Grâce à ce résultat, <span class="important">nous pouvons définir une relation d'équivalence sur la classe des ensembles finis, liant deux ensembles si ils ont le même cardinal (et donc, qu'ils sont en bijection avec le même nombre entier naturel)</span>.
+Appelons cette relation "~".
+</p>
+<math><mforall> E, F, (E ~ F <mequi> Card(E) = Card(F))</math>
+<p>
+La première idée pour le démontrer est de dire que pour deux ensembles "E" et "F" et pour un nombre entier naturel "n", si il existe une bijection entre "E" et "n" et une autre bijection entre "F" et "n", alors on peut prendre la réciproque de la bijection de "F" vers "n" (qui est donc une bijection de "n" vers "F"), puis composer la bijection de "E" vers "n" vers la réciproque de la bijection de "F" vers "n" pour obtenir une bijection entre "E" et "F" : deux éléments de même cardinal sont donc forcément en bijection.
+La démonstration des autres propriétés nécessaires est très rapide : premièrement, la réflexivité se vérifie en disant que le cardinal d'un ensemble est égal au cardinal de ce même ensemble.
+Deuxièmement, la symétrie se vérifie en disant que si, pour deux ensembles "E" et "F", "E" et "F" ont le même cardinal "n", alors on peut échanger le sens dans l'égalité "Card(E) = Card(F)", de manière équivalente.
+Finalement, la transitivité se vérifie en disant que, pour trois ensembles "E", "F" et "G", si "E" a le même cardinal que "F" et que "F" a le même cardinal que "G", alors "E" a le même cardinal que "G".
+Cette relation est bien une relation d'équivalence.
+<span class="important">Nous re-traiterons de cette notion dans la partie dédiée au dénombrement et à la combinatoire un peu plus tard, pour l'explorer en prodonfeur</span>.
+</p>
+
 
 
 

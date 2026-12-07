@@ -541,12 +541,12 @@ L'objet que nous allons construire est une suite "x indice n" (potentiellement f
 <p>
 Nous allons définir un moyen récursif d'obtenir le prochain élément de la suite via "x indice n" (nous noterons cet élément "x indice n + 1", même si "x indice successeur(n)" serait logiquement mieux, pour des raisons de simplicité).
 Il y a cependant une information à prendre en compte : un élément "x indice n + 1" ne sera pas forcément un élément de "E".
-En effet, si (pour un nombre entier naturel "n" quelconque) "x indice n" est un élément de "E", alors nous allons dire que "x indice n + 1" est l'élément de "F" tel que son antécédent par "g" est égal à "x indice n".
-Comme "g" est une injection, elle admet un unique antécédent, rendant cette notation cohérente.
-Cependant, si (pour un autre nombre entier naturel "n" quelconque) "x indice n" est un élément de "F", alors nous allons dire que "x indice n + 1" est l'élément de "E" tel que son antécédent par "f" est égal à "x indice n".
-Comme "f" est une injection, elle admet un unique antécédent, rendant cette notation cohérente.
+En effet, si (pour un nombre entier naturel "n" quelconque) "x indice n" est un élément de "E", alors nous allons dire que "x indice n + 1" est l'élément de "F" tel que l'antécédent de "x indice n" par "g" est égal à "x indice n + 1" (et donc, "x indice n" est l'image de "x indice n + 1" par "g").
+Comme "g" est une injection, chaque élément de "E" admet (au plus) un unique antécédent, rendant cette notation cohérente.
+Cependant, si (pour un autre nombre entier naturel "n" quelconque) "x indice n" est un élément de "F", alors nous allons dire que "x indice n + 1" est l'élément de "E" tel que l'antécédent de "x indice n" par "f" est égal à "x indice n + 1" (et donc, "x indice n" est l'image de "x indice n + 1" par "f").
+Comme "f" est une injection, chaque élément de "F" admet (au plus) un unique antécédent, rendant cette notation cohérente.
 Il y a cependant une autre possibilité : "x indice n" (qu'il soit dans "E" ou dans "F") n'admet pas d'antécédent par (respectivement) "g" ou par "f".
-Dans ce cas, on considère que la suite se finie ici.
+Dans ce cas, on considère que la suite se finit ici.
 Tous les cas possibles pour un élément de "E" sont traités.
 </p>
 <math>(<mi>x</mi><msup>0</msup>, <mi>x</mi><msup>1</msup>, <mi>x</mi><msup>2</msup>, ...)</math>
@@ -561,49 +561,105 @@ Maintenant, procédons à un découpage de "E" selon le comportement de ces él�
 En effet, pour un élément "x" de "E", il y a 3 cas précis possible pour sa suite.
 Le premier cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "E" (nous appelerons l'ensemble de ces éléments "E indice E").
 Le deuxième cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "F" (nous appelerons l'ensemble de ces éléments "E indice F").
-Le troisième cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "E" (nous appelerons l'ensemble de ces éléments "E indice infini").
+Le troisième cas est le cas où la suite est infinie, et où il n'y a donc pas de dernier élément (nous appelerons l'ensemble de ces éléments "E indice infini").
 Comme l'ensemble des cas possible est traité et que seul un de ces cas peut être vrai à la fois, ces 3 ensembles forment une partition de "E".
 Nous pouvons procéder à une découpe similaire de "F".
 En effet, pour un élément "x" de "F", il y a 3 cas précis possible pour sa suite.
 Le premier cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "E" (nous appelerons l'ensemble de ces éléments "F indice E").
 Le deuxième cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "F" (nous appelerons l'ensemble de ces éléments "F indice F").
-Le troisième cas est le cas où la suite est finie, et où le dernier élément de la suite appartient à "E" (nous appelerons l'ensemble de ces éléments "F indice infini").
+Le troisième cas est le cas où la suite est infinie, et où il n'y a donc pas de dernier élément (nous appelerons l'ensemble de ces éléments "F indice infini").
 Comme l'ensemble des cas possible est traité et que seul un de ces cas peut être vrai à la fois, ces 3 ensembles forment une partition de "F".
 </p>
 <math><mi>E</mi><msub>E</msub>, <mi>E</mi><msub>F</msub>, <mi>E</mi><msub><minf></msub></math></br>
 <math><mi>F</mi><msub>E</msub>, <mi>F</mi><msub>F</msub>, <mi>F</mi><msub><minf></msub></math>
 <p>
-Ici, prenons un élément "x" de "F exposant infini".
-Si l'on prend sa suite et que l'on obtient en enlevant le premier élément "x", on obtient une nouvelle suite commençant par "x indice 1", qui est un élément de "E".
-Cette suite est toujours infinie, et représente en fait la suite de "x indice 1", qui est donc un élément de "E indice infini".
-Donc, pour tout élément de "F exposant infini", cet élément à un unique antécédent par "f" dans "E" : "f" est donc une bijection de "E indice infini" vers "F indice infini".
+Prenons un élément "x" de "E indice infini".
+Par définition, sa suite est infinie.
+Ici, on peut évaluer "f(x)", qui est un élément de "F".
+Par définition de nos suites, la suite de "f(x)" contient donc "f(x)" en premier élément, puis tous les éléments de la suite de "x" après.
+Comme la suite de "x" est infinie, celle de "f(x)" l'est aussi : "f(x)" appartient donc à "F indice infini".
+Donc, la restriction de "f" à "E indice infini" admet une image incluse dans "F indice infini".
+</p>
+<math><mforall> x <min> <mi>E</mi><msub><minf></msub>, f(x) <min> <mi>F</mi><msub><minf></msub></math>
+<p>
+Ici, prenons un élément "x" de "F indice infini".
+Si l'on prend sa suite et que l'on obtient une nouvelle suite en enlevant le premier élément "x" à la suite de "x", celle nouvelle suite par "x indice 1", qui est un élément de "E".
+Cette nouvelle suite est toujours infinie, et représente en fait la suite de "x indice 1", qui est donc un élément de "E indice infini".
+Donc, tous les éléments de "F indice infini" ont un antécédent par "f" dans "E indice infini".
+</p>
+<math><mforall> x <min> <mi>F</mi><msub><minf></msub>, <mi>f</mi><msup>-1</msup>(x) <min> <mi>E</mi><msub><minf></msub></math>
+<p>
+Donc, la restriction de "f" en une application "E indice infini" vers "F indice infini" donne une application telle que "Im(restriction de f)" est égal à l'ensemble d'arrivée de cette restriction de "f" : elle est surjective.
+Comme "f" est injective, cette restriction de "f" l'est aussi, elle est donc injective et surjective : elle est donc bijective.
 </p>
 <p>
-En suite, prenons un élément "x" de "F exposant E".
-Si l'on prend sa suite et que l'on obtient en enlevant le premier élément "x", on obtient une nouvelle suite commençant par "x indice 1", qui est un élément de "E".
-Cette suite est toujours finie, et représente en fait la suite de "x indice 1", qui est donc un élément de "E indice F".
-Donc, pour tout élément de "F exposant E", cet élément à un unique antécédent par "f" dans "E" : "f" est donc une bijection de "E indice E" vers "F indice E".
+Ensuite, prenons un élément "x" de "E indice E".
+Par définition, sa suite est finie et se termine par un élément de "E".
+Ici, on peut évaluer "f(x)", qui est un élément de "F".
+Par définition de nos suites, la suite de "f(x)" contient donc "f(x)" en premier élément, puis tous les éléments de la suite de "x" après.
+Comme la suite de "x" est finie, celle de "f(x)" l'est aussi, et se termine par le même élément (un élément de "E") : "f(x)" appartient donc à "F indice E".
+Donc, la restriction de "f" à "E indice E" admet une image incluse dans "F indice E".
+</p>
+<math><mforall> x <min> <mi>E</mi><msub>E</msub>, f(x) <min> <mi>F</mi><msub>E</msub></math>
+<p>
+Après, prenons un élément "x" de "F indice E".
+Si l'on prend sa suite et que l'on obtient une nouvelle suite en enlevant le premier élément "x" à la suite de "x", cette nouvelle suite commence par "x indice 1", qui est un élément de "E".
+Ici, on est sur que "x indice 1" existe : "x" est un élément de "F", alors que les suites des éléments de "F indice E" se finissent obligatoirement par un élément de "E", donc la suite ne peut pas se finir sur "x", et admet donc au moins un autre élément.
+Cette nouvelle suite est toujours finie, et représente en fait la suite de "x indice 1", qui termine donc par un élément de "E" : "x indice 1" est donc un élément de "E indice E".
+Donc, tous les éléments de "F indice E" ont un antécédent par "f" dans "E indice E".
+</p>
+<math><mforall> x <min> <mi>F</mi><msub>E</msub>, <mi>f</mi><msup>-1</msup>(x) <min> <mi>E</mi><msub>E</msub></math>
+<p>
+Donc, la restriction de "f" en une application "E indice E" vers "F indice E" donne une application telle que "Im(restriction de f)" est égal à l'ensemble d'arrivée de cette restriction de "f" : elle est surjective.
+Comme "f" est injective, cette restriction de "f" l'est aussi, elle est donc injective et surjective : elle est donc bijective.
 </p>
 <p>
-En suite, prenons un élément "x" de "E exposant F".
-Si l'on prend sa suite et que l'on obtient en enlevant le premier élément "x", on obtient une nouvelle suite commençant par "x indice 1", qui est un élément de "F".
-Cette suite est toujours finie, et représente en fait la suite de "x indice 1", qui est donc un élément de "F indice F".
-Donc, pour tout élément de "E exposant F", cet élément à un unique antécédent par "g" dans "E" : "g" est donc une bijection de "F indice F" vers "E indice F".
-Cette application "g" a donc une application réciproque (que nous nommerons "h"), étant une bijection allant de "E exposant F" vers "F exposant E".
+Poursuivons, en prenons un élément "x" de "F indice F".
+Par définition, sa suite est finie et se termine par un élément de "F".
+Ici, on peut évaluer "g(x)", qui est un élément de "E".
+Par définition de nos suites, la suite de "g(x)" contient donc "g(x)" en premier élément, puis tous les éléments de la suite de "x" après.
+Comme la suite de "x" est finie, celle de "g(x)" l'est aussi, et se termine par le même élément (un élément de "F") : "g(x)" appartient donc à "E indice F".
+Donc, la restriction de "g" à "F indice F" admet une image incluse dans "E indice F".
+</p>
+<math><mforall> x <min> <mi>F</mi><msub>F</msub>, g(x) <min> <mi>E</mi><msub>F</msub></math>
+<p>
+Après, prenons un élément "x" de "E indice F".
+Si l'on prend sa suite et que l'on obtient une nouvelle suite en enlevant le premier élément "x" à la suite de "x", cette nouvelle suite commence par "x indice 1", qui est un élément de "F".
+Ici, on est sur que "x indice 1" existe : "x" est un élément de "E", alors que les suites des éléments de "E indice F" se finissent obligatoirement par un élément de "F", donc la suite ne peut pas se finir sur "x", et admet donc au moins un autre élément.
+Cette nouvelle suite est toujours finie, et représente en fait la suite de "x indice 1", qui termine donc par un élément de "F" : "x indice 1" est donc un élément de "F indice F".
+Donc, tous les éléments de "E indice F" ont un antécédent par "g" dans "F indice F".
+</p>
+<math><mforall> x <min> <mi>E</mi><msub>F</msub>, <mi>g</mi><msup>-1</msup>(x) <min> <mi>F</mi><msub>F</msub></math>
+<p>
+Donc, la restriction de "g" en une application "F indice F" vers "E indice F" donne une application telle que "Im(restriction de g)" est égal à l'ensemble d'arrivée de cette restriction de "g" : elle est surjective.
+Comme "g" est injective, cette restriction de "g" l'est aussi, elle est donc injective et surjective : elle est donc bijective.
+Cette application "g" a donc une application réciproque (que nous nommerons "h"), étant une bijection allant de "E indice F" vers "F indice F".
 </p>
 <p>
-Finalement, chaque partie de la partition composée de "E exposant E", "E exposant F" et "E exposant infini" est relié à (respectivement) "F exposant E", "F exposant F" et "F exposant infini" (qui est une partition de "F").
-On peut donc obtenir une bijection entre "E" et "F" en "collant" des 3 bijections entre elles.
-Donc, le fait qu'il existe une injection entre "E" et "F" et une injection entre "F" et "E" permet de dire qu'il existe une bijection entre "E" et "F".
+Finalement, chaque partie de la partition composée de "E indice E", "E indice F" et "E indice infini" est relié à (respectivement) "F indice E", "F indice F" et "F indice infini" (qui est une partition de "F").
+On peut donc obtenir une bijection entre "E" et "F" en "collant" les 3 bijections entre elles (on peut facilement voir que chaque élément de "F" admet bien un antécédent qui est unique, prouvant que l'application obtenue est une bijection).
+Donc, le fait qu'il existe une injection entre "E" et "F" disjoints et une injection entre "F" et "E" permet de dire qu'il existe une bijection entre "E" et "F".
 </p>
-
-
-
-
-
-
-
-
+<p>
+Généralisons cette preuve à des ensembles non-disjoints.
+Considérons deux ensembles "E" et "F" non forcément disjoints.
+Ici, on peut construire deux nouveaux ensembles qui eux seront disjoints.
+En effet, nous allons construire un ensemble "E'", où chaque élément de "E'" est un couple comprenant un élément "x" de "E" et le nombre "0" (pour tous les "x" dans "E").
+De plus, nous allons construire un ensemble "F'", où chaque élément de "F'" est un couple comprenant un élément "x" de "F" et le nombre "1" (pour tous les "x" dans "F").
+Chaque élément de "E'" contient "0" en deuxième élément dans le couple, mais le deuxième élément dans les couples de "F'" est "1" : ils sont donc disjoints.
+</p>
+<math>E' = {(x, y) <min> E <mtimes> {0, 1}, y = 0}</math></br>
+<math>F' = {(x, y) <min> F <mtimes> {0, 1}, y = 1}</math>
+<p>
+Ici, on peut trouver une bijection évidente "a" entre "E" et "E'", transformant chaque "x" de "E" en "(x, 0)".
+De plus, on peut trouver une bijection évidente "b" entre "F" et "F'", transformant chaque "x" de "F" en "(x, 1)".
+Considérons qu'il existe une injection "f" entre "E" et "F" et une injection "g" entre "F" et "E".
+Dans ce cas, l'application allant de "E'" vers "F'" transformant chaque "x" de "E'" en "b(f(réciproque de a(x)))" est une injection (par composition de bijections et d'injections).
+De plus, l'application allant de "F'" vers "E'" transformant chaque "x" de "F'" en "a(g(réciproque de b(x)))" est une injection (par composition de bijections et d'injections).
+Comme "E'" et "F'" sont disjoints, selon ce que nous venons de prouver plus haut, il existe une bijection "c" entre "E'" et "F'".
+Donc, l'application allant de "E" vers "F" transformant chaque "x" de "E" en "réciproque de b(c(a(x)))" est une bijection (par composition de bijections, prouvé <a href="#bijection_composition_is_bijection">juste ici</a>).
+Il existe donc bien une bijection entre "E" et "F", quelque soit "E" et "F" : le théorème de Cantor-Bernstein est prouvé.
+</p>
 
 <h4 id="disjoint_support_implies_commutativity">1.1.1.8</h4>
 <p>
@@ -656,14 +712,10 @@ Donc, si deux permutations ont des supports disjoints, alors on peut les échang
 
 <h3 id="successor">Étude de l'objet "successeur"</h3>
 
-<h4 id="successor_is_injective">1.2.0.0</h4>
+<h4 id="natural_number_inclusion">1.2.0.0 : Appartenance et inclusion entre nombres entiers naturels</h4>
 <p>
-Prouvons que l'application "successeur" entre "N" et "N" est une application injective.
-Rappelons la définition de cette application :
-</p>
-<math>successeur : <mnatural> <mto> <mnatural>, n <mto> n <munion> {n}</math>
-<p>
-Pour commencer, démontrons un premier lemme par récurrence.
+Démontrons que pour tout nombre entier naturel "m" et "n", le fait que "n" appartient à "m" implique que "n" est inclus dans "m".
+Procédons par récurrence.
 Posons le prédicat "P(m)" énonçant "pour tout n un nombre entier naturel, le fait que n appartienne à m implique que n est inclus dans m".
 Pour "P(0)", aucun élément n'appartient à l'ensemble vide, il n'existe donc pas d'élément pouvant réfuter cette hypothèse : "P(0)" est vrai.
 Considérons un élément "k" de "N" tel que "P(k)" soit vrai, et posons un autre élément "n" de "N".
@@ -675,6 +727,13 @@ Donc, "P(k)" implique "P(successeur(k))" et "P(0)" est vrai : la propriété est
 Donc, pour tout "m" et "n" dans "N", le fait que "n" appartienne à "m" implique que "n" soit inclus dans "m".
 </p>
 <math><mforall> m, n <min> <mnatural>, n <min> m <mimp> n <mincluded> m</math>
+
+<h4 id="successor_is_injective">1.2.0.1 : L'application "successeur" entre "N" et "N" est injective</h4>
+<p>
+Prouvons que l'application "successeur" entre "N" et "N" est une application injective.
+Rappelons la définition de cette application :
+</p>
+<math>successeur : <mnatural> <mto> <mnatural>, n <mto> n <munion> {n}</math>
 <p>
 Procédons par l'absurde.
 Considérons deux "m" et "n" distincts de "N" tels que "successeur(m) = successeur(n)".
@@ -691,72 +750,18 @@ C'est l'exact même chose dans l'autre sens.
 </p>
 <math>n <min> successeur(n) = successeur(m) = m <munion> {m} <mimp> n <min> m</math>
 <p>
-Selon le lemme établi plus tôt, "m" est donc inclus dans "n" et "n" est donc inclus dans "m", ce qui implique (par double-inclusion) qu'ils sont égaux.
+Ici, comme "m" appartient à "n" et "n" appartient à "m", alors "m" est inclus dans "n" et "n" est inclus dans "m" (selon le théorème 1.2.0.0 <a href="#natural_number_inclusion">démontré ici</a>), ce qui implique (par double-inclusion) qu'ils sont égaux.
 Or, on les a supposés différents, ce qui est absurde.
 Donc, si "successeur(m) = successeur(n)", "m" ne peut pas être différent de "n" : ils sont donc forcément égaux.
 Cela équivaut exactement à la définition de l'injectivité de "successeur".
 </p>
 <math><mforall> m, n <min> <mnatural>, successeur(m) = successeur(n) <mimp> m = n</math>
 
-
-
-<h3>Les relations d'ordre sur les nombres entiers naturels</h3>
-
-<h4 id="natural_number_inferior_relation">1.2.1.0</h4>
+<h4 id="successor_element">1.2.0.2 : Lien entre l'application "successeur" et l'appartenance entre nombres entiers naturels</h4>
 <p>
-Prouvons que la relation "inférieur ou égal" est une relation d'ordre totale sur l'ensemble des nombres entiers naturels, avec comme relation d'ordre stricte associé la relation "strictement inférieur".
-Rappelons la définition de cette relation :
-</p>
-<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mequi> a <min> b <mor> a = b</math>
-<p>
-Ici, la réflexivité est immédiate (grâce au "OU a = b").
-</p>
-<math><mforall> a <min> <mnatural>, a = a <mimp> a <mltequal> a</math>
-<p>
-Pour l'antisymétrie, procédons par contraposée.
-Rappelons déjà ce que représente l'antisymétrie pour une relation "#" sur un ensemble "E" :
-</p>
-<math><mforall> a, b <min> E, a # b <mand> b # a <mimp> a = b</math></br>
-<p>
-Considérons deux nombres entiers naturels "a" et "b" distincts.
-Dans ce cas, "a est inclus dans b ET b est inclus dans a" est faux (pour être précis, au moins un des deux est faux), ce qui équivaut à dire que "a" n'est pas inclus dans "b" ou "b" n'est pas inclus dans "a".
-</p>
-<math><mforall> a, b <min> <mnatural>, a <mnotequal> b <mimp> <mnot>(a <mincluded> b <mand> b <mincluded> a) <mimp> <mnot>(a <mincluded> b) <mor> <mnot>(b <mincluded> a)</math></br>
-<p>
-On en déduit donc que "a" n'appartient pas à "b" ou que "b" n'appartient pas à "a" (par un résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="#successor_is_injective">juste ici</a>).
-</p>
-<math><mforall> a, b <min> <mnatural>, <mnot>(a <mincluded> b) <mor> <mnot>(b <mincluded> a) <mimp> <mnot>(a <min> b) <mor> <mnot>(b <min> a)</math></br>
-<p>
-Dans ce cas, "a &ltequal; b ET b &ltequal; a" est obligatoirement faux : le fait que "a" et "b" soient distincts implique que "a &ltequal; b ET b &ltequal; a" est faux.
-Par contraposée, si "a &ltequal; b ET b &ltequal; a" est vrai, alors "a" est forcément égal à "b".
-</p>
-<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mand> b <mltequal> a <mimp> a = b</math></br>
-<p>
-Pour la transitivité, nous devons étudier quelques cas précis.
-Rappelons déjà ce que représente la transitivité pour une relation "#" sur un ensemble "E" :
-</p>
-<math><mforall> a, b, c <min> E, a # b <mand> b # c <mimp> a # c</math></br>
-<p>
-Imaginons 3 nombres entiers naturels "a", "b" et "c".
-Un premier cas exotique est le cas "a = c", qui est vrai par réflexivité.
-Si "a = b", on peut voir que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" en remplaçant "b" par "a" dans la deuxième partie du "ET".
-Si "a" est différent de "b" et que "b = c", on peut voir que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" en remplaçant "b" par "c" dans la première partie du "ET".
-Dans tous les autres cas (les 3 nombres différents), le fait que "b" appartient à "c" implique que "b" est inclus dans "c" (résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="demo#successor_is_injective">juste ici</a>), et comme "a" appartient à "b", "a" appartient aussi à "c", prouvant que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" (et même, comme tous les nombres sont distincts, que "a &lt; b ET b &lt; c" implique "a &lt; c").
-</p>
-<math><mforall> a, b, c <min> E, a <mnotequal> b <mand> a <mnotequal> c <mand> b <mnotequal> c <mand> a # b <mand> b # c <mimp> a # c <mimp> a <min> b <mand> b <min> c <mimp> b <mincluded> c <mimp> a <min> c <min> a <mltequal> c</math></br>
-<p>
-La relation est réflexive, antisymétrique et transitive : c'est une relation d'ordre.
-</p>
-<p>
-De plus, prouvons qu'elle est totale.
-Premièrement, prenons un nombre entier naturel quelconque.
-Il y a deux possibilités pour ce nombre : il est soit égal à 0 (et donc, à l'ensemble vide), soit pas égal à 0 (et donc, différent de l'ensemble vide).
-Si ce nombre est différent de l'ensemble vide, par construction de l'ensemble des nombres entiers naturels (où l'on prend le "dernier" et l'on construit le prochain en faisant l'union du singleton du dernier nombre et du dernier nombre lui même), si 0 appartient ou est égal au dernier nomber, il appartiendra aussi au prochain nombre.
-Comme le premier élément est égal à 0, il va se répendre dans tout l'ensemble, et pour chaque nombre entier naturel, il sera égal à 0 ou 0 lui appartiendra.
-</p>
-<math><mforall> a <min> <mnatural>, a = 0 <mor> 0 <min> a</math>
-<p>
-Maintenant, posons une proposition "P(b)" avec "b" un nombre entier naturel tel que "P(b)" soit "pour tout nombre entier naturel "c", le fait que "c" appartienne à "b" implique que "b" soit le successeur de "c", ou que le successeur de "c" appartienne à "b"".
+Démontrons que pour tout nombre entier naturel "c", le fait que "c" appartienne à "b" implique que "b" est égal à "successeur(c)" ou que "successeur(c)" est inclus dans "b".
+Procédons pas récurrence.
+Posons une proposition "P(b)" avec "b" un nombre entier naturel tel que "P(b)" soit "pour tout nombre entier naturel "c", le fait que "c" appartienne à "b" implique que "b" soit le successeur de "c", ou que le successeur de "c" appartienne à "b"".
 Si "b = 0", "b" est l'ensemble vide, il n'existe donc pas de "c" qui puisse invalider l'hypothèse : elle est vraie par vacuité, et "P(0)" est vrai.
 Prenons maintenant un nombre "e" tel que "P(e)" soit vrai.
 </p>
@@ -781,30 +786,11 @@ Nous retrouvons exactement "P(successeur(e))".
 Donc, si "P(e)" est vrai, "P(successeur(e))" l'est aussi.
 Comme "P(0)" est vrai, "P(b)" est vraie pour tout "b" un nombre entier naturel.
 </p>
+
+<h4 id="natural_number_in_itself">1.2.0.3 : Non-appartenance d'un nombre entier naturel à lui-même</h4>
 <p>
-Maintenant, posons une nouvelle proposition "Q(g)" avec "g" un nombre entier naturel tel que "Q(g)" soit "pour tout nombre entier naturel "h", "h" appartient à "g", ou "g" appartient à "h", ou "g = h"".
-Si "g = 0", on sait que pour tout nombre entier naturel, "g" est égal à ce nombre (le cas "0") ou "g" appartient à ce nombre (les autres cas) : l'un des trois cas est vérifié, et "Q(0)" est vrai.
-Prenons maintenant un nombre "i" tel que "Q(i)" soit vrai.
-</p>
-<math><mforall> h <min> <mnatural>, h <min> i <mor> i <min> h <mor> h = i</math>
-<p>
-Si "h" appartient à "i" ou si "h = i", alors par construction de la fonction successeur, "h" appartiendra à "successeur(i)".
-Si "i" appartient à "h", alors on peut invoquer la proposition "P(h)" (qui est vrai) : pour tout nombre entier naturel "c", le fait que "c" appartienne à "b" implique que "b" soit le successeur de "c" ou que le successeur de "c" appartienne à "b".
-Comme "h" et "i" sont des nombres entiers naturels, on peut utiliser "i" à la place de "c" et "h" à la place de "b".
-Dans le premier cas, "h = successeur(i)".
-Dans le deuxième cas, "successeur(i)" appartient à "h".
-</p>
-<math><mforall> h <min> <mnatural>, h <min> successeur(i) <mor> successeur(i) <min> h <mor> h = successeur(i)</math>
-<p>
-Nous retrouvons exactement "Q(successeur(i))".
-Donc, "Q(i)" implique "Q(successeur(i))".
-Comme "Q(0)" est vrai, "Q(b)" est vraie pour tout "b" un nombre entier naturel.
-Pour rappel, dire que "a appartient à b" équivaut à dire que "a est strictement inférieur à b" : on peut donc démontrer la totalité de la relation "inférieur ou égal".
-</p>
-<math><mforall> a, b <min> <mnatural>, a <mlt> b <mor> a = b <mor> b <mlt> a <mimp> a <mltequal> b <mor> b <mltequal> a</math>
-<p>
-Remarque intéressante : on peut prouver que dans la première proposition avant l'implication, seulement une seule proposition dans le "OU" peut être vraie en même temps.
-Pour commencer, montrons un petit lemme.
+Démontrons qu'un nombre entier naturel n'appartient jamais à lui-même.
+Procédons par récurrence.
 Posons une proposition "R(j)" disant "j n'appartient pas à j".
 Si "j = 0", il est évident que "0" (l'ensemble vide) ne contient pas d'élément : il ne peut pas s'appartenir à lui-même, rendant "R(0)" vrai.
 Considérons un nombre entier naturel "k" tel que "R(k)" soit vrai.
@@ -824,20 +810,102 @@ Donc, si "R(k)" est vrai, "R(successeur(k))" l'est aussi.
 Comme "R(0)" est vrai, "R(j)" est vraie pour tout "j" un nombre entier naturel.
 </p>
 <math><mforall> a <min> <mnatural>, a <mnotin> a</math>
+
+
+
+<h3>Les relations d'ordre sur les nombres entiers naturels</h3>
+
+<h4 id="natural_number_inferior_relation">1.2.1.0 : La relation "inférieur ou égal" sur "N" est une relation d'ordre</h4>
 <p>
-Dans ce cas, si "a appartient à b", le fait que "a = b" implique que "b appartient à a", et donc que "a appartient à a", ce qui est absurde (selon la proposition "R(a)").
+Prouvons que la relation "inférieur ou égal" est une relation d'ordre totale sur l'ensemble des nombres entiers naturels, avec comme relation d'ordre stricte associé la relation "strictement inférieur".
+Rappelons la définition de cette relation :
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mequi> a <min> b <mor> a = b</math>
+<p>
+Ici, la réflexivité est immédiate (grâce au "OU a = b").
+</p>
+<math><mforall> a <min> <mnatural>, a = a <mimp> a <mltequal> a</math>
+<p>
+Pour l'antisymétrie, procédons par contraposée.
+Rappelons déjà ce que représente l'antisymétrie pour une relation "#" sur un ensemble "E" :
+</p>
+<math><mforall> a, b <min> E, a # b <mand> b # a <mimp> a = b</math></br>
+<p>
+Considérons deux nombres entiers naturels "a" et "b" distincts.
+Dans ce cas, "a est inclus dans b ET b est inclus dans a" est faux (pour être précis, au moins un des deux est faux), ce qui équivaut à dire que "a" n'est pas inclus dans "b" ou "b" n'est pas inclus dans "a".
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mnotequal> b <mimp> <mnot>(a <mincluded> b <mand> b <mincluded> a) <mimp> <mnot>(a <mincluded> b) <mor> <mnot>(b <mincluded> a)</math></br>
+<p>
+On en déduit donc que "a" n'appartient pas à "b" ou que "b" n'appartient pas à "a" (selon le théorème 1.2.0.0 <a href="#natural_number_inclusion">démontré ici</a>).
+</p>
+<math><mforall> a, b <min> <mnatural>, <mnot>(a <mincluded> b) <mor> <mnot>(b <mincluded> a) <mimp> <mnot>(a <min> b) <mor> <mnot>(b <min> a)</math></br>
+<p>
+Dans ce cas, "a &ltequal; b ET b &ltequal; a" est obligatoirement faux : le fait que "a" et "b" soient distincts implique que "a &ltequal; b ET b &ltequal; a" est faux.
+Par contraposée, si "a &ltequal; b ET b &ltequal; a" est vrai, alors "a" est forcément égal à "b".
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mand> b <mltequal> a <mimp> a = b</math></br>
+<p>
+Pour la transitivité, nous devons étudier quelques cas précis.
+Rappelons déjà ce que représente la transitivité pour une relation "#" sur un ensemble "E" :
+</p>
+<math><mforall> a, b, c <min> E, a # b <mand> b # c <mimp> a # c</math></br>
+<p>
+Imaginons 3 nombres entiers naturels "a", "b" et "c".
+Un premier cas exotique est le cas "a = c", qui est vrai par réflexivité.
+Si "a = b", on peut voir que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" en remplaçant "b" par "a" dans la deuxième partie du "ET".
+Si "a" est différent de "b" et que "b = c", on peut voir que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" en remplaçant "b" par "c" dans la première partie du "ET".
+Dans tous les autres cas (les 3 nombres différents), le fait que "b" appartient à "c" implique que "b" est inclus dans "c" (selon le théorème 1.2.0.0 <a href="#natural_number_inclusion">démontré ici</a>), et comme "a" appartient à "b", "a" appartient aussi à "c", prouvant que "a &ltequal; b ET b &ltequal; c" implique "a &ltequal; c" (et même, comme tous les nombres sont distincts, que "a &lt; b ET b &lt; c" implique "a &lt; c").
+</p>
+<math><mforall> a, b, c <min> E, a <mnotequal> b <mand> a <mnotequal> c <mand> b <mnotequal> c <mand> a # b <mand> b # c <mimp> a # c <mimp> a <min> b <mand> b <min> c <mimp> b <mincluded> c <mimp> a <min> c <min> a <mltequal> c</math></br>
+<p>
+La relation est réflexive, antisymétrique et transitive : c'est une relation d'ordre.
+</p>
+<p>
+De plus, prouvons qu'elle est totale.
+Premièrement, prenons un nombre entier naturel quelconque.
+Il y a deux possibilités pour ce nombre : il est soit égal à 0 (et donc, à l'ensemble vide), soit pas égal à 0 (et donc, différent de l'ensemble vide).
+Si ce nombre est différent de l'ensemble vide, par construction de l'ensemble des nombres entiers naturels (où l'on prend le "dernier" et l'on construit le prochain en faisant l'union du singleton du dernier nombre et du dernier nombre lui même), si 0 appartient ou est égal au dernier nomber, il appartiendra aussi au prochain nombre.
+Comme le premier élément est égal à 0, il va se répendre dans tout l'ensemble, et pour chaque nombre entier naturel, il sera égal à 0 ou 0 lui appartiendra.
+</p>
+<math><mforall> a <min> <mnatural>, a = 0 <mor> 0 <min> a</math>
+<p>
+Maintenant, posons une nouvelle proposition "Q(g)" avec "g" un nombre entier naturel tel que "Q(g)" soit "pour tout nombre entier naturel "h", "h" appartient à "g", ou "g" appartient à "h", ou "g = h"".
+Si "g = 0", on sait que pour tout nombre entier naturel, "g" est égal à ce nombre (le cas "0") ou "g" appartient à ce nombre (les autres cas) : l'un des trois cas est vérifié, et "Q(0)" est vrai.
+Prenons maintenant un nombre "i" tel que "Q(i)" soit vrai.
+</p>
+<math><mforall> h <min> <mnatural>, h <min> i <mor> i <min> h <mor> h = i</math>
+<p>
+Si "h" appartient à "i" ou si "h = i", alors par construction de la fonction successeur, "h" appartiendra à "successeur(i)".
+Si "i" appartient à "h", alors on peut invoquer un résultat démontré <a href="#successor_element">démontré juste ici</a> : pour tout nombre entier naturel "c", le fait que "c" appartienne à "b" implique que "b" soit le successeur de "c" ou que le successeur de "c" appartienne à "b".
+Comme "h" et "i" sont des nombres entiers naturels, on peut utiliser "i" à la place de "c" et "h" à la place de "b".
+Dans le premier cas, "h = successeur(i)".
+Dans le deuxième cas, "successeur(i)" appartient à "h".
+</p>
+<math><mforall> h <min> <mnatural>, h <min> successeur(i) <mor> successeur(i) <min> h <mor> h = successeur(i)</math>
+<p>
+Nous retrouvons exactement "Q(successeur(i))".
+Donc, "Q(i)" implique "Q(successeur(i))".
+Comme "Q(0)" est vrai, "Q(b)" est vraie pour tout "b" un nombre entier naturel.
+Pour rappel, dire que "a appartient à b" équivaut à dire que "a est strictement inférieur à b" : on peut donc démontrer la totalité de la relation "inférieur ou égal".
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mlt> b <mor> a = b <mor> b <mlt> a <mimp> a <mltequal> b <mor> b <mltequal> a</math>
+
+<h4 id="trichotomy">1.2.1.1 : Le principe de trichotomie</h4>
+<p>
+Démontrons le principe de trichotomie.
+Pour rappel, on sait que la relation "inférieur ou égal" est totale, donc :
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mor> b <mltequal> a <mimp> a <mlt> b <mor> a = b <mor> b <mlt> a <mimp></math>
+<p>
+Montrons que, pour tout couple de nombre entier naturel, seul une de ces proprositions est vraie.
+Si "a appartient à b", le fait que "a = b" implique que "b appartient à a", et donc que "a appartient à a", ce qui est absurde (selon le théorème 1.2.0.3 <a href="#natural_number_in_itself">démontré ici</a>).
 À l'inverse, si "b appartient à a", le fait que "a = b" est aussi absurde (selon le même raisonnement).
 De plus, si "a = b", le fait que "a appartient à b" ou que "b appartient à a" est absurde.
 Finalement, si "a appartient à b", le fait que "b appartient à a" implique que "a" est inclus dans "b" et que "b" est inclus dans "a", et donc (par double inclusion) que "a = b", ce qui rend le tout absurde.
 Comme "a appartient à b" équivaut à dire que "a est strictement inférieur à b", alors on retouver que soit "a est strictement inférieur à b", soit "b est strictement inférieur à a", soit "a = b", mais jamais deux d'entre eux en même temps.
 </p>
-<p>
-Avec tout cela, nous pouvons aussi dire que la relation "strictement inférieur" est antisymétrique et transitive.
-De plus, pour tout nombre entier naturel "a", "a" n'appartient pas à "a", alors la relation "strictement inférieur" est antiréflexive.
-On en conclut donc que la relation "strictement inférieur" (qui est donc la relation "(inférieur OU égal) ET pas égal") est bien l'ordre strict associé à la relation "inférieur ou égal".
-</p>
 
-<h4 id="natural_number_inferior_successor_stability">1.2.0.1</h4>
+<h4 id="natural_number_inferior_successor_stability">1.2.1.2 : Stabilité de l'application successeur par la relation "inférieur ou égal"</h4>
 <p>
 Prouvons que, pour tout nombre entier naturel "m" et "n", le fait que "m" est inférieur ou égal à "n" équivaut à dire que "successeur(m)" est inférieur ou égal à "successeur(n)".
 Pour rappel, si "m" est inférieur ou égal à "n", "m" est soit égal à "n", soit strictement inférieur à "n".
@@ -855,7 +923,7 @@ Dans ce cas, "m" appartient à "n".
 </p>
 <math>m <mlt> n <mequi> m <min> n</math>
 <p>
-Nous savons donc que soit "n = successeur(m)", soit "successeur(m)" appartient à "n" (selon un résultat démontré en parallèle de la relation d'ordre totale "inférieur ou égal", <a href="#natural_number_inferior_relation">juste ici</a>).
+Nous savons donc que soit "n = successeur(m)", soit "successeur(m)" appartient à "n" (selon le théorème 1.2.0.2, <a href="#successor_element">juste ici</a>).
 </p>
 <math>m <min> n <mimp> n = successeur(m) <mor> successeur(m) <min> n</math>
 <p>
@@ -879,7 +947,7 @@ Si "successeur(m) = n", comme "m" appartient à "successeur(m)", cela implique q
 </p>
 <math>successeur(m) = n <mimp> m <min> n <mimp> m <mlt> n</math>
 <p>
-Si "successeur(m)" appartient à "n", "successeur(m)" est inclus dans "n" (par un résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="#successor_is_injective">juste ici</a>).
+Si "successeur(m)" appartient à "n", "successeur(m)" est inclus dans "n" (selon le théorème 1.2.0.0, <a href="#natural_number_inclusion">juste ici</a>).
 Comme "m" appartient à "successeur(m)", cela implique que "m" appartient à "n", et donc que "m" est strictement inférieur à "n", et donc que "m" est inférieur ou égal à "n".
 </p>
 <math>successeur(m) <min> n <mimp> successeur(m) <mincluded> n <mimp> m <min> n <mimp> m <mlt> n</math>
@@ -888,7 +956,7 @@ Dans tous les cas possibles, le fait que "successeur(m)" soit inférieur ou éga
 Les deux implications sont démontrées : par double implication, le fait que "m" est inférieur ou égal à "n" équivaut à dire que "successeur(m)" est inférieur ou égal à "successeur(n)".
 </p>
 
-<h4 id="natural_number_injection_implies_inferior">1.2.0.2</h4>
+<h4 id="natural_number_injection_implies_inferior">1.2.1.3 : L'existence d'une injection implique l'infériorité</h4>
 <p>
 Démontrons que le fait qu'il existe une injection entre deux nombres entiers naturels implique que le premier nombre est inférieur ou égal au second.
 Procédons par récurrence.
@@ -897,7 +965,7 @@ Posons "P(m)" la proposition "pour tout nombre entier naturel n, le fait qu'il e
 <p>
 Vérifions le cas où "m = 0".
 Ici, pour tout nombre entier naturel "n", nous savons qu'il existe une application allant de "0" à "n" et étant une injection : l'application vide.
-De plus, nous savons que "n" est soit égal à "0", soit "0" appartient à "n" (par un résultat démontré en parallèle de l'injectivité de la fonction successeur, <a href="#successor_is_injective">juste ici</a>).
+De plus, nous savons que "n" est soit égal à "0", soit "0" appartient à "n" (selon le théorème 1.2.0.2 <a href="#successor_element">démontré ici</a>).
 Cela implique donc que pour tout "n", "0" est inférieur ou égal à "n".
 Comme pour tout "n", il existe une injection de "0" vers "n" et "0" est inférieur ou égal à "n", alors l'implication "il existe une injection entre "0" et "n" implique que "0" est inférieur ou égal à "n"" est vérifiée.
 </p>
@@ -920,7 +988,7 @@ Considérons une nouvelle application "c" allant de "successeur(i)" vers "j", re
 <math>c : successeur(i) <mto> j, c = b <mcomp> f</math></br>
 <p>
 Prenons un élément "l" appartenant à "i" : il appartient aussi à "successeur(i)", et a donc une image par "c".
-Or, comme "i" ne s'appartient pas à lui-même (selon un résultat démontré en parallèle de la relation d'ordre totale "inférieur ou égal", <a href="#natural_number_inferior_relation">juste ici</a>)., "i" et "l" sont forcément différents, et donc "c(i)" et "c(l)" aussi (par injectivité de "c").
+Or, comme "i" ne s'appartient pas à lui-même (selon le théorème 1.2.0.3 <a href="#natural_number_in_itself">démontré ici</a>)., "i" et "l" sont forcément différents, et donc "c(i)" et "c(l)" aussi (par injectivité de "c").
 Cependant, comme on passe "f" à la bijection "b", "c(i)" est égal à "k", donc "c(l)" n'est pas égal à "k", ce qui veut dire qu'il appartient à "k" (par construction de la fonction successeur).
 Si on restreint "c" par "i" seulement, on obtient une application allant de "i" vers "j", étant toujours une injection.
 Cependant ici, "k" n'a pas d'antécédent dans la restriction de "c" par "i" (car "i" n'appartient pas à "i", et que "c(i) = k"), on peut donc restreindre l'ensemble d'arrivée à "k" seulement.

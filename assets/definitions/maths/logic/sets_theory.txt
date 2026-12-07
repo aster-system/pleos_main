@@ -29,7 +29,7 @@
 <new_definition name="cardinal">
     <content>le cardinal d'un ensemble est une façon de représenter le nombre d'éléments que contient l'ensemble</content>
     <content name="set_finite">le cardinal d'un ensemble fini est un nombre (entier naturel) représentant le nombre d'éléments distincts appartenant à l'ensemble</content>
-    <content name="set_finite_rigorous">le cardinal d'un ensemble fini "E" représente le nombre entier naturel "n" tel qu'il existe une bijection entre son ensemble associé et "E"</content>
+    <content name="set_finite_rigorous">le cardinal d'un ensemble fini "E" représente le nombre entier naturel "n" tel qu'il existe une bijection entre "n" et "E"</content>
 </new_definition>
 <new_definition name="pair">
     <content>une paire est ensemble fini de cardinal 2 (il ne contient que deux éléments)</content>
@@ -42,6 +42,9 @@
     <content>un singleton est ensemble fini de cardinal 1 (il ne contient qu'un seul élément)</content>
 </new_definition>
 
+<new_definition name="cantor_bernstein_theorem">
+    <content type="theorem">pour tout ensembles "E" et "F", le fait qu'il existe une injection de "E" vers "F" et une injection de "F" vers "E" implique qu'il existe une bijection de "E" vers "F"</content>
+</new_definition>
 <new_definition name="cantor_theorem">
     <content type="theorem">pour tout ensemble "E", il n'existe pas de surjection de "E" sur son ensemble des parties</content>
 </new_definition>

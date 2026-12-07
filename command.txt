@@ -1,9 +1,19 @@
-graphic
+table
 
 -p
 
-<graphic width=5000 height=5000>
-  <background_color white>
-  <base width=15 height=15>
-  <scalar_field formula=(x*y+3*x+2*y*-1)/(4*x+2*y+2*x*y*-1)>
-</graphic>
+<table width=5000 height=5000>
+  <case x=1 y=0 font_size=50 content="a">
+  <case x=2 y=0 font_size=50 content="b">
+  <case x=3 y=0 font_size=50 content="c">
+
+  <case x=0 y=1 font_size=50 content="a">
+  <case x=0 y=2 font_size=50 content="b">
+  <case x=0 y=3 font_size=50 content="c">
+
+  <case x=1 y=1 font_size=50 content="x" background_color=green>
+  <case x=2 y=2 font_size=50 content="" background_color=green>
+  <case x=3 y=3 font_size=50 content="x" background_color=green>
+  <case x=3 y=1 font_size=50 content="x">
+  <case x=1 y=2 font_size=50 content="x">
+</table>

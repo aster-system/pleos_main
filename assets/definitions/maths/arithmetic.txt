@@ -27,6 +27,10 @@
     <content>les nombres entiers relatifs représentent une extension de l'ensemble des nombres entiers naturels, rajoutant des nombres inférieur à 0, nommés nombres négatifs</content>
 </new_definition>
 
+<new_definition name="trichotomy">
+    <content>le principe de trichotomie est un résultat mathématique disant que pour deux nombres "a" et "b", soit "a" est strictement inférieur à "b", soit "a = b", soit "a" est strictement supérieur à "b" (au moins l'un d'entre eux est toujours vrai, et il implique que les deux autres sont faux)</content>
+</new_definition>
+
 <new_definition name="logarithm">
     <content>le logarithme est une fonction, prenant un nombre "a" quelconque et qui, pour un nombre "b" fixé, y associe le nombre auquel il faut mettre "b" à la puissance pour obtenir "a"</content>
 </new_definition>
