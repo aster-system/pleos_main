@@ -1010,159 +1010,83 @@ Donc, le fait qu'il existe une injection entre deux nombres entiers naturels imp
 
 
 
-<h4>1.2.0.1</h4>
-<p>
-Prouvons que, pour tout nombre entier naturel "n", "n + successeur(0) = successeur(0) + n".
-Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel "n", P(n) = "n + successeur(0) = successeur(0) + n".</br>
-Déjà, par définition de l'addition :
-</p>
-<math>0 + successeur(0) = successeur(0) = 1</math></br>
-<math>successeur(0) + 0 = successeur(0) = 1</math>
-<p>
-Donc, P(0) est vraie.
-</p>
-<p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
-</p>
-<math><mforall>k<min>N,k + successeur(0) = successeur(0) + k</math>
-<p>
-Appliquons notre équivalence vue plus haut (avec le théorème 1.2.0.0) :
-</p>
-<math>k + successeur(0) = successeur(0) + k <mequi> successeur(k + successeur(0)) = successeur(successeur(0) + k)</math>
-<p>
-Selon la définition de l'addition :
-</p>
-<math>successeur(k + successeur(0)) = k + successeur(successeur(0)) = k + successeur(successeur(0) + 0) = k + successeur(0) + successeur(0) = successeur(k) + successeur(0)</math>
-<p>
-De plus, toujours selon la définition de l'addition :
-</p>
-<math>successeur(successeur(0) + k) = successeur(0) + successeur(k)</math>
-<p>
-Donc :
-</p>
-<math>successeur(k) + successeur(0) = successeur(0) + successeur(k)</math>
-<p>
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) est vraie et P(k) implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
-Finalement :
-</p>
-<math><mforall>n<min>N,n + successeur(0) = successeur(0) + n</math>
+
+
 
 <h3 id="addition">L'opération addition</h3>
 
-<h4>1.2.1.0</h4>
+<h4 id="natural_number_addition_associativity">1.2.1.0 : L'ordre de réalisation d'une addition n'a pas d'importance</h4>
 <p>
-Prouvons que l'addition entre tous nombres entiers naturels donne un nombre entier naturel (et donc que l'addition est stable sur l'ensemble des nombres entiers naturels, selon le chapitre 2).
+Démontrons que, pour tout nombre entier naturel a, b et c : "(a + b) + c = a + (b + c)" (et donc, que les parenthèses / ordre des additions n'ont pas d'importance, ou que l'addition est associative dans l'ensemble des nombres entiers naturels).
 Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel m, P(m) = "pour tout nombre entier naturel n, n + m est un nombre entier naturel".</br>
-Déjà, par définition de l'addition, pour tout nombre entier naturel "n", "n + 0 = n".
-Comme nous l'avons dit, "n" est un nombre entier naturel.
-Donc, P(0) est vraie.
-</p>
-<p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
-</p>
-<math><mforall>n, k<min>N,<mexists>q<min>N, n + k = q</math>
-<p>
-Déjà, comme P(k), alors q est un nombre entier naturel.
-Par définition de N, successeur(k) = k + 1 est un nombre entier naturel.
-Comme on rajoute un "+ 1" (et donc, que l'on applique la fonction successeur) à gauche de l'égalité, on doit en rajouter un à droite de l'égalité pour en obtenir une équivalence (comme nous l'avons vu plus haut, dans le théorème 1.2.0.0).
-Donc :
-</p>
-<math>n + k = q <mequi> successeur(n + k) = n + successeur(k) = successeur(q) = n + k + 1 = q + 1</math>
-<p>
-Ici, par définition de N, successeur(q) un nombre entier naturel.
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) est vraie et P(k) implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
-Finalement :
-</p>
-<math><mforall>n, k<min>N,<mexists>a<min>N, n + k = a</math>
-
-<h4>1.2.1.1</h4>
-<p>
-Démontrons que, pour tout nombre entier naturel a, b et c : (a + b) + c = a + (b + c) (et donc, que les parenthèses / ordre des additions n'ont pas d'importance, ou que l'addition est associative dans l'ensemble des nombres entiers naturels selon le chapitre 2).
-Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel c, P(c) = "pour tout nombre entier naturel a et b, (a + b) + c = a + (b + c)".</br>
+Posons la propriété "P" telle que pour tout nombre entier naturel c, "P(c)" = "pour tout nombre entier naturel a et b, (a + b) + c = a + (b + c)".</br>
 Déjà, par définition de l'addition, si c = 0, alors :
 </p>
 <math>(a + b) + c = a + b</math></br>
 <math>a + (b + c) = a + (b) = a + b</math>
 <p>
-Donc, P(0) est vraie.
-Maintenant, cherchons P(1).
-</p>
-<math>(a + b) + c = (a + b) + 1 = successeur(a + b)</math></br>
-<math>a + (b + c) = a + (b + 1) = a + successeur(b) = successeur(a + b)</math>
-<p>
-Donc, P(1) est vraie.
-</p>
-<p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque supérieur ou égal à 1, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
+Donc, "P(0)" est vraie.
+Ensuite, prouvons que si "P(k)" avec k un nombre entier naturel quelconque, alors "P(S(k))".
+Commençons par supposer que "P(k)" soit vrai. 
 </p>
 <math><mforall>a, b<min>N, (a + b) + k = a + (b + k)</math>
 <p>
-Appliquons notre équivalence vue plus haut (avec le théorème 1.2.0.0, en rajoutant des parenthèses) :
+Utilisons l'application "successeur" des deux côtés :
 </p>
-<math><mforall>a, b<min>N, (a + b) + k = a + (b + k) <mequi> ((a + b) + k) + 1 = (a + (b + k)) + 1</math>
+<math><mforall>a, b<min>N, (a + b) + k = a + (b + k) <mimp> successeur((a + b) + k) = successeur(a + (b + k))</math>
 <p>
-Dans le cas de nos deux formes appliquons l'hypothèse de récurrence :
+Ici, développons cette formule grâce à la définition de l'addition :
 </p>
-<math><mforall>a, b<min>N, ((a + b) + k) + 1 = (a + (b + k)) + 1 = (a + b) + (k + 1) = a + ((b + k) + 1)</math>
+<math>successeur((a + b) + k) = (a + b) + successeur(k)</math></br>
+<math>successeur(a + (b + k)) = a + successeur(b + k) = a + (b + successeur(k))</math></br>
+<math><mimp> (a + b) + successeur(k) = a + (b + successeur(k))</math>
 <p>
-Réappliquons-là à droite :
-</p>
-<math><mforall>a, b<min>N, (a + b) + (k + 1) = a + ((b + k) + 1) = a + (b + (k + 1))</math>
-<p>
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) et P(1) est vraie et P(k) pour tout cas supérieur ou égal à 1 implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
+Nous reconnaissons donc la forme de "P(S(k))".
+Donc, si "P(k)" est vraie, "P(S(k))" l'est aussi.
+Donc, P(0) est vraie et, pour tout nombre entier naturel "k", P(k) implique P(S(k)).
 Finalement :
 </p>
 <math><mforall>a, b, c<min>N, (a + b) + c = a + (b + c)</math>
 
-<h4>1.2.1.2</h4>
+<h4 id="natural_number_addition_commutativity">1.2.1.1 : L'ordre des éléments autour du symbole d'addition n'a pas d'importance</h4>
 <p>
-Démontrons que, pour tout nombre entier naturel "a" et "b" : "a + b = b + a" (et donc, que l'addition est commutative dans l'ensemble des nombres entiers naturels selon le chapitre 2).
+Démontrons que, pour tout nombre entier naturel "a" et "b" : "a + b = b + a" (et donc, que l'addition est commutative dans l'ensemble des nombres entiers naturels).
 Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel b, P(b) = "pour tout nombre entier naturel a, a + b = b + a".</br>
-Déjà, par définition de l'addition, si b = 0, alors :
+Posons la proposition "P" telle que pour tout entier naturel "b", "P(b)" = "pour tout nombre entier naturel a, a + b = b + a".
+Vérifions le cas où "b = 0" :
 </p>
 <math>a + b = a + 0 = 0 + a = a</math>
 <p>
-Donc, P(0) est vraie.
+Donc, "P(0)" est vraie.
+Ensuite, vérifions "P(1)".
+Pour cela, nous aurons besoin d'une nouvelle récurrence.
+Posons la proposition "Q" telle que pour tout entier naturel "c", "Q(c)" = "c + successeur(0) = successeur(0) + c".
+Ici, "0 + successeur(0) = successeur(0) + 0 = successeur(0)", donc "Q(0)" est vrai.
+De plus, considérons un nombre entier naturel "k" tel que "Q(k)" soit vrai.
 </p>
+<math>k + successeur(0) = successeur(0) + k</math></br>
 <p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque supérieur ou égal à 0, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
+Appliquons l'application successeur des deux côtés.
+</p>
+<math>k + successeur(0) = successeur(0) + k <mimp> successeur(k + successeur(0)) = successeur(successeur(0) + k)</math>
+<p>
+Par définition de l'addition et comme l'ordre de réalisation dans une addition n'importe pas (selon le résultat <a href="#natural_number_addition_associativity">démontré ici</a>) :
+</p>
+<math>successeur(k + successeur(0)) = k + successeur(successeur(0)) = k + (successeur(0) + successeur(0)) = (k + successeur(0)) + successeur(0) = successeur(k) + successeur(0)</math></br>
+<math>successeur(successeur(0) + k) = successeur(0) + successeur(k)</math></br>
+<math><mimp> successeur(k) + successeur(0) = successeur(0) + successeur(k)</math>
+<p>
+Nous reconnaissons donc la forme de "Q(successeur(k))".
+Donc, si "Q(k)" est vraie, "Q(successeur(k))" l'est aussi : "Q(n)" est vrai pour tout nombre entier naturel "n".
+Donc, "P(1)" est vraie.
+Ensuite, prouvons que si "P(k)" est vrai avec k un nombre entier naturel quelconque, alors "P(successeur(k))".
+Commençons par supposer que "P(k)" soit vrai.
 </p>
 <math>a + k = k + a</math>
 <p>
-Appliquons notre équivalence vue plus haut (avec le théorème 1.2.0.0, en rajoutant des parenthèses) :
+Utilisons l'application "successeur" des deux côtés :
 </p>
-<math>a + k = k + a <mequi> successeur(a + k) = successeur(k + a)</math>
+<math>a + k = k + a <mimp> successeur(a + k) = successeur(k + a)</math>
 <p>
 Par définition de l'addition, selon la partie gauche de notre relation :
 </p>
@@ -1172,23 +1096,37 @@ Selon la partie droite :
 </p>
 <math>successeur(k + a) = k + successeur(a) = k + (a + successeur(0))</math>
 <p>
-Or, selon la règle d'associativité (théorème 1.2.1.1) et selon le fait que nous pouvons interchanger la place de successeur(0) (théorème 1.2.0.1) :
+Or, l'ordre de réalisation d'une addition n'a pas d'importance (selon le résultat <a href="#natural_number_addition_associativity">démontré ici</a>) et selon le fait que nous pouvons interchanger la place de "successeur(0)" (car "P(1)" est vrai) :
 </p>
 <math>k + (a + successeur(0)) = k + (successeur(0) + a) = (k + successeur(0)) + a = successeur(k) + a</math>
 <p>
 Donc :
 </p>
-<math>a + successeur(k) = successeur(k) + a = a + (k + 1) = (k + 1) + a</math>
+<math>a + successeur(k) = successeur(k) + a</math>
 <p>
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
+Nous reconnaissons donc la forme de "P(successeur(k))".
+Donc, si "P(k)" est vraie, "P(successeur(k))" l'est aussi.
 </p>
 <p>
-Donc, P(0) est vraie et P(k) pour tout "k" supérieur à 0 implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
+Donc, "P(0)" est vraie et, pour tout nombre entier naturel "k", "P(k)" implique P(successeur(k)) : "P(n)" est vrai pour tout nombre entier naturel "n".
 Finalement :
 </p>
 <math><mforall>a, b<min>N, a + b = b + a</math>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <h4>1.2.1.3</h4>
 <p>

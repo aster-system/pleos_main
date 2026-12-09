@@ -9,7 +9,7 @@
     <content>le développement décimal d'un nombre quelconque est une façon d'écrire ce nombre représentant sa partie entière, suivie d'un séparateur (généralement une virgule ou un point), puis de chiffres, permettant un comportement arithmétique équivalent à celui de ses autres écritures possibles</content>
 </new_definition>
 <new_definition name="natural_number">
-    <content name="addition">une addition entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur partant de "a" obtenue après la répétition de "b" fois l'application "successeur"</content>
+    <content name="addition">une addition entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur que l'on obtient quand on met "a" objets et "b" objets à côté, et que l'on compte le nombre total d'objets que l'on a</content>
     <content name="bigger">un nombre entier naturel "a" est dit supérieur à un nombre entier naturel "b" si "a" objects représente plus d'objects que "b" objects</content>
     <content name="division">une division entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" (nommée le "diviseur") et "b" (nommé le dividende), donnant comme valeur la valeur dont il faut multiplier "b" pour obtenir "a"</content>
     <content name="lower">un nombre entier naturel "a" est dit inférieur à un nombre entier naturel "b" si "a" objects représente moins d'objects que "b" objects</content>

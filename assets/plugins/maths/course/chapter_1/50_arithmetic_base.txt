@@ -298,46 +298,126 @@ La démonstration des autres propriétés nécessaires est très rapide : premi�
 Deuxièmement, la symétrie se vérifie en disant que si, pour deux ensembles "E" et "F", "E" et "F" ont le même cardinal "n", alors on peut échanger le sens dans l'égalité "Card(E) = Card(F)", de manière équivalente.
 Finalement, la transitivité se vérifie en disant que, pour trois ensembles "E", "F" et "G", si "E" a le même cardinal que "F" et que "F" a le même cardinal que "G", alors "E" a le même cardinal que "G".
 Cette relation est bien une relation d'équivalence.
+</p>
+<p>
+Voyons un dernier petit résultat : <span class="important">pour deux ensembles "E" et "F" finis, le fait qu'il existe une injection de "E" vers "F" implique que le cardinal de "E" est inférieur ou égal au cardinal de "F"</span>.
+En effet, on sait par définition qu'il existe une bijection "a" entre "E" et "Card(E)", une bijection "b" entre "F" et "Card(F)", et une injection "g" entre "E" et "F".
+Si on compose (dans l'ordre d'utilisation des applications) la réciproque de "a" par la composée de "g" par "b", on obtient une application allant de "Card(E)" vers "Card(F)", étant une injection (par composition de bijections / injections).
+Cette application va prendre chaque élément de "Card(E)", le transformer en un élément de "E" par la réciproque de "a", puis le passer à "F" par l'injection "g", puis le passer dans "Card(F)" avec "b".
+On a donc une injection entre "Card(E)" et "Card(F)".
+Or, nous avons démontré plus haut que pour tout couple de nombre entier naturel "m" et "n", le fait qu'il existe une injection entre "m" et "n" implique que "m" soit inférieur ou égal "n".
+Donc, le cardinal de "E" est inférieur ou égal au cardinal de "F".
+Ici, <span class="important">un corollaire de ce théorème est que le fait que "E" soit inclus dans "F" implique que le cardinal de "E" est inférieur ou égal à celui de "F" (on prend pour ça l'injection allant de "E" vers "F" qui associe "x" dans "F" à chaque élément "x" de "E")</span>.
+</p>
+<math><mforall> E, F, E <mincluded> F <mimp> Card(E) <mltequal> Card(F)</math>
+<p>
+En réalité, ce théorème se comprend très bien avec une illustration.
+</p>
+<graphic>
+<background_color white>
+<base draw=0>
+
+<circle x=-2 y=0 radius_x=3/2 radius_y=4>
+<text x=-2 y=2 content="0"></text>
+<text x=-2 y=1 content="1"></text>
+<text x=-2 y=0 content="2"></text>
+<text x=-2 y=-1 content="3"></text>
+
+<circle x=2 y=0 radius_x=3/2 radius_y=4>
+<text x=2 y=2 content="0"></text>
+<text x=2 y=1 content="1"></text>
+<text x=2 y=0 content="2"></text>
+<text x=2 y=-1 content="3"></text>
+<text x=2 y=-2 content="4"></text>
+
+<line x_1=-3/2 y_1=2 x_2=3/2 y_2=2 color=black>
+<line x_1=-3/2 y_1=1 x_2=3/2 y_2=1 color=black>
+<line x_1=-3/2 y_1=0 x_2=3/2 y_2=-1 color=black>
+<line x_1=-3/2 y_1=-1 x_2=3/2 y_2=-2 color=black>
+</graphic>
+<p>
+Beaucoup d'autres résultats plus ou moins simples peuvent être démontrés grâce à ce concept.
 <span class="important">Nous re-traiterons de cette notion dans la partie dédiée au dénombrement et à la combinatoire un peu plus tard, pour l'explorer en prodonfeur</span>.
 </p>
-
-
-
-
-
-
-
-
-
-
 
 <p>
 Pour manipuler les nombres entiers naturels, il existe un élément de syntaxe très pratique : l'opération.
 <span class="important"><definition name="operation"></span>.
 Cette définition est très générale, car souvent, la définition précise du mot "opération" est ambiguë.
-Cependant, <span class="important">une opération (comme "2 + 3") n'est pas une proposition, et donc pas une relation, bien qu'il soit courant de mettre en relation une opération avec un résultat juste, ou non (comme "2 + 3 = 5", qui est une relation juste)</span>.
-Généralement, une opération prend 1 ou 2 éléments en entrée.
-Les cas les plus célèbres sont l'addition et la multiplication.
+Selon l'opération utilisée (et avec quel objet), la notation utilisée peut être très différente.
+Cependant, <span class="important">la notation usuelle dans le cas d'une opération de deux valeurs est de noter ces deux valeurs autour d'un symbôle dédié à l'opération</span>.
 </p>
-
+<math>4 # 2</math>
+<p>
+Cependant attention : <span class="important">une opération (comme "2 # 3") n'est pas une proposition, et donc pas une relation, mais n'est qu'une simple formule mathématique (bien qu'il soit courant de mettre en relation une opération avec un résultat juste ou non, comme "2 + 3 = 5", qui est une relation juste)</span>.
+Il existe cependant une façon permettant une grande rigueur pour définir ce concept d'opération entre deux éléments : les lois de composition.
+<span class="important"><definition name="composition_law"></span>.
+Dans ce cas, on définit une opération comme une application, associant à un couple le résultat du calcul attendu par l'opération.
+Pour que cela marche, il faut donc que l'opération respecte les mêmes contraintes que celles des applications (chaque couple a une image, qui est unique).
+Ici, <span class="important">on peut facilement passer de la notation "formule" à l'application, en disant que le résultat de l'opération dans une formule s'obtient en passant le couple constitué des éléments autour du symbole (le premier élément est celui à gauche et le second est celui à droite) dans l'application</span>.
+Par exemple, pour obtenir le résultat dans l'opération "2 # 3", le couple que l'on passe à l'application est le couple "(2, 3)".
+</p>
+<math>l : A <mtimes> B <mto> A</math></br>
+<math><mforall> (a, b) <min> A <mtimes> B, a # b = l((a, b))</math>
 <p>
 L'opération la plus élémentaire entre deux nombres entiers naturels est l'addition.
-D'un point de vue rigoureux, <span class="important"><definition name="natural_number-addition"></span>.
-Comme tout le monde le sait, elle se note avec une croix "+".
+D'un point de vue intuitif, <span class="important"><definition name="natural_number-addition"></span>.
 Le résultat d'une opération est nommée une somme.
-On peut la définir (itérativement) comme ceci :
+</p>
+<graphic ratio_base>
+<background_color white>
+<base draw=0 width=15 height=10>
+<circle x=-5 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=-5 y=1 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=-1 radius=1/4 border_width=0 color=black>
+<text x=-5/2 y=0 font_size_in_scale=1>+</text>
+<circle x=0 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=0 y=1 radius=1/4 border_width=0 color=black>
+<circle x=0 y=0 radius=1/4 border_width=0 color=black>
+<circle x=0 y=-1 radius=1/4 border_width=0 color=black>
+<text x=5/2 y=0 font_size_in_scale=1>=</text>
+<circle x=5 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=5 y=2 radius=1/4 border_width=0 color=black>
+<circle x=5 y=1 radius=1/4 border_width=0 color=black>
+<circle x=5 y=0 radius=1/4 border_width=0 color=black>
+<circle x=5 y=-1 radius=1/4 border_width=0 color=black>
+<circle x=5 y=-2 radius=1/4 border_width=0 color=black>
+</graphic>
+<p>
+Pour la définir rigoureusement, il faut la définir de manière récurrente (on va la définir telle que le premier cas est le cas où le deuxième nombre entier naturel est 0, et que tous les cas suivants utilisent le cas précédent).
+Avec cette définition, <span class="important">on peut construire une application allant de l'ensemble des couples de nombres entiers naturels vers l'ensemble des nombres entiers naturels (où il est très simple de voir que chaque couple aura une unique image étant un nombre entier naturel)</span>.
+On obtient donc cette définition :
 </p>
 <math><mforall> n <min> N, n + 0 = n</math></br>
 <math><mforall> n, a <min> N, n + successeur(a) = successeur(n + a)</math></br>
-<p>
-Cette définition est une définition un peu complexe pour parler de l'addition comme nous la connaissons tous.
-<span class="important">Elle est parfaitement équivalente au fait d'imaginer "x" et "y" objets dans sa tête, de les mettre à côté, et de compter la totalité des nombres, comme appris en petite section</span>.
-</p>
+<math>s = <mi>2</mi><mo>+</mo><mi>3</mi></math></br>
 <math>s = <mi>successeur(successeur(0))</mi><mo>+</mo><mi>successeur(successeur(successeur(0)))</mi></math></br>
-<math>s = <mi>successeur(successeur(successeur(successeur(successeur(0)))))</mi></math></br>
-<math><mi>2</mi><mo>+</mo><mi>3</mi><mo>=</mo><mi>5</mi></math>
+<math>s = successeur(successeur(successeur(0)) + successeur(successeur(0)))</math></br>
+<math>s = successeur(successeur(successeur(successeur(0)) + successeur(0)))</math></br>
+<math>s = successeur(successeur(successeur(successeur(successeur(0) + 0))))</math></br>
+<math>s = successeur(successeur(successeur(successeur(successeur(0) + 0)))) = 5</math></br>
+<math>s = 2 + 3 = 5</mi></math>
 <p>
-Pour tout nombre entier naturel, <span class="important">additionner deux nombres entiers naturels donnera toujours comme résultat un nombre entier naturel</span> (<a href="demo">démontré ici par récurrence</a>).
+Petit remarque : <span class="important">on peut définir l'addition dans l'autre sens, de manière parfaitement équivalente</span>.
+En effet, on peut facilement observer que les opérations avec l'addition définit comme au dessus donnent exactement le même résultat que celle définit dans l'autre sens.
+</p>
+<math><mforall> n <min> N, 0 + n = n</math></br>
+<math><mforall> n, a <min> N, successeur(a) + n = successeur(a + n)</math></br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p>
 Dans le cas où l'un des deux nombres est 0, <span class="important">le résultat de l'opération donne le nombre qui n'est pas 0 (ou 0 si les deux nombres sont 0)</span>.
 De plus, l'ordre de réalisation de plusieurs additions entre elles n'a pas d'importance sur le résultat final (<a href="demo">démontré ici par récurrence</a>) : (2 + 3) + 4 = 2 + (3 + 4) = 9.
 </p>
