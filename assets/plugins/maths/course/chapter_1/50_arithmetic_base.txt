@@ -156,6 +156,8 @@ Dans ce cas, <span class="important">il existe une application réciproque à ce
 
 
 
+<h3>Les ordres usuels sur les nombres entiers naturels</h3>
+
 <p>
 Avec tout ça, nous pouvons définir une relation d'ordre précise (et très simple) dans l'ensemble des nombres entiers naturels : inférieur ou égal.
 Intuitivement parlant, <span class="important"><definition name="natural_number-lower"></span>.
@@ -236,6 +238,11 @@ C'est la même chose pour la relation "strictement supérieur".
 <math><mforall> a, b <min> <mnatural>, b <mltequal> a <mequi> a <mgequal> b</math></br>
 <math><mforall> a, b <min> <mnatural>, b <mlt> a <mequi> a <mgt> b</math></br>
 <math>3 <mgt> 1</math>
+
+
+
+<h3>Redéfinir le "cardinal"</h3>
+
 <p>
 Avec tout ce que nous avons construit ici, nous allons pouvoir re-définir de manière ultra rigoureuse un objet que nous avons déjà croisé : le cardinal d'un ensemble fini.
 Pour rappel, intuitivement parlant, <span class="important"><definition name="cardinal"></span>.
@@ -336,9 +343,27 @@ En réalité, ce théorème se comprend très bien avec une illustration.
 <line x_1=-3/2 y_1=-1 x_2=3/2 y_2=-2 color=black>
 </graphic>
 <p>
+D'ailleurs, <span class="important">ce théorème peut être utilisé pour proposer une preuve du théorème de Cantor-Bernstein dans le cas fini (mais pas infini)</span>.
+En effet, considérons deux ensembles "E" et "F" tel qu'il existe une injection entre "E" et "F" et une injection entre "F" et "E".
+Dans ce cas, le cardinal de "E" est inférieur ou égal au cardinal de "F" et le cardinal de "F" est inférieur ou égal au cardinal de "E" : le cardinal de "E" est égal au cardinal de "F", il existe donc une bijection entre "E" est "F".
 Beaucoup d'autres résultats plus ou moins simples peuvent être démontrés grâce à ce concept.
 <span class="important">Nous re-traiterons de cette notion dans la partie dédiée au dénombrement et à la combinatoire un peu plus tard, pour l'explorer en prodonfeur</span>.
 </p>
+<p>
+Il y a cependant un cas un peu bizarre à traiter : le cardinal d'un ensemble infini.
+En effet, on peut se demander quel est le cardinal de l'ensemble des nombres entiers naturels.
+Ici, <span class="important">l'étude des cardinaux d'ensembles infinis est terriblement plus complexe que le cas fini, mais repose toujours sur la notion de bijection</span>.
+D'ailleurs, une très grande partie des résultats que nous avons vue ici ne fonctionnent pas dans le cas des ensembles infinis.
+Donc, deux ensembles infinis ont le même cardinal si il existe une bijection entre les deux.
+Malheureusement, <span class="important">tous les ensembles infinis n'ont pas le même cardinal : il n'existe pas de bijection entre l'ensemble des nombres entiers naturels et son ensemble des parties (selon le théorème de Cantor)</span>.
+Cependant, comme il existe une injection allant de l'ensemble des nombres entiers naturels vers son ensemble des parties, le cardinal de l'ensemble des nombres entiers naturels est strictement inférieur à celui de son ensemble des parties.
+Ici, si un ensemble infini a le même cardinal que l'ensemble des nombres entiers naturels, il est dit infini dénombrable (ce qui veut dire que l'on peut dénombrer / lister chaque élément de l'ensemble avec des nombres entiers naturels) ,sinon, il est dit indénombrable.
+<span class="important">Nous reviendrons plus tard sur cette théorie, qui est aussi une théorie fascinante des mathématiques</span>.
+</p>
+
+
+
+<h3>L'addition de nombres entiers naturels</h3>
 
 <p>
 Pour manipuler les nombres entiers naturels, il existe un élément de syntaxe très pratique : l'opération.
@@ -398,106 +423,321 @@ On obtient donc cette définition :
 <math>s = successeur(successeur(successeur(successeur(successeur(0) + 0)))) = 5</math></br>
 <math>s = 2 + 3 = 5</mi></math>
 <p>
-Petit remarque : <span class="important">on peut définir l'addition dans l'autre sens, de manière parfaitement équivalente</span>.
-En effet, on peut facilement observer que les opérations avec l'addition définit comme au dessus donnent exactement le même résultat que celle définit dans l'autre sens.
+Pour un "n" fixé, <span class="important">une application allant de l'ensemble des nombres entiers naturels vers lui même, transformant "x" en "x + n" est injective : dire que "a = b" pour tout nombre entier naturel "a" et "b" équivaut à dire que "a + n = b + n"</span>.
+En d'autres termes, pratiquer une même addition autour des deux membres d'une égalité donne une égalité équivalente.
+Attention : l'application définissant l'addition comme une loi n'est pas injective ("3 + 2 = 4 + 1 = 5"), mais l'application où l'on fixe le premier nombre et où l'on fait des additions qu'entre ce nombre fixé et les éléments de départ l'est.
+De manière similaire, <span class="important">on peut prouver que pratiquer une même addition autour d'un symbole "inférieur ou égal", "strictement inférieur", "supérieur ou égal" ou "strictement supérieur" équivaut à une première écriture donnée</span>.
+Ceci permet donc de prouver que cette application formée par l'addition est une application strictement croissante.
+Tout ceci est démontré <a href="demo#natural_number_addition_conservation">juste ici</a>.
+On a donc :
 </p>
-<math><mforall> n <min> N, 0 + n = n</math></br>
-<math><mforall> n, a <min> N, successeur(a) + n = successeur(a + n)</math></br>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<math><mforall> a, b, n <min> <mnatural>, a = b <mequi> a + n = b + n</math></br>
+<math><mforall> a, b, n <min> <mnatural>, a <mltequal> b <mequi> a + n <mltequal> b + n</math></br>
+<math><mforall> a, b, n <min> <mnatural>, a <mlt> b <mequi> a + n <mlt> b + n</math></br>
+<math><mforall> a, b, n <min> <mnatural>, b <mgtequal> a <mequi> b + n <mgtequal> a + n</math></br>
+<math><mforall> a, b, n <min> <mnatural>, b <mgt> a <mequi> b + n <mgt> a + n</math>
 <p>
-Dans le cas où l'un des deux nombres est 0, <span class="important">le résultat de l'opération donne le nombre qui n'est pas 0 (ou 0 si les deux nombres sont 0)</span>.
-De plus, l'ordre de réalisation de plusieurs additions entre elles n'a pas d'importance sur le résultat final (<a href="demo">démontré ici par récurrence</a>) : (2 + 3) + 4 = 2 + (3 + 4) = 9.
+D'ailleurs, on peut enfin statuer quelque chose d'évident, mais que nous avons fait exprès d'ignorer pour l'instant (on attendait d'introduire l'addition pour le dire) : <span class="important">"successeur(a) = a + 1"</span>.
 </p>
+<math><mforall> a <min> <mnatural>, successeur(a) = a + 1</math>
+<p>
+Ici, on voit donc que mettre le "0" à droite donne comme résultat la valeur à gauche directement.
+De manière assez évidente, <span class="important">mettre le "0" à gauche donne comme résultat la valeur à droite directement</span>.
+Bien que ce résultat soit assez évident, il faut le démontrer, car rien dans notre définition le dit directement.
+Pour cela, la façon la plus rapide est par une récurrence (<a href="demo#zero_plus_n_equal_n">démontré ici</a>).
+</p>
+<math><mforall> n <min> <mnatural>, n + 0 = 0 + n = n</math>
+<p>
+Ici, nous avons cependant une clarification à faire : le cas où nous avons dans une même formule plusieurs additions à la fois.
+Par exemple, dans "3 + 2 + 1", on peut se demander quelle définition utilisée pour une addition à 3 (ou plus) nombres.
+En fait, <span class="important">quand on a une formule encodant plusieurs calculs, on découpe cette formule avec des parenthèses pour se ramener à des calculs entre deux valeurs</span>.
+Dans ce cas, "3 + 2 + 1" se découperait en "(3 + 2) + 1", où l'on fait premièrement "3 + 2", puis le résultat de ce calcul plus "1".
+Ici, on fait les étapes précises, mais dans la suite, nous ne mentionnerons pas ces détails dans les calculs si ils ne sont pas obligatoires.
+</p>
+<math>3 + 2 + 1 = (3 + 2) + 1</math>
+<p>
+Cette technique marche quelque soit le nombre d'additions dans le calcul.
+</p>
+<math>1 + 2 + 3 + 2 + 1 = (((1 + 2) + 3) + 2) + 1</math>
+<p>
+Cependant, on peut se dire que l'on pourrait aussi écrire "3 + 2 + 1" en "3 + (2 + 1)".
+Ici, peut donc se demander si les écritures "(3 + 2) + 1" et "3 + (2 + 1)" donnent les mêmes valeurs.
+La différence entre ces deux écritures est l'ordre dans lequel on réalise les additions possibles dans le calcul.
+En faisant les calculs, on peut voir que oui, ça marche bel et bien (les deux valent "6").
+Mieux que ça : <span class="important">pour tout nombre entier naturel "a", "b" et "c", "(a + b) + c" = "a + (b + c)", ce qui veut dire que l'ordre de réalisation des additions dans un calcul n'importe pas</span> (<a href="demo#natural_number_addition_associativity">démontré ici par récurrence</a>).
+Nous le reverrons plus tard, mais si une loi de composition respecte cette propriété, elle est dite "associative".
+C'est d'ailleurs pour cela que marquer "a + b + c" a un sens : peu importe la façon dont on la découpe, on aura le même résultat.
+À l'inverse, si une loi de composition ne respecte pas cette propriété, on ne peut pas savoir dans quel sens réaliser les opérations : on ne peut pas en déduire une valeur.
+</p>
+<math><mforall> a, b, c <min> <mnatural>, (a + b) + c = a + (b + c)</math>
+<p>
+En plus, <span class="important">on peut aussi utiliser cette propriété dans un calcul avec beaucoup plus d'additions, et donc faire ces additions dans le sens que l'on veut</span>.
+Pour le voir, il faut utiliser cette propriété plusieurs fois entre chaque trios de valeurs côtés à côtés.
+</p>
+<math>1 + 2 + 3 + 2 + 1 = (((1 + 2) + 3) + 2) + 1 = ((1 + (2 + 3)) + 2) + 1 = (1 + ((2 + 3) + 2)) + 1 = (1 + (2 + (3 + 2))) + 1 = 1 + ((2 + (3 + 2)) + 1) = 1 + (2 + ((3 + 2) + 1)) = 1 + (2 + (3 + (2 + 1)))</math>
+<p>
+De manière similaire, on peut se demander si il est possible d'échanger des valeurs autour d'un symbole "+".
+En effet, imaginons "1 + 2" et "2 + 1".
+Ici, ces deux calculs donnent les mêmes valeurs : 3.
+En fait, ce résultat se généralise : <span class="important">pour tout nombre entier naturel "a" et "b", "a + b = b + a"</span> (<a href="demo#natural_number_addition_associativity">démontré ici par récurrence</a>).
+Nous le reverrons plus tard, mais si une loi de composition respecte cette propriété, elle est dite "commutative".
+</p>
+<math><mforall> a, b, c <min> <mnatural>, a + b = b + a</math>
+<p>
+Encore une fois, <span class="important">on peut aussi utiliser cette propriété dans un calcul avec beaucoup plus d'additions, et donc échanger les valeurs autour des symboles comme l'on veut</span>.
+Pour le voir, il faut utiliser cette propriété plusieurs fois entre chaque duos de valeurs côtés à côtés.
+</p>
+<math>1 + 2 + 3 + 2 + 1 = 1 + 2 + 3 + 1 + 2 = 1 + 2 + 1 + 3 + 2 = 1 + 1 + 2 + 3 + 2 = 1 + 1 + 2 + 2 + 3</math>
 <p>
 Il est possible de noter un type précis de somme assez long de manière simple, avec un symbôle précis : le sigma capitale.
-En fait, <span class="important">ce symbôle permet de représenter la somme d'un certain nombre (entier naturel) "n" d'expressions précises, pouvant utiliser une autre valeur "k" prenant toutes les valeurs possibles entre une valeur donnée (généralement 0 ou 1) et "n"</span>.
+En fait, <span class="important">ce symbole permet de représenter la somme d'un certain nombre (entier naturel) d'expressions précises</span>.
+Il s'agit donc d'une notation permettant de représenter plus proprement une suite d'addition.
+De plus, <span class="important">ce symbole permet aussi d'utiliser une variable "k" (nommée "incide de sommation") prenant toutes les valeurs possibles entre un nombre entier naturel "m" donné (nommé limite inférieure de sommation, généralement 0 ou 1) et un autre nombre entier naturel "n" (nommé limite supérieure de sommation, en prenant en compte que "m" et "n" sont tous les deux inclus dans les valeurs que prendra "k") exactement une fois</span>.
 Il est donc possible d'utiliser "k" dans l'expression, et de le remplacer (pour chaque valeur dans la somme) par le "k" correspondant.
 Dans la notation précise, l'expression se note à droite du sigma, "n" se note en haut du sigma, et "k" et sa valeur de départ se note sous le sigma.
-Par exemple, pour "n = 3" et l'expression représentant "k + 1", on note :
+Rien n'oblige à noter quelque chose à gauche du sigma.
+Généralement, <span class="important">pour rendre la notation la plus générale possible, on peut utiliser comme expression les éléments d'une suite finie, où chaque élément de la suite (qui sera donc indexé par "k") représente un nombre quelconque</span>.
+Cependant, il est préférable de les expliciter si possible.
 </p>
+<math><msum from=m to=n unknown=k><mi>u</mi><msub>k</msub></math></br>
 <math><msum from=1 to=3 unknown=k>(k + 1) = (1 + 1) + (2 + 1) + (3 + 1) = 9</math>
 <p>
-On peut aussi utiliser des valeurs de "n" quelconques, bien qu'il soit plus difficile de leur trouver une valeur précise sans autres informations.
+Pour obtenir une définition ultra rigoureuse, <span class="important">on va encore procéder récursivement</span>.
+Pour cela, nous allons fixer "m", et définir la somme grâce à "n" (en considérant que la famille "u" des éléments que l'on veut sommer contienne des éléments indéxés jusqu'à "n").
+Pour commencer, on va donner le cas où "n" est inférieur à "m", où la somme vaudra toujours "0" (intuitivement parlant, il n'y a pas de valeur supérieur ou égal à "m" qui sont inférieur ou égal à "n", le parcours des valeurs entre "m" et "n" dans ce sens est donc vide).
+Ensuite, on va donner le cas où "n" est égal à "m", où la somme vaudra exactement "u indice n" (comme "u indice m" et "u indice n" sont tous deux inclus une fois dans la somme mais que "m = n", alors on ne le prend qu'une seule fois).
+Pour les autres valeurs de "n" strictement supérieure à "m" et telle qu'il existe un nombre "o" où "n = successeur(o)", la valeur de la somme sera égale à la valeur de la somme où l'on s'arrête à "o" (déjà connue par récurrence), puis où l'on additionne la valeur "n-ième" nécessaire à la somme.
 </p>
-<math><msum from=1 to=n unknown=k>(k + 1) = (1 + 1) + (2 + 1) + ... + (n + 1)</math>
+<math>n <mlt> m <mimp> <msum from=m to=n unknown=k><mi>u</mi><msub>k</msub> = 0</math></br>
+<math>n = m <mimp> <msum from=m to=n unknown=k><mi>u</mi><msub>k</msub> = <mi>u</mi><msub>n</msub></math></br>
+<math><mforall> n <min> <mnatural>, m <mgt> n <mand> <mexists> o <min> <mnatural>, n = successeur(o) <mimp> <msum from=m to=n unknown=k><mi>u</mi><msub>k</msub> = <mi>u</mi><msub>n</msub> + <msum from=m to=o unknown=k><mi>u</mi><msub>k</msub></math></br>
 <p>
-Une autre utilisation un peu plus complexe : <span class="important">on peut définir un ensemble de nombres indexé par des nombres entiers naturels, et les utiliser dans une somme</span>.
-Ce genre de méthode est souvent utilisé dans des démonstrations, avec des valeurs dans cet ensemble qui ne sont souvent pas explicitées.
-Par exemple, si nous appelons notre ensemble "a", indexé de 1 à "n", on pourrait écrire :
+Il existe cependant d'autres notations utilisables.
+En effet, <span class="important">il est courant de voir une notation où il n'y a rien au dessus du sigma, mais où la variable de sommation est précisée en dessous du sigma, dans une proposition que chaque valeur qui seront sommées doit respecter</span>.
+Par exemple, il est fréquent de trouver comme proposition "k appartenant à un ensemble E", la somme désignera donc la somme de tous les éléments qui respectent cette proposition : les éléments de "E".
+On peut aussi trouver "k se situant strictement entre un nobmre entier naturel a et un autre nombre entier naturel b".
+Bien évidemment, chaque élément respectant cette proposition n'est utilisé qu'une fois dans la somme.
 </p>
-<math><msum from=1 to=n unknown=k><mi>a</mi><msub>k</msub></math>
+<math><msum unknown=k in=E><mi>u</mi><msub>k</msub></math></br>
+<p>
+Ici, <span class="important">les éléments sommés ont donc les exactes mêmes propriétés que l'addition</span>.
+Il est aussi assez fréquent de trouver plusieurs sommes imbriquées les unes dans les autres.
+Dans ce cas, la somme représenterait une suite d'addition où les éléments que l'on additionne sont obtenus grâce à une autre somme (et donc, une autre suite d'addition).
+Encore une fois, ces deux sommes peuvent être notées avec la notation usuelle (variable en haut ou en bas), ou avec une notation plus exotiques (proposition en bas).
+</p>
+<math><msum from=m to=n unknown=k>(<msum from=o to=p unknown=l><mi>u</mi><msub>k, l</msub>)</math>
+<p>
+On peut trouver et démontrer une très grande quantité de résultats utilisant aussi ces sommes, et généralement des résultats déduits des propriétés de l'addition.
+Par exemple, <span class="important">si vous avez une somme d'inconnus "l" imbriquée dans une somme d'inconnu "k" tel que le choix des "l" ne dépend pas de "k", alors vous pouvez échanger les deux sommes</span>.
+Ce résultat traduit cette égalité :
+</p>
+<math><msum unknown=k in=E>(<msum unknown=l in=F><mi>u</mi><msub>k, l</msub>) = <msum unknown=l in=F>(<msum unknown=k in=E><mi>u</mi><msub>k, l</msub>)</math>
+<p>
+Comprendre pourquoi cela est possible est assez simple, et pour la comprendre, explicitons "E" et "F", tel que "E = {a, b}" et "F = {c, d, e}".
+Les deux sommes sont donc (la première ligne étant la première somme et la deuxième ligne étant la seconde somme) :
+</p>
+<math>(<mi>u</mi><msub>a, c</msub> + <mi>u</mi><msub>a, d</msub> + <mi>u</mi><msub>a, e</msub>) + (<mi>u</mi><msub>b, c</msub> + <mi>u</mi><msub>b, d</msub> + <mi>u</mi><msub>b, e</msub>)</math></br>
+<math>(<mi>u</mi><msub>a, c</msub> + <mi>u</mi><msub>b, c</msub>) + (<mi>u</mi><msub>a, d</msub> + <mi>u</mi><msub>b, d</msub>) + (<mi>u</mi><msub>a, e</msub> + <mi>u</mi><msub>b, e</msub>)</math>
+<p>
+On peut voir que les éléments utilisés dans la première somme sont exactement les éléments utilisés dans la seconde somme, et vice-versa.
+En utilisant les propriétés de l'addition, on peut changer l'ordre de réalisation / d'écriture des additions pour passer de l'une à l'autre, et ça quelque soit "E" et "F" (tant que l'un n'influe pas sur l'autre).
+Cependant, si l'un des deux influt sur l'autre, il est possible que l'échange des sommes change l'ensemble qui est influé par l'autre, ce qui rendrait les éléments dans la somme différents, cassant cette preuve : c'est pour ça que le choix des "l" (qui appartiennent donc à "F") doit forcément être indépendant du choix des "k" (qui appartiennent donc à "E").
+On peut par exemple imaginer le cas où "F" est l'ensemble des éléments entre "0" et l'élément actuel dans "k" : échanger les deux ne permettrait pas de correctement définir "F", cassant aussi la preuve.
+<span class="important">Ceci est l'une des nombreuses propriétés de la somme, que nous explorerons dans la suite de ce cours</span>.
+</p>
 
 <p>
 Dans les mathématiques communes, il est souvent admis que l'addition admet une opération "opposée" : la soustraction.
 D'un point de vue rigoureux, <span class="important"><definition name="natural_number-soustraction"></span>.
 Comme tout le monde le sait, elle se note avec une croix "-".
-Sa définition la plus générale utilise justement l'addition.
+Le résultat d'une soustraction est nommé une "différence".
+</p>
+<graphic ratio_base>
+<background_color white>
+<base draw=0 width=15 height=10>
+<circle x=-5 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=-5 y=2 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=1 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=0 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=-1 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=-2 radius=1/4 border_width=0 color=black>
+
+<text x=-5/2 y=0 font_size_in_scale=1>-</text>
+<circle x=0 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=0 y=1 radius=1/4 border_width=0 color=black>
+<circle x=0 y=0 radius=1/4 border_width=0 color=black>
+<circle x=0 y=-1 radius=1/4 border_width=0 color=black>
+
+<text x=5/2 y=0 font_size_in_scale=1>=</text>
+<circle x=5 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=5 y=1 radius=1/4 border_width=0 color=black>
+<circle x=5 y=-1 radius=1/4 border_width=0 color=black>
+</graphic>
+<p>
+Sa définition la plus générale (et la plus rigoureuse) utilise justement l'addition.
+En effet, intuitivement parlant, si la différence entre "a" et "b" est égal à "c", alors rajouter "b" éléments à "c" donne "a".
 </p>
 <math><mforall>a, b <min> N, <mexists> c, a - b = c <mequi> a = b + c</math>
 <p>
-Attention : comme nous le verrons après, "c" n'est pas forcément un nombre entier naturel ici.
-La logique derrière cette définition permet de prouver quelques propriétés assez pratique.
-Par exemple, "a - a = c" équivaut à dire que "a + c = a", et donc que "c" = 0 : <span class="important">soustraire un nombre à lui même donne 0</span>.
-De plus, elle a la propriété d'annuler l'opération d'addition : <span class="important">si vous additionner "b" à un nombre "a", puis que vous lui soustrayez "b", vous ré-obtenez "a"</span>.
+Cependant, cette opération est bien moins stable que l'addition.
+Pire : elle n'est pas une loi de composition.
+En effet, <span class="important">il existe des couples de nombres entiers naturels tels que leur soustraction n'est pas un nombre entier naturel (par exemple "2 - 3")</span>.
+En fait, <span class="important">dire que la soustraction est définie entre deux nombres entiers naturels équivaut à dire que le nombre à gauche du symbole "-" est supérieur ou égal au nombre à droite du symbole</span>.
+Tout ceci peut se déduire directement des propriétés de l'addition.
 </p>
-<math><mforall>a, b <min> N, <mexists> c, a + b - b = c <mequi> a = c</math>
+<math>2 - 3 = a <mimp> 2 = a + 3</math>
 <p>
-Comme pour l'addition, cette définition est une définition un peu complexe pour parler de la soustraction comme nous la connaissons tous.
-<span class="important">Elle est parfaitement équivalente au fait d'imaginer "x" objets dans sa tête, et de retirer "y" objets aux "x" objets, comme appris en petite section</span>.
-Nous pouvons aussi utiliser cette comparaison pour comprendre la définition générale : imaginez vos "x" objets, si "y" objets représentent moins d'objets que "x" objets, alors vous pouvez imaginer un nombre "c" d'objets qui, quand on les ajoute à "y" objets, donnent "x" objets.
+Cependant, <span class="important">si une soustraction est définie, la différence est unique</span>.
+De plus, <span class="important">pour un "n" fixé, l'application allant de l'ensemble des éléments que l'on peut soustraire à "n" vers l'ensemble des nombres entiers naturels transformant "x" en "n - x" est aussi une injection</span>.
+Encore une fois, tout ceci peut se déduire directement des propriétés de l'addition.
 </p>
-<math>s = <mi>successeur(successeur(successeur(0)))</mi><mo>-</mo><mi>successeur(successeur(0))</mi></math></br>
-<math>s = <mi>successeur(0)</mi></math></br>
-<math><mi>3</mi><mo>-</mo><mi>2</mi><mo>=</mo><mi>1</mi><mequi><mi>3</mi><mo>=</mo><mi>2</mi><mo>+</mo><mi>1</mi></math>
+<math>a = b <mequi> n - a = n - b</math>
 <p>
-Elle pose cependant un problème : que se passe t-il si l'on tente de réaliser l'opération "2 - 3" ?
-Nous devons appliquer trois fois l'application "prédécesseur" sur 2, soit "successeur(successeur(0))".
-Si nous l'appliquons une fois, nous obtenons "successeur(0)", et si nous l'appliquons une autre fois, nous obtenons "0".
-Or, il nous faut encore l'utiliser une fois, ce qui donne "prédécesseur(0)".
-Or, <span class="important">l'application prédécesseur ne permet d'obtenir des nombres entiers naturels que si l'antécédent est un nombre entier naturel qui n'est pas 0</span>.
-En d'autres termes, <span class="important">"prédécesseur(0)" n'est pas un nombre entier naturel, et donc "2 - 3" non plus</span>.
-<span class="important">Certaines soustractions donnent des résultats qui ne sont pas des nombres entiers naturels</span>.
+On peut aussi utiliser plusieurs soustractions dans un même calcul, mais les propriétés de plusieurs soustractions côté-à-côté sont beaucoup moins intéressantes que pour l'addition.
+En effet, <span class="important">à l'inverse de l'addition, l'ordre de réalisation des soustractions importe</span>.
+Par exemple, "(3 - 2) - 1 = 0", alors que "3 - (2 - 1) = 2".
+De plus, <span class="important">l'ordre des éléments autour du symbole "-" importe énormément</span>.
+En effet, "3 - 2 = 1" alors que "2 - 3" n'est même pas défini.
+Cependant, comme pour l'addition, <span class="important">pour tout nombre entier naturel "n", "n - 0 = n"</span>.
+En plus, pour tout nombre entier naturel "n", "n - n = 0".
+Finalement, elle a la propriété d'annuler l'opération d'addition (d'où le fait que l'on dit que la soustraction est la réciproque de l'addition) : <span class="important">si vous additionnez "b" à un nombre "a", puis que vous soustrayez "b" au résultat de l'addition, vous ré-obtenez "a"</span>.
 </p>
+<math><mforall>a, b <min> N, <mexists> c, a + b - b = c <mequi> a + b = c + b <mequi> a = c</math>
+<p>
+À cause des propriétés plus faible que pour l'addition, la soustraction n'est généralement pas très mise en avant en mathématique rigoureuse.
+Cependant, <span class="important">nous l'utiliserons quand même grandement, dans plein de calculs</span>.
+</p>
+
+
+
+<h3>La multiplication de nombres entiers naturels</h3>
 
 <p>
 La deuxième opération la plus élémentaire entre deux nombres entiers naturels est la multiplication.
-D'un point de vue rigoureux, <span class="important"><definition name="natural_number-multiplication"></span>.
-Comme tout le monde le sait, elle se note avec une croix légèrement tourner, comme un x : "*".
+En fait, <span class="important"><definition name="natural_number-multiplication"></span>.
+Généralement, le résultat d'une multiplication est nommé un produit.
+Comme tout le monde le sait, elle se note avec une croix légèrement tourner, comme un x : "×".
+Cependant, d'autres notations sont possibles : un simple point ".", une astérisque "*"...
 </p>
-<math><mforall> n <min> N, n * 0 = 0</math></br>
-<math><mforall> n <min> N, n * 1 = n</math></br>
-<math><mforall> n, a <min> N, n * successeur(a) = (n * a) + n</math></br>
+<graphic ratio_base>
+<background_color white>
+<base draw=0 x=-5 width=25 height=10>
+<circle x=-5 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=-5 y=1 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=0 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=-1 radius=1/4 border_width=0 color=black>
+<text x=-5/2 y=0 font_size_in_scale=1>x</text>
+<circle x=0 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=0 y=1 radius=1/4 border_width=0 color=black>
+<circle x=0 y=-1 radius=1/4 border_width=0 color=black>
+<text x=5/2 y=0 font_size_in_scale=1>=</text>
+<circle x=5 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=5 y=1 radius=1/4 border_width=0 color=black>
+<circle x=5 y=0 radius=1/4 border_width=0 color=black>
+<circle x=5 y=-1 radius=1/4 border_width=0 color=black>
+<text x=15/2 y=0 font_size_in_scale=1>+</text>
+<circle x=10 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=10 y=1 radius=1/4 border_width=0 color=black>
+<circle x=10 y=0 radius=1/4 border_width=0 color=black>
+<circle x=10 y=-1 radius=1/4 border_width=0 color=black>
+<text x=25/2 y=0 font_size_in_scale=1>=</text>
+<circle x=15 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=15 y=5/2 radius=1/4 border_width=0 color=black>
+<circle x=15 y=3/2 radius=1/4 border_width=0 color=black>
+<circle x=15 y=1/2 radius=1/4 border_width=0 color=black>
+<circle x=15 y=-1/2 radius=1/4 border_width=0 color=black>
+<circle x=15 y=-3/2 radius=1/4 border_width=0 color=black>
+<circle x=15 y=-5/2 radius=1/4 border_width=0 color=black>
+</graphic>
 <p>
-Comme l'addition, cette définition est une définition un peu complexe pour parler de la multiplication comme nous la connaissons tous.
+Pour la définition rigoureuse, <span class="important">on va encore une fois utiliser une définition récursive</span>.
+Ici, multiplier "n" par "0" donne "0", multiplier "n" par "1" donne "n", et multiplier "n" par "successeur(k)" (ou "k + 1") revient à multiplier "n" par "k", puis y additionner "n".
+Comme pour le "0" de l'addition, on peut (avec une démonstration très similaire) prouver que multiplier "0" par "n" donne "0", et multiplier "1" par "n" donne "n".
 </p>
-<math>s = <mi>successeur(successeur(0))</mi><mo>*</mo><mi>successeur(successeur(successeur(0)))</mi></math></br>
+<math><mforall> n <min> N, n <mtimes> 0 = 0</math></br>
+<math><mforall> n <min> N, n <mtimes> 1 = n</math></br>
+<math><mforall> n, a <min> N, n <mtimes> successeur(a) = (n <mtimes> a) + n</math></br>
+<math>s = <mi>successeur(successeur(0))</mi><mtimes><mi>successeur(successeur(successeur(0)))</mi></math></br>
+<math>s = <mi>successeur(successeur(0))</mi><mo>+</mo><mi>successeur(successeur(0))</mi><mo>+</mo><mi>successeur(successeur(0))</mi></math></br>
 <math>s = <mi>successeur(successeur(successeur(successeur(successeur(successeur(0))))))</mi></math></br>
-<math><mi>2</mi><mo>*</mo><mi>3</mi><mo>=</mo><mi>6</mi></math>
+<math><mi>2</mi><mtimes><mi>3</mi><mo>=</mo><mi>6</mi></math>
 <p>
-Pour tout nombre entier naturel, <span class="important">multiplier deux nombres entiers naturels donnera toujours comme résultat un nombre entier naturel</span> (<a href="demo">démontré ici par récurrence</a>).
-Par définition, pour tout nombre entier naturel, le multiplier avec 0 donne 0.
-Toujours par définition, dans le cas où l'un des deux nombres est 1 (et ou aucun des nombres n'est 0), <span class="important">le résultat de l'opération donne le nombre qui n'est pas 1 (ou 1 si les deux nombres sont 1)</span>.
-Finalement, l'ordre de réalisation de plusieurs multiplications entre elles n'a pas d'importance sur le résultat final (<a href="demo">démontré ici par récurrence</a>) : (2 * 3) * 4 = 2 * (3 * 4) = 24.
+<span class="important">Grâce aux propriétés de l'addition, on peut déduire énormément de propriétés immédiatement sur la multiplication</span>.
+Par exemple, on peut déduire l'injectivité de l'application allant de l'ensemble des nombres entiers naturels vers lui-même, transformant "x" en "x × n" si "n" est différent de "0".
+En effet, si "n = 0", cette application renvoie "0" pour tous les nombres, ce qui en fait une application très peu intéressante.
+Cependant, si "n" est égal à "1", alors l'application est l'application identité, et si "n" est strictement supérieur à "1", alors elle ne représente que des additions, elles-mêmes injective.
+Ce résultat marche aussi comme pour l'addition pour les relations d'ordres usuelles.
+De plus, l'application allant de l'ensemble des nombres entiers naturels vers lui-même, transformant "x" en "x × n" avec "n" différent de "0" est aussi croissante.
+Si vous voulez une démonstration rigoureuse, prenez les démonstrations dans le cas de l'addition, changez la définition de l'addition en la définition de la multiplication, adaptez tout ça en utilisant les propriétés de l'addition et c'est gagné.
 </p>
+<math><mforall> a, b <min> <mnatural>, <mforall> n <min> <mnatural>*, a = b <mequi> a <mtimes> n = b <mtimes> n</math></br>
+<math><mforall> a, b <min> <mnatural>, <mforall> n <min> <mnatural>*, a <mltequal> b <mequi> a <mtimes> n <mltequal> b <mtimes> n</math></br>
+<math><mforall> a, b <min> <mnatural>, <mforall> n <min> <mnatural>*, a <mlt> b <mequi> a <mtimes> n <mlt> b <mtimes> n</math></br>
+<math><mforall> a, b <min> <mnatural>, <mforall> n <min> <mnatural>*, b <mgtequal> a <mequi> b <mtimes> n <mgtequal> a <mtimes> n</math></br>
+<math><mforall> a, b <min> <mnatural>, <mforall> n <min> <mnatural>*, b <mgt> a <mequi> b <mtimes> n <mgt> a <mtimes> n</math>
 <p>
-Une propriété assez intéressante de l'opération multiplication (qui permet en plus de prouver que l'ordre de réalisation de plusieurs multiplications entre elles n'a pas d'importance) est la distributivité.
+Il y a cependant une règle un peu innovante concernant la multiplication : la règle du produit nul.
+<span class="important"><definition name="zero_product_property"></span>.
+Dire que "a = 0" ou "b = 0" implique que "a × b = 0" est immédiat par la définition de la multiplication.
+Or, dire que "a × b = 0" implique que "a = 0" ou "b = 0" demande un raisonnement plus poussé.
+L'idée est de dire que si "a" et "b" sont différents de "0", alors leur produit ne peut pas être nul (encore une fois, par définition de la multiplication).
+Par contraposée, si le produit est nul, soit "a" soit "b" est égal à "0".
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mtimes> b = 0 <mequi> a <mtimes> 0 <mor> b = 0</math>
+<p>
+Une autre propriété assez intéressante liant la multiplication et l'addition est la distributivité.
 <span class="important"><definition name="algebra_distributivity"></span>.
-En effet, <span class="important">la multiplication est distributive par rapport à l'addition dans les nombres entiers naturels</span> (<a href="demo">démontré ici par récurrence</a>).
+En effet, <span class="important">la multiplication est distributive à gauche par rapport à l'addition dans les nombres entiers naturels</span> (<a href="demo#natural_number_addition_multiplication_distributivity">démontré ici par récurrence</a>).
+Nous verrons après qu'elle est aussi distributive à droite (on prouvera que l'on peut échanger l'ordre des éléments autour d'une multiplication).
+Ici, le passage de la multiplication vers l'addition est nommé le développement, et le passage de l'addition vers la multiplication est nommé la factorisation (généralement une tâche bien plus complexe).
 </p>
-<math>2 * (3 + 4) = 2 * 3 + 2 * 4 = 14</math>
+<math><mforall>a, b, c <min> a <mtimes> (b + c) = a <mtimes> b + a <mtimes> c</math>
+<math>2 <mtimes> (1 + 2) = 2 <mtimes> 1 + 2 <mtimes> 2 = 6</math>
+<p>
+Ici, <span class="important">on peut aussi étendre ce concept en rajoutant des éléments dans les parenthèses, ou en remplaçant "a" par des parenthèses (avec des éléments dedans)</span>.
+Pour cela, il faut faire le même genre de coup que pour les autres calculs : considérer des parenthèses comme un simple nombre, distribuer à partir de lui, puis refaire la distribution avec les éléments dans cette parenthèse.
+</p>
+<math><mforall> a, b, c , d <min> <mnatural>, (a + b) <mtimes> (c + d) = (a + b) <mtimes> c + (a + b) <mtimes> d = a <mtimes> c + b <mtimes> c + a <mtimes> d + b <mtimes> d</math></br>
+<math><mforall> a, b, c , d <min> <mnatural>, a <mtimes> (b + c + d) = a <mtimes> (b + c) + a <mtimes> d = a <mtimes> b + a <mtimes> c + a <mtimes> d</math>
+<p>
+Encore une fois, <span class="important">effectuer des multiplications entre plusieurs éléments revient à découper les multiplications en plein de multiplications entre deux éléments</span>.
+Et ici, <span class="important">faire plusieurs multiplications est très similaire et partage les mêmes propriétés que faire plusieurs additions</span>.
+Par exemple, l'ordre de réalisation de plusieurs multiplications n'importe pas, et l'ordre des éléments autour d'une multiplication n'importe pas non plus.
+La démonstration est très similaire à celle l'addition (à la différence près que le passage de l'addition à la multiplication demande d'utiliser la distributivité).
+</p>
+<math><mforall> a, b, c <min> <mnatural>, (a <mtimes> b) <mtimes> c = a <mtimes> (b <mtimes> c)</math></br>
+<math><mforall> a, b <min> <mnatural>, a <mtimes> b = b <mtimes> a</math></br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>
 Si il existe une opération qui "annule" l'effet de l'addition (la soustraction), il existe aussi une opération qui annule l'effet de la multiplication : la division.
 D'un point de vue rigoureux, <span class="important"><definition name="natural_number-division"></span>.

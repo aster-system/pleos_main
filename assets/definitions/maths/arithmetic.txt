@@ -15,7 +15,7 @@
     <content name="lower">un nombre entier naturel "a" est dit inférieur à un nombre entier naturel "b" si "a" objects représente moins d'objects que "b" objects</content>
     <content name="multiplication">une multiplication entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur partant de "a" obtenue après la répétition de "b" fois l'opération d'addition de "a" avec lui même</content>
     <content name="power">une puissance entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur partant de "a" obtenue après la répétition de "b" fois l'opération de multiplication de "a" avec lui même</content>
-    <content name="soustraction">une soustraction entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur partant de "a" obtenue après la répétition de "b" l'application "prédécesseur"</content>
+    <content name="soustraction">une soustraction entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur que l'on obtient quand on a "a" objets et que l'on enlève "b" objets, et que l'on compte le nombre total d'objets que l'on a</content>
 </new_definition>
 <new_definition name="prime_number">
     <content>un nombre premier est un nombre possédant précisément deux diviseurs : 1 et lui-même</content>
@@ -29,6 +29,9 @@
 
 <new_definition name="trichotomy">
     <content>le principe de trichotomie est un résultat mathématique disant que pour deux nombres "a" et "b", soit "a" est strictement inférieur à "b", soit "a = b", soit "a" est strictement supérieur à "b" (au moins l'un d'entre eux est toujours vrai, et il implique que les deux autres sont faux)</content>
+</new_definition>
+<new_definition name="zero_product_property">
+    <content>la règle du produit nulle est une règle qui stipule que dire que le produit de deux nombres entiers naturels "a" et "b" est égal à 0 équivaut à dire que "a = 0" ou "b = 0"</content>
 </new_definition>
 
 <new_definition name="logarithm">

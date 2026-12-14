@@ -1015,7 +1015,78 @@ Donc, le fait qu'il existe une injection entre deux nombres entiers naturels imp
 
 <h3 id="addition">L'opération addition</h3>
 
-<h4 id="natural_number_addition_associativity">1.2.1.0 : L'ordre de réalisation d'une addition n'a pas d'importance</h4>
+<h4 id="natural_number_addition_conservation">1.2.1.0 : L'addition se conserve par l'égalité et les relations d'ordre usuelles</h4>
+<p>
+Démontrons que pour tout nombre entier naturel "a", "b" et "n", dire que "a = b" équivaut à dire que "a + n = b + n".
+Pour cela, procédons par récurrence.
+Posons une propriété "P" tel que, pour tout nombre entier naturel "n", "P(n)" est égal à "dire que a = b équivaut à dire que a + n = b + n".
+Déjà, par définition de l'addition, pour tout nombre entier naturel "c", "c + 0 = c".
+Donc :
+</p>
+<math>a + 0 = a, b + 0 = b</math>
+<p>
+Donc, si "a = b", alors "a + 0 = b + 0", et si "a + 0 = b + 0", alors "a = b".
+On vient de démontrer "P(0)".
+Maintenant, considérons un nombre entier naturel "k", et supposons "P(k)" vrai.
+</p>
+<math>a = b <mequi> a + k = b + k</math>
+<p>
+Ici, comme l'application "successeur" est injective, on peut l'utiliser des deux côtés pour obtenir une égalité équivalente.
+</p>
+<math>a = b <mequi> a + k = b + k <mequi> successeur(a + k) = successeur(b + k)</math>
+<p>
+Selon la définition de l'addition, on peut développer les expressions le "successeur" :
+</p>
+<math>a = b <mequi> successeur(a + k) = successeur(b + k) <mequi> a + successeur(k) = b + successeur(k)</math>
+<p>
+Ici, nous avons exactement "P(successeur(k))" : "P(k)" implique "P(successeur(k))".
+Comme "P(0)" et vrai et "P(k)" implique "P(successeur(k))", alors "P(n)" est vrai pour tout nombre entier naturel "n".
+Donc :
+</p>
+<math><mforall>a, b, n, a = b <mequi> a + n = b + n</math>
+<p>
+Dans cette démonstration, nous pouvons remplacer la relation d'égalité par les relations d'ordre usuelles "inférieur ou égal", "strictement inférieur", "supérieur ou égal" et "strictement supérieur", et obtenir la même propriété avec ces relations.
+Cependant, l'injectivité de l'application "successeur" ne suffit pas : il faut préciser que pour tout nombre entier naturel "a" et "b", dire que "a" est inférieur ou égal à "b" équivaut à dire que "successeur(a)" est inférieur ou égal à "successeur(b)" (<a href="#natural_number_inferior_successor_stability">démontré ici</a>), et l'adapter à la relation traitée.
+À part ça, la démonstration est la même.
+</p>
+<math><mforall> a, b <min> <mnatural>, a <mltequal> b <mequi> a + n <mltequal> b + n</math></br>
+<math><mforall> a, b <min> <mnatural>, a <mlt> b <mequi> a + n <mlt> b + n</math></br>
+<math><mforall> a, b <min> <mnatural>, b <mgtequal> a <mequi> b + n <mgtequal> a + n</math></br>
+<math><mforall> a, b <min> <mnatural>, b <mgt> a <mequi> b + n <mgt> a + n</math>
+
+
+<h4 id="zero_plus_n_equal_n">1.2.1.1 : 0 + n = n</h4>
+<p>
+Démontrons que pour tout nombre entier naturel "n", "0 + n = n".
+Procédons par récurrence.
+Posons la proposition "P(n)" tel que "P(n)" = "0 + n = n".
+Pour "n = 0", on sait que pour tout nombre entier naturel "m", "m + 0 = m" : cela marche aussi si "m = 0".
+Donc :
+</p>
+<math>0 + 0 = 0</math>
+<p>
+Donc, "P(0)" est vraie.
+Ensuite, prouvons que si "P(k)" avec k un nombre entier naturel quelconque, alors "P(S(k))" l'est aussi.
+Commençons par supposer que "P(k)" soit vrai. 
+</p>
+<math>0 + k = k</math>
+<p>
+Appliquons l'application successeur des deux côtés pour obtenir une égalité équivalente (par injectivité de la fonction successeur, <a href="#successor_is_injective">démontré ici</a>) :
+</p>
+<math>0 + k = k <mequi> successeur(0 + k) = successeur(k)</math>
+<p>
+Développons la partie gauche de la deuxième égalité avec la définition de l'addition :
+</p>
+<math>successeur(0 + k) = 0 + successeur(k) = successeur(k)</math>
+<p>
+Nous reconnaissons donc la forme de "P(S(k))".
+Donc, si "P(k)" est vraie, "P(S(k))" l'est aussi.
+Donc, "P(0)" est vraie et, pour tout nombre entier naturel "k", "P(k)" implique "P(S(k))".
+Finalement :
+</p>
+<math><mforall> n <min> <mnatural>, n + 0 = 0 + n = n</math>
+
+<h4 id="natural_number_addition_associativity">1.2.1.2 : L'ordre de réalisation d'une addition n'a pas d'importance</h4>
 <p>
 Démontrons que, pour tout nombre entier naturel a, b et c : "(a + b) + c = a + (b + c)" (et donc, que les parenthèses / ordre des additions n'ont pas d'importance, ou que l'addition est associative dans l'ensemble des nombres entiers naturels).
 Procédons par récurrence.
@@ -1026,7 +1097,7 @@ Déjà, par définition de l'addition, si c = 0, alors :
 <math>a + (b + c) = a + (b) = a + b</math>
 <p>
 Donc, "P(0)" est vraie.
-Ensuite, prouvons que si "P(k)" avec k un nombre entier naturel quelconque, alors "P(S(k))".
+Ensuite, prouvons que si "P(k)" avec k un nombre entier naturel quelconque, alors "P(S(k))" l'est aussi.
 Commençons par supposer que "P(k)" soit vrai. 
 </p>
 <math><mforall>a, b<min>N, (a + b) + k = a + (b + k)</math>
@@ -1043,12 +1114,12 @@ Ici, développons cette formule grâce à la définition de l'addition :
 <p>
 Nous reconnaissons donc la forme de "P(S(k))".
 Donc, si "P(k)" est vraie, "P(S(k))" l'est aussi.
-Donc, P(0) est vraie et, pour tout nombre entier naturel "k", P(k) implique P(S(k)).
+Donc, "P(0)" est vraie et, pour tout nombre entier naturel "k", "P(k)" implique "P(S(k))".
 Finalement :
 </p>
-<math><mforall>a, b, c<min>N, (a + b) + c = a + (b + c)</math>
+<math><mforall>a, b, c <min> <mnatural>, (a + b) + c = a + (b + c)</math>
 
-<h4 id="natural_number_addition_commutativity">1.2.1.1 : L'ordre des éléments autour du symbole d'addition n'a pas d'importance</h4>
+<h4 id="natural_number_addition_commutativity">1.2.1.3 : L'ordre des éléments autour du symbole d'addition n'a pas d'importance</h4>
 <p>
 Démontrons que, pour tout nombre entier naturel "a" et "b" : "a + b = b + a" (et donc, que l'addition est commutative dans l'ensemble des nombres entiers naturels).
 Procédons par récurrence.
@@ -1111,7 +1182,7 @@ Donc, si "P(k)" est vraie, "P(successeur(k))" l'est aussi.
 Donc, "P(0)" est vraie et, pour tout nombre entier naturel "k", "P(k)" implique P(successeur(k)) : "P(n)" est vrai pour tout nombre entier naturel "n".
 Finalement :
 </p>
-<math><mforall>a, b<min>N, a + b = b + a</math>
+<math><mforall>a, b <min> <mnatural>, a + b = b + a</math>
 
 
 
@@ -1121,95 +1192,10 @@ Finalement :
 
 
 
-
-
-
-
-
-
-
-<h4>1.2.1.3</h4>
-<p>
-Démontrons que, pour tout nombre entier naturel "a", "b" et "n" : "a = b équivaut à dire que a + n = b + n".
-Cette proposition est équivalente à dire que l'application allant de "N" vers "N" et transformant les éléments de départ "a" en éléments d'arrivée "a + n" est injective.
-Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel n, P(n) = "pour tout nombre entier naturel a et b, a = b équivaut à dire que a + n = b + n".</br>
-Déjà, par définition de l'addition, pour tout nombre entier naturel "a" et "b", "a + 0 = a" et "b + 0 = b".
-Par transitivité de l'égalité : "a = b = a + 0 = b + 0".
-Donc, "a = b équivaut à dire que a + 0 = b + 0".
-Finalement, P(0) est vraie.
-</p>
-<p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
-</p>
-<math><mforall>a, b, k<min>N, a = b <mequi> a + k = b + k</math>
-<p>
-Appliquons notre équivalence vue plus haut (avec le théorème 1.2.0.0, en rajoutant des parenthèses) :
-</p>
-<math><mforall>a, b<min>N, a + k = b + k <mequi> successeur(a + k) = successeur(b + k)</math>
-<p>
-<p>
-Par définition de l'addition :
-</p>
-<math><mforall>a, b<min>N, a = b <mequi> a + k = b + k <mequi> a + successeur(k) = b + successeur(k)</math>
-<p>
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) est vraie et P(k) implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
-Finalement :
-</p>
-<math><mforall>n, k<min>N,<mexists>a, b, n<min>N, a = b <mequi> a + n = b + n</math>
-
-</p>
 
 <h3 id="multiplication">L'opération multiplication</h3>
 
-<h4>1.2.2.0</h4>
-<p>
-Prouvons que la multiplication entre tous nombres entiers naturels donne un nombre entier naturel (et donc que la multiplication est stable sur l'ensemble des nombres entiers naturels, selon le chapitre 2).
-Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel m, P(m) = "pour tout nombre entier naturel n, n * m est un nombre entier naturel".</br>
-Déjà, par définition de la multiplication, pour tout nombre entier naturel "n", "n * 0 = 0".
-Bien évidemment, "0" est un nombre entier naturel.
-Donc, P(0) est vraie.
-</p>
-<p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
-</p>
-<math><mforall>n, k<min>N,<mexists>q<min>N, n * k = q</math>
-<p>
-Déjà, comme P(k), alors q est un nombre entier naturel.
-Selon la proposition 1.2.1.0, additionner "q" est n'importe quel nombre entier naturel donne un nombre entier naturel.
-Selon le théorème 1.2.1.3, nous pouvons donc additionner "n" aux deux membres de la relation pour obtenir une équivalence.
-Donc :
-</p>
-<math>n + k = q <mequi> n + k + n = q + n</math>
-<p>
-Selon la définition de la multiplication :
-</p>
-<math>n + k + n = n * successeur(k) = n * (k + 1) = q + n</math>
-<p>
-Pour rappel, "q + n" est un nombre entier naturel.
-De plus, nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) est vraie et P(k) implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
-Finalement :
-</p>
-<math><mforall>n, k<min>N,<mexists>a<min>N, n * k = a</math>
-
-<h4>1.2.2.1</h4>
+<h4 id="natural_number_addition_multiplication_distributivity">1.2.2.0 : Distributivité à gauche de la multiplication par rapport à l'addition de nombres entiers naturels</h4>
 <p>
 Démontrons que, pour tous nombres entiers naturels a, b et c : "a * (b + c) = a * b + a * c" (et donc, que l'opération multiplication est distributive à gauche par rapport à l'addition dans les nombres entiers naturels).
 Procédons par récurrence.
@@ -1298,6 +1284,29 @@ Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
 Finalement :
 </p>
 <math><mforall>a, b, c<min>N, (b + c) * a = b * a + c * a</math>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <h4>1.2.2.2</h4>
 <p>
@@ -1456,183 +1465,7 @@ Donc, par transitivité de l'équivalence :
 
 
 
-<h3>Les relations d'ordre</h3>
 
-<h4>1.2.5.1</h4>
-<p>
-Prouvons que, pour deux nombres entiers naturels "a" et "b", dire que "a est supérieur ou égal à b" équivaut à dire que "successeur(a) est supérieur ou égal à successeur(b)".
-</p>
-<math><mforall>a, b <min> N, a <mgtequal> b <mequi> successeur(a) <mgt> successeur(b)</math>
-<p>
-Par définition de "supérieur ou égal" :
-</p>
-<math>a <mgtequal> b <mequi> <mexists> c <min> N, a = b + c</math>
-<p>
-Appliquons notre équivalence vue plus haut (avec le théorème 1.2.0.0) :
-</p>
-<math>a = b + c <mequi> successeur(a) = successeur(b + c) <mequi> successeur(a) = successeur(b) + c <mequi> successeur(a) <mgtequal> successeur(b)</math>
-<p>
-Or, cela équivaut parfaitement à dire que "successeur(a) est supérieur ou égal à successeur(b)".
-Donc, dire que "a est supérieur ou égal à b" équivaut à dire que "successeur(a) est supérieur ou égal à successeur(b)".
-</p>
-<p>
-De plus, par définition de "inférieur ou égal", dire que "a est supérieur ou égal à b" équivaut à dire que "b est inférieur ou égal à a".
-Donc, dire que "b est inférieur ou égal à a" équivaut à dire que "successeur(a) est supérieur ou égal à successeur(b)".
-Or, dire que "successeur(a) est supérieur ou égal à successeur(b)" équivaut à dire que "successeur(b) est inférieur ou égal à successeur(a)".
-Donc, dire que "b est inférieur ou égal à a" équivaut à dire que"successeur(b) est inférieur ou égal à successeur(a)".
-</p>
-<p>
-Dans la même idée, dire que "a est strictement supérieur à b" équivaut par définition à dire que "a est supérieur ou égal à b" et que "a n'est pas égal à b".
-Donc, dire que "a est strictement supérieur à b" équivaut à dire que que "successeur(a) est supérieur ou égal à successeur(b)" et que "a n'est pas égal à b".
-Or, dire que que "successeur(a) est supérieur ou égal à successeur(b)" et que "a n'est pas égal à b" équivaut à dire que "successeur(a) est strictement supérieur à successeur(b)".
-Donc, "a est strictement supérieur à b" équivaut à dire que "successeur(a) est strictement supérieur à successeur(b)".
-</p>
-<p>
-Finalement, par définition de "strictement inférieur", dire que "a est strictement supérieur à b" équivaut à dire que "b est strictement inférieur à a".
-Donc, dire que "b est strictement inférieur à a" équivaut à dire que "successeur(a) est strictement supérieur à successeur(b)".
-Or, dire que "successeur(a) est strictement supérieur à successeur(b)" équivaut à dire que "successeur(b) est strictement inférieur à successeur(a)".
-Donc, dire que "b est strictement inférieur à a" équivaut à dire que"successeur(b) est strictement inférieur à successeur(a)".
-</p>
-<p>
-En appliquant l'exact même raisonnement, nous pouvons obtenir le même résultat avevc la fonction "prédécesseur" (en supposant que "a" et "b" ne soit pas "0").
-Toujours par des équivalences, vous obtenez les mêmes résultats avec "inférieur ou égal", "strictement supérieur" et "strictement inférieur".
-</p>
-
-<h4>1.2.5.2</h4>
-<p>
-Prouvons que, pour trois nombres entiers naturels "a", "b" et "c", dire que "a est supérieur ou égal à b" équivaut à dire que "a + c est supérieur ou égal à b + c".
-Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel "c", P(c) = "pour tout nombres entiers naturels a et b, "a est supérieur ou égal à b" équivaut à dire que "a + c est supérieur ou égal à b + c"".
-</p>
-<math>P(c) = <mforall>a, b <min> N, a <mgtequal> b <mequi> a + c <mgtequal> b + c</math>
-<p>
-Déjà, par définition de l'addition :
-</p>
-<math><mforall>a, b <min> N, [a + 0 = a, b + 0 = b]</math>
-<p>
-Donc :
-</p>
-<math>c = 0 <mimp> a + c <mgtequal> b + c <mequi> a <mgtequal> b</math>
-<p>
-Dans le cas où "c = 0", "a est supérieur ou égal à b" équivaut à dire que "a + c est supérieur ou égal à b + c".
-Donc, P(0) est vraie.
-</p>
-<p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
-</p>
-<math><mforall>a, b <min> N, a <mgtequal> b <mequi> a + k <mgtequal> b + k</math>
-<p>
-Appliquons notre équivalence vue plus haut (avec le théorème 1.2.4.1) :
-</p>
-<math>a + k <mgtequal> b + k <mequi> successeur(a + k) <mgtequal> successeur(b + k) <mequi> a + successeur(k) <mgtequal> b + successeur(k)</math>
-<p>
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) est vraie et P(k) implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
-Finalement :
-</p>
-<math><mforall>a, b, c <min> N, a <mgtequal> b <mequi> a + c <mgtequal> b + c</math>
-<p>
-De plus, par définition de "inférieur ou égal", dire que "a est supérieur ou égal à b" équivaut à dire que "b est inférieur ou égal à a".
-Donc, dire que "b est inférieur ou égal à a" équivaut à dire que "a + c est supérieur ou égal à b + c".
-Or, dire que "a + c est supérieur ou égal à b + c" équivaut à dire que "b + c est inférieur ou égal à a + c".
-Donc, dire que "b est inférieur ou égal à a" équivaut à dire que "b + c est inférieur ou égal à a + c".
-</p>
-<p>
-Dans la même idée, dire que "a est strictement supérieur à b" équivaut par définition à dire que "a est supérieur ou égal à b" et que "a n'est pas égal à b".
-Donc, dire que "a est strictement supérieur à b" équivaut à dire que que "a + c est supérieur ou égal à b + c" et que "a n'est pas égal à b".
-Or, dire que que "a + c est supérieur ou égal à b + c" et que "a n'est pas égal à b" équivaut à dire que "a + c est strictement supérieur à b + c".
-Donc, "a est strictement supérieur à b" équivaut à dire que "a + c est strictement supérieur à b + c".
-</p>
-<p>
-Finalement, par définition de "strictement inférieur", dire que "a est strictement supérieur à b" équivaut à dire que "b est strictement inférieur à a".
-Donc, dire que "b est strictement inférieur à a" équivaut à dire que "a + c est strictement supérieur à b + c".
-Or, dire que "a + c est strictement supérieur à b + c" équivaut à dire que "b + c est strictement inférieur à a + c".
-Donc, dire que "b est strictement inférieur à a" équivaut à dire que "b + c est strictement inférieur à a + c".
-</p>
-<p>
-En appliquant l'exact même raisonnement, nous pouvons obtenir le même résultat avec la soustraction (en supposant que "a" et "b" soit supérieur ou égal à "c").
-Toujours par des équivalences, vous obtenez les mêmes résultats avec "inférieur ou égal", "strictement supérieur" et "strictement inférieur".
-</p>
-
-<h4>1.2.5.3</h4>
-<p>
-Prouvons que, pour trois nombres entiers naturels "a", "b" et "c" avec "c" supérieur à 0, dire que "a est supérieur ou égal à b" équivaut à dire que "a * c est supérieur ou égal à b * c".
-Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel "c" supérieur à 0, P(c) = "pour tout nombres entiers naturels a et b, "a est supérieur ou égal à b" équivaut à dire que "a * c est supérieur ou égal à b * c"".
-</p>
-<math>P(c) = <mforall>a, b <min> N, a <mgtequal> b <mequi> a * c <mgtequal> b * c</math>
-<p>
-Déjà, par définition de la la multiplication :
-</p>
-<math><mforall>a, b <min> N, [a * 1 = a, b * 1 = b]</math>
-<p>
-Donc :
-</p>
-<math>c = 1 <mimp> a * c <mgtequal> b * c <mequi> a <mgtequal> b</math>
-<p>
-Dans le cas où "c = 1", "a est supérieur ou égal à b" équivaut à dire que "a * c est supérieur ou égal à b * c".
-Donc, P(0) est vraie.
-</p>
-<p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
-</p>
-<math><mforall>a, b <min> N, a <mgtequal> b <mequi> a * k <mgtequal> b * k</math>
-<p>
-Selon le théorème 1.2.4.2, on peut rajouter "a" à gauche et à droite, en gardant une équivalence.
-Selon la définition de la multiplication, cela revient à multiplier "a" par "k + 1".
-</p>
-<math>a * k <mgtequal> b * k <mequi> a * k + a <mgtequal> b * k + a <mequi> a * (k + 1) <mgtequal> b * k + a</math>
-<p>
-Toujours selon le théorème 1.2.4.2, on peut rajouter "b * k" à gauche et à droite de la proposition "a supérieur ou égal à b".
-Selon la définition de la multiplication, cela revient à multiplier "b" par "k + 1".
-</p>
-<math>a <mgtequal> b <mequi> b * k + a <mgtequal> b * k + b <mequi> b * k + a <mgtequal> b * (k + 1)</math>
-<p>
-Par transitivité de la relation "supérieur ou égal" :
-</p>
-<math>a * (k + 1) <mgtequal> b * k + a <mand> b * k + a <mgtequal> b * (k + 1) <mimp> a * (k + 1) <mgtequal> b * k + a <mgtequal> b * (k + 1) <mimp> a * (k + 1) <mgtequal> b * (k + 1)</math>
-<p>
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) est vraie et P(k) implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
-Finalement :
-</p>
-<math><mforall>a, b, c <min> N, a <mgtequal> b <mequi> a * c <mgtequal> b * c</math>
-<p>
-De plus, par définition de "inférieur ou égal", dire que "a est supérieur ou égal à b" équivaut à dire que "b est inférieur ou égal à a".
-Donc, dire que "b est inférieur ou égal à a" équivaut à dire que "a * c est supérieur ou égal à b * c".
-Or, dire que "a * c est supérieur ou égal à b * c" équivaut à dire que "b * c est inférieur ou égal à a * c".
-Donc, dire que "b est inférieur ou égal à a" équivaut à dire que "b * c est inférieur ou égal à a * c".
-</p>
-<p>
-Dans la même idée, dire que "a est strictement supérieur à b" équivaut par définition à dire que "a est supérieur ou égal à b" et que "a n'est pas égal à b".
-Donc, dire que "a est strictement supérieur à b" équivaut à dire que que "a * c est supérieur ou égal à b * c" et que "a n'est pas égal à b".
-Or, dire que que "a * c est supérieur ou égal à b * c" et que "a n'est pas égal à b" équivaut à dire que "a * c est strictement supérieur à b * c".
-Donc, "a est strictement supérieur à b" équivaut à dire que "a * c est strictement supérieur à b * c".
-</p>
-<p>
-Finalement, par définition de "strictement inférieur", dire que "a est strictement supérieur à b" équivaut à dire que "b est strictement inférieur à a".
-Donc, dire que "b est strictement inférieur à a" équivaut à dire que "a * c est strictement supérieur à b * c".
-Or, dire que "a + c est strictement supérieur à b * c" équivaut à dire que "b * c est strictement inférieur à a * c".
-Donc, dire que "b est strictement inférieur à a" équivaut à dire que "b * c est strictement inférieur à a * c".
-</p>
-<p>
-En appliquant l'exact même raisonnement, nous pouvons obtenir le même résultat avec la division (en supposant que "a" et "b" soit divisible par "c").
-Toujours par des équivalences, vous obtenez les mêmes résultats avec "inférieur ou égal", "strictement supérieur" et "strictement inférieur".
-</p>
 
 
 
