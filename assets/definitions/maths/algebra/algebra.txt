@@ -44,7 +44,8 @@
     <content>une loi de composition interne est dite associative si l'ordre de réalisation de plusieurs opérations ne modifie pas le résultat<content>
 </new_definition>
 <new_definition name="algebra_distributivity">
-    <content>une opération "." est dite distributive par rapport à une opération "~" lorsqu'il est possible de transformer l'opération "a . (b ~ c)" en l'opération "a . b ~ a . c"</content>
+    <content name="left">une opération "." est dite distributive à gauche par rapport à une opération "~" lorsqu'il est possible de transformer l'opération "a . (b ~ c)" en l'opération "a . b ~ a . c" (et donc, que ces deux écritures donnent le même résultat)</content>
+    <content name="right">une opération "." est dite distributive à droite par rapport à une opération "~" lorsqu'il est possible de transformer l'opération "(b ~ c) . a" en l'opération "b . a ~ c . a" (et donc, que ces deux écritures donnent le même résultat)</content>
 </new_definition>
 <new_definition name="algebra_generated_set">
     <content name="group">un sous-groupe engendré d'une partie "F" d'un groupe "G" sur un ensemble "E" représente l'ensemble des éléments de "G" que nous pouvons obtenir avec seulement une répétition de la loi du groupe sur des éléments de cette partie "F" (et / ou de leurs inverses)</content>

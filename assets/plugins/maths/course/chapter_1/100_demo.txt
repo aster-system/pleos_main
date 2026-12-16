@@ -1195,95 +1195,50 @@ Finalement :
 
 <h3 id="multiplication">L'opération multiplication</h3>
 
-<h4 id="natural_number_addition_multiplication_distributivity">1.2.2.0 : Distributivité à gauche de la multiplication par rapport à l'addition de nombres entiers naturels</h4>
+<h4 id="natural_number_addition_multiplication_distributivity">1.2.2.0 : Distributivité de la multiplication par rapport à l'addition de nombres entiers naturels</h4>
 <p>
-Démontrons que, pour tous nombres entiers naturels a, b et c : "a * (b + c) = a * b + a * c" (et donc, que l'opération multiplication est distributive à gauche par rapport à l'addition dans les nombres entiers naturels).
+Démontrons que, pour tous nombres entiers naturels a, b et c : "a × (b + c) = a × b + a × c" (et donc, que l'opération multiplication est distributive à gauche par rapport à l'addition dans les nombres entiers naturels).
 Procédons par récurrence.
+Posons la proposition "P" telle que, pour tout entier naturel "a", "P(a)" = "pour tout nombre entier naturel b et c, a × (b + c) = a × b + a × c".</br>
+Déjà, par définition de la multiplication, si a = 0, alors :
 </p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel a, P(a) = "pour tout nombre entier naturel b et c, a * (b + c) = a * b + a * c".</br>
-Déjà, par définition de l'addition, si a = 0, alors :
-</p>
-<math>a * (b + c) = 0</math></br>
-<math>a * b + a * c = 0 + 0 = 0</math>
+<math><mforall> b, c <min> <mnatural>, a <mtimes> (b + c) = 0</math></br>
+<math><mforall> b, c <min> <mnatural>, a <mtimes> b + a <mtimes> c = 0 + 0 = 0</math></br>
+<math><mimp> <mforall> b, c <min> <mnatural>, a <mtimes> (b + c) = a <mtimes> b + a <mtimes> c</math>
 <p>
 Donc, P(0) est vraie.
+En suite, prouvons que si "P(k)" est vrai avec "k" un nombre entier naturel quelconque, alors "P(k + 1)" l'est aussi.
+Commençons par supposer que "P(k)" soit vrai. 
 </p>
+<math><mforall>b, c<min>N, k <mtimes> (b + c) = k <mtimes> b + k <mtimes> c</math>
 <p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
+Ici, on peut additionner "(b + c)" des deux côtés puis distribuer avec "k" (possible car "P(k)" est vrai), pour obtenir une égalité équivalente.
 </p>
-<math><mforall>b, c<min>N, k * (b + c) = k * b + k * c</math>
-<p>
-Selon le théorème 1.2.1.3, nous pouvons donc additionner "(b + c)" aux deux membres de la relation pour obtenir une équivalence.
-</p>
-<math><mforall>b, c<min>N, k * (b + c) = k * b + k * c <mequi> k * (b + c) + (b + c) = k * b + k * c + (b + c)</math>
+<math><mforall>b, c<min>N, k <mtimes> (b + c) = k <mtimes> b + k <mtimes> c <mequi> k <mtimes> (b + c) + (b + c) = ((k <mtimes> b) + (k <mtimes> c)) + (b + c)</math>
 <p>
 Pour la forme à gauche, nous pouvons utiliser la définition de la multiplication :
 </p>
-<math>k * (b + c) + (b + c) = successeur(k) * (b + c) = (k + 1) * (b + c) = k * b + k * c + (b + c)</math>
+<math>k <mtimes> (b + c) + (b + c) = successeur(k) <mtimes> (b + c) = (k + 1) <mtimes> (b + c) = ((k <mtimes> b) + (k <mtimes> c)) + (b + c)</math>
 <p>
-Pour la forme à gauche, selon la règle d'associativité de l'addition (théorème 1.2.1.1) :
+Pour la forme à gauche, comme nous savons que l'ordre de réalisation des additions et que l'ordre des nombres autour du symbole d'addition n'importent pas :
 </p>
-<math>(k + 1) * (b + c) = (k * b + b) + (k * c + c)</math>
-<p>
-Ré-utilisons la définition de la multiplication :
-</p>
-<math>(k + 1) * (b + c) = (k * b + b) + (k * c + c) = successeur(k) * b + successeur(k) * c = (k + 1) * b + (k + 1) * c</math>
-<p>
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) est vraie et P(k) implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
-Finalement :
-</p>
-<math><mforall>a, b, c<min>N, a * (b + c) = a * b + a * c</math>
-<p>
-Démontrons maintenant que, pour tous nombres entiers naturels a, b et c : "(b + c) * a = b * a + c * a" (et donc, que l'opération multiplication est distributive à droite par rapport à l'addition dans les nombres entiers naturels).
-Procédons par récurrence.
-</p>
-<p>
-Posons l'hypothèse de récurrence pour tout entier naturel a, P(a) = "pour tout nombre entier naturel b et c, (b + c) * a = b * a + c * a".</br>
-Déjà, par définition de l'addition, si a = 0, alors :
-</p>
-<math>(b + c) * a = 0</math></br>
-<math>b * a + c * a = 0 + 0 = 0</math>
-<p>
-Donc, P(0) est vraie.
-</p>
-<p>
-En suite, prouvons que si P(k) avec k un nombre entier naturel quelconque, alors P(k + 1).
-Commençons par supposer que P(k) soit vrai. 
-</p>
-<math><mforall>b, c<min>N, (b + c) * k = b * k + c * k</math>
-<p>
-Selon le théorème 1.2.1.3, nous pouvons donc additionner "(b + c)" aux deux membres de la relation pour obtenir une équivalence.
-</p>
-<math><mforall>b, c<min>N, (b + c) * k = b * k + c * k <mequi> (b + c) * k + (b + c) = b * k + c * k + (b + c)</math>
-<p>
-Pour la forme à gauche, nous pouvons utiliser la distributivité à gauche, puis définition de la multiplication :
-</p>
-<math>(b + c) * k + (b + c) = (b + c) * (k + 1) = (b + c) * successeur(k) = (b + c) * (k + 1)</math>
-<p>
-Pour la forme à droite, selon la règle d'associativité de l'addition (théorème 1.2.1.1) :
-</p>
-<math>b * k + c * k + (b + c) = (b * k + b) + (c * k + c)</math>
+<math>(k + 1) <mtimes> (b + c) = (k <mtimes> b + b) + (k <mtimes> c + c)</math>
 <p>
 Ré-utilisons la définition de la multiplication :
 </p>
-<math>(b * k + b) + (c * k + c) = b * successeur(k) + c * successeur(k) = b * (k + 1) + c * (k + 1)</math>
+<math>(k + 1) <mtimes> (b + c) = (k <mtimes> b + b) + (k <mtimes> c + c) = successeur(k) <mtimes> b + successeur(k) <mtimes> c = (k + 1) <mtimes> b + (k + 1) <mtimes> c</math>
 <p>
-Nous reconnaissons donc la forme de P(k + 1).
-Donc, si P(k) est vraie, P(k + 1) l'est aussi.
-</p>
-<p>
-Donc, P(0) est vraie et P(k) implique P(k + 1).
-Selon le principe de récurrence, P est vraie pour tout nombre entier naturel.
+Nous reconnaissons donc la forme de "P(k + 1)".
+Donc, si "P(k)" est vraie, "P(k + 1)" l'est aussi.
+Donc, "P(0)" est vraie et "P(k)" implique "P(k + 1)" pour tout nombre entier naturel "k".
+Selon le principe de récurrence, "P(a)" est vraie pour tout nombre entier naturel "a".
 Finalement :
 </p>
-<math><mforall>a, b, c<min>N, (b + c) * a = b * a + c * a</math>
+<math><mforall>a, b, c<min> <mnatural>, a <mtimes> (b + c) = a <mtimes> b + a <mtimes> c</math>
+<p>
+En procédant de l'exacte même manière, on peut aussi prouver la distributivité à droite.
+</p>
+<math><mforall>a, b, c <min> <mnatural>, (b + c) <mtimes> a = b <mtimes> a + c <mtimes> a</math>
 
 
 

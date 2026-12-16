@@ -11,9 +11,10 @@
 <new_definition name="natural_number">
     <content name="addition">une addition entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur que l'on obtient quand on met "a" objets et "b" objets à côté, et que l'on compte le nombre total d'objets que l'on a</content>
     <content name="bigger">un nombre entier naturel "a" est dit supérieur à un nombre entier naturel "b" si "a" objects représente plus d'objects que "b" objects</content>
-    <content name="division">une division entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" (nommée le "diviseur") et "b" (nommé le dividende), donnant comme valeur la valeur dont il faut multiplier "b" pour obtenir "a"</content>
+    <content name="division">une division entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" (nommée le "diviseur") et "b" (nommé le dividende), donnant comme valeur le nombre de groupes différents de "b" objets distincts présents dans "a" objets</content>
     <content name="lower">un nombre entier naturel "a" est dit inférieur à un nombre entier naturel "b" si "a" objects représente moins d'objects que "b" objects</content>
     <content name="multiplication">une multiplication entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur partant de "a" obtenue après la répétition de "b" fois l'opération d'addition de "a" avec lui même</content>
+    <content name="parity">un nombre entier naturel est dit pair si il est un multiple de "2"</content>
     <content name="power">une puissance entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur partant de "a" obtenue après la répétition de "b" fois l'opération de multiplication de "a" avec lui même</content>
     <content name="soustraction">une soustraction entre deux nombres entiers naturels représente une opération entre deux nombres entiers naturels "a" et "b", donnant comme valeur la valeur que l'on obtient quand on a "a" objets et que l'on enlève "b" objets, et que l'on compte le nombre total d'objets que l'on a</content>
 </new_definition>
@@ -32,6 +33,13 @@
 </new_definition>
 <new_definition name="zero_product_property">
     <content>la règle du produit nulle est une règle qui stipule que dire que le produit de deux nombres entiers naturels "a" et "b" est égal à 0 équivaut à dire que "a = 0" ou "b = 0"</content>
+</new_definition>
+
+<new_definition name="fraction">
+    <content>une fraction est une notation possible pour une opération (généralement une division) entre deux objets, où l'on note les deux objets le premier objet sur le second (on appelle l'objet du haut "numérateur" et l'objet du bas "dénominateur"), et où on les sépare par une barre</content>
+</new_definition>
+<new_definition name="multiple">
+    <content>un multiple "a" d'un nombre entier naturel "b" est un nombre tel qu'il existe un autre nombre entier naturel "c" tel que le produit de "b" et de "c" donne "a"</content>
 </new_definition>
 
 <new_definition name="logarithm">

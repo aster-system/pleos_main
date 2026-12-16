@@ -650,6 +650,12 @@ Cependant, d'autres notations sont possibles : un simple point ".", une astéris
 <circle x=15 y=-5/2 radius=1/4 border_width=0 color=black>
 </graphic>
 <p>
+Dans certains contextes, <span class="important">il est possible de noter une multiplication en ne notant aucun symbole, et en collant juste les valeurs les unes à côtés des autres</span>.
+Pour que cela marche, il faut que les deux valeurs soient parfaitement discernables, même si on les colle à côté (par exemple, on ne peut pas le faire avec "3" et "2", car on obtiendrait la notation "32", qui se confond avec le nombre "32").
+Cependant, <span class="important">il est courant de voir cette notation entre plusieurs variables, entre un nombre explicite et une variable ou entre des expressions parenthésées</span>.
+</p>
+<math>3 × a × (2 × b + 1) = 3a(2b + 1)</math>
+<p>
 Pour la définition rigoureuse, <span class="important">on va encore une fois utiliser une définition récursive</span>.
 Ici, multiplier "n" par "0" donne "0", multiplier "n" par "1" donne "n", et multiplier "n" par "successeur(k)" (ou "k + 1") revient à multiplier "n" par "k", puis y additionner "n".
 Comme pour le "0" de l'addition, on peut (avec une démonstration très similaire) prouver que multiplier "0" par "n" donne "0", et multiplier "1" par "n" donne "n".
@@ -676,6 +682,21 @@ Si vous voulez une démonstration rigoureuse, prenez les démonstrations dans le
 <math><mforall> a, b <min> <mnatural>, <mforall> n <min> <mnatural>*, b <mgtequal> a <mequi> b <mtimes> n <mgtequal> a <mtimes> n</math></br>
 <math><mforall> a, b <min> <mnatural>, <mforall> n <min> <mnatural>*, b <mgt> a <mequi> b <mtimes> n <mgt> a <mtimes> n</math>
 <p>
+D'ailleurs, <span class="important">il est tout à fait possible de faire un calcul contenant en même temps une addition et une multiplication</span>.
+Par exemple, on peut très bien faire le calcul "3 × 2 + 1".
+Or, nous avons un problème : nous ne savons pas si nous devons réaliser la multiplication en premier (ce qui donne "3 × 2 + 1 = 6 + 1 = 7") ou l'addition (ce qui donne "3 × 2 + 1 = 3 × 3 = 9").
+Heureusement, <span class="important">il existe une convention qui précise l'ordre dans lequel nous devons faire les différentes opérations possibles</span>.
+Dans cette convention, la multiplication doit forcément être faite avec l'addition : "3 × 2 + 1 = (3 × 2) + 1 = 7".
+Il est à noter que (si elle est utilisée) la soustraction se fait en même temps que l'addition.
+Cependant, il existe une notation plus forte que tout : la parenthèse.
+Tout ce qui est entre parenthèse doit être fait avant tout, de la plus petite parenthèse à la plus grande, et ça quelque soit les opérations autour.
+Donc, "3 × (2 + 1) = 3 × 3 = 9".
+De plus, <span class="important">les calculs doivent être fait de la gauche vers la droite</span>.
+Donc, "3 - 2 + 1 = (3 - 2) + 1 = 2", et pas "3 - 2 + 1 = 3 - (2 + 1) = 0" (sauf si il y a des parenthèses).
+</p>
+<math>3 <mtimes> 2 + 1 = 7</math></br>
+<math>3 <mtimes> (2 + 1) = 9</math>
+<p>
 Il y a cependant une règle un peu innovante concernant la multiplication : la règle du produit nul.
 <span class="important"><definition name="zero_product_property"></span>.
 Dire que "a = 0" ou "b = 0" implique que "a × b = 0" est immédiat par la définition de la multiplication.
@@ -686,12 +707,13 @@ Par contraposée, si le produit est nul, soit "a" soit "b" est égal à "0".
 <math><mforall> a, b <min> <mnatural>, a <mtimes> b = 0 <mequi> a <mtimes> 0 <mor> b = 0</math>
 <p>
 Une autre propriété assez intéressante liant la multiplication et l'addition est la distributivité.
-<span class="important"><definition name="algebra_distributivity"></span>.
-En effet, <span class="important">la multiplication est distributive à gauche par rapport à l'addition dans les nombres entiers naturels</span> (<a href="demo#natural_number_addition_multiplication_distributivity">démontré ici par récurrence</a>).
-Nous verrons après qu'elle est aussi distributive à droite (on prouvera que l'on peut échanger l'ordre des éléments autour d'une multiplication).
-Ici, le passage de la multiplication vers l'addition est nommé le développement, et le passage de l'addition vers la multiplication est nommé la factorisation (généralement une tâche bien plus complexe).
+<span class="important"><definition name="algebra_distributivity-left"></span>.
+Si on dit distributive à gauche, c'est qu'il existe une distributivité à droite.
+En effet, <span class="important"><definition name="algebra_distributivity-right"></span>.
+En effet, <span class="important">la multiplication est distributive à gauche et à droite par rapport à l'addition dans les nombres entiers naturels</span> (<a href="demo#natural_number_addition_multiplication_distributivity">démontré ici par récurrence</a>).
+Ici, le passage de la multiplication vers l'addition est nommé le développement, et le passage de l'addition vers la multiplication est nommé la factorisation (généralement une tâche bien plus complexe que le développement).
 </p>
-<math><mforall>a, b, c <min> a <mtimes> (b + c) = a <mtimes> b + a <mtimes> c</math>
+<math><mforall>a, b, c <min> a <mtimes> (b + c) = a <mtimes> b + a <mtimes> c</math></br>
 <math>2 <mtimes> (1 + 2) = 2 <mtimes> 1 + 2 <mtimes> 2 = 6</math>
 <p>
 Ici, <span class="important">on peut aussi étendre ce concept en rajoutant des éléments dans les parenthèses, ou en remplaçant "a" par des parenthèses (avec des éléments dedans)</span>.
@@ -707,62 +729,141 @@ La démonstration est très similaire à celle l'addition (à la différence pr�
 </p>
 <math><mforall> a, b, c <min> <mnatural>, (a <mtimes> b) <mtimes> c = a <mtimes> (b <mtimes> c)</math></br>
 <math><mforall> a, b <min> <mnatural>, a <mtimes> b = b <mtimes> a</math></br>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<p>
+On peut d'ailleurs définir un concept assez pratique avec la multiplication : les multiples.
+<span class="important"><definition name="multiple"></span>.
+Par exemple, "8" est un multiple de "2" : il existe un nombre entier naturel ("4") tel que son produit par "2" face "8".
+Cependant, "7" n'est pas un multiple de "3" : il n'existe pas de nombre entier naturel tel que son produit par "3" face "7".
+On peut facilement voir que tout nombre est multiple de lui-même et de "1", et "0" est un multiple de tout nombre entier naturel.
+Ici, tous les multiples d'un certain nombre entier naturel "b" forment un ensemble, représentant un sous-ensemble de "N", et généralement noté "bN" (comme "2N", "3N", "18N"...).
+Cet ensemble des multiples représente l'entièreté des produits que l'on peut obtenir avec des multiplications entre "b" et chaque nombre entier naturel possible.
+Par définition de la multiplication, on peut déduire que l'ensemble des multiples de "1" est l'ensemble des nombres entiers naturels entiers, là où l'ensemble des multiples de "0" est le singleton "{0}" (le seul multiple de "0" est "0").
+</p>
+<math><mforall> b <min> <mnatural>, b <mnatural> = {x <min> <mnatural>, <mexists> c <min> <mnatural>, b <mtimes> c = x}</math></br>
+<math>3<mnatural> = {0, 3, 6, 9, ...}</math>
+<p>
+Ce concept de multiple permet d'en introduire un nouveau : les nombres pairs.
+<span class="important"><definition name="natural_number-parity"></span>.
+Si un nombre n'est pas un un multiple de "2", il est dit impair.
+Par définition, le fait qu'un nombre entier naturel "n" soit pair équivaut à dire qu'il existe un nombre entier naturel "k" tel que "n" soit égal au produit de "2" et de "k".
+</p>
+<math><mexists> k <min> <mnatural>, n = 2 <mtimes> k</math>
 
 <p>
 Si il existe une opération qui "annule" l'effet de l'addition (la soustraction), il existe aussi une opération qui annule l'effet de la multiplication : la division.
-D'un point de vue rigoureux, <span class="important"><definition name="natural_number-division"></span>.
-Généralement, elle se note avec une barre un peu tournée "/".
+Intuitivement parlant, <span class="important"><definition name="natural_number-division"></span>.
+On peut très vite observer des résultats très simples : un nombre entier naturel "n" divisé par lui même donne "1" (on peut regrouper "1" fois "n" objets distincts parmi "n" objets).
+De plus, un nombre entier naturel "n" divisé par "1" donne "n" (on peut regrouper "n" fois "1" objets distincts parmi "n" objets).
+Finalement, "0" divisé par un nombre entier naturel "n" donne "0" (on peut regrouper "0" fois "n" objets distincts parmi "0" objets).
+Il y a cependant un problème : le calcul du nombre de groupes différents de "0" objet distincts dans "a" objets semble incohérent (en considérant "a" non nul).
+En effet, vous pouvez regrouper dans autant de groupes différents "0" objet distincts, vous ne regrouperez jamais les "a" objets distincts (vous resterez coincé à "0" objet regroupés).
+Pour ne pas avoir ce problème, <span class="important">on ne divisera jamais un nombre par "0", et ça même si "a = 0"</span> (sauf dans des contextes très précis et spéciaux, qui ne sont pas présents ici).
+Il existe beaucoup de façon de la noter : on peut utiliser une barre un peu tournée "/", le symbole "÷" (nommé l'obelus)...
+</p>
+<graphic ratio_base>
+<background_color white>
+<base draw=0 width=15 height=10>
+<circle x=-5 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=-5 y=-2 radius_x=3/4 radius_y=1 border_width=0 color=light_blue>
+<circle x=-5 y=0 radius_x=3/4 radius_y=1 border_width=0 color=light_green>
+<circle x=-5 y=2 radius_x=3/4 radius_y=1 border_width=0 color=light_red>
+<circle x=-5 y=-5/2 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=-3/2 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=-1/2 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=1/2 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=3/2 radius=1/4 border_width=0 color=black>
+<circle x=-5 y=5/2 radius=1/4 border_width=0 color=black>
+
+<text x=-5/2 y=0 font_size_in_scale=1>/</text>
+<circle x=0 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=0 y=1 radius=1/4 border_width=0 color=black>
+<circle x=0 y=-1 radius=1/4 border_width=0 color=black>
+
+<text x=5/2 y=0 font_size_in_scale=1>=</text>
+<circle x=5 y=0 radius_x=2 radius_y=4 border_width=6 border_color=black>
+<circle x=5 y=1 radius=1/4 border_width=0 color=black>
+<circle x=5 y=0 radius=1/4 border_width=0 color=black>
+<circle x=5 y=-1 radius=1/4 border_width=0 color=black>
+</graphic>
+<p>
 Sa définition la plus générale utilise justement la multiplication.
+En effet, <span class="important">si il existe "c" groupes de "b" objets distincts dans "a" objets, cela veut dire que "b" multiplié par "c" donne "a"</span>.
+Cette définition permet de retrouver très rapidement les résultats énoncés plus haut.
 </p>
-<math><mforall>a<min> N, <mforall> b <min> N*, <mexists> c, a / b = c <mequi> a = c * b</math>
+<math><mforall>a<min> N, <mforall> b <min> N*, <mexists> c, a / b = c <mequi> a = b <mtimes> c</math>
 <p>
-Il est à noter que le diviseur ne peut pas être nul, pour une raison assez simple : si "b = 0", il n'existe pas de nombre "b" tel que "c * b" ne soit pas égal à 0, et la division est impossible.
-D'un point de vue notationel, il est aussi possible de la noter en notant le dividende et le diviseur sur la même colonne, en mettant le dividende au dessus du diviseur, et de de séparer les deux par une barre.
+Une autre notation possible est la notation en fraction.
+<span class="important"><definition name="fraction"></span>.
+Il s'agit généralement de la notation la plus usuelle pour travailler avec cette opération de division, bien qu'il soit possible de trouver cette notation dans d'autres contextes.
 </p>
-<math><mforall>a<min> N, <mforall> b <min> N*, <mexists> c, a / b = c <mequi> <mfrac><mi>a</mi><mi>b</mi></mfrac> = c</math>
+<math><mforall>a<min> N, <mforall> b <min> N*, <mexists> c, a / b = c <mequi> c = <mfrac><mi>a</mi><mi>b</mi></mfrac></math>
 <p>
-Comme pour la soustraction, "c" n'est pas forcément un nombre entier naturel.
-Cependant, <span class="important">si "b" est un nombre entier naturel (et que la multiplication existe et fonctionne), "b" est appelé un diviseur de "a" ("a" est dit divisible par "b" et "a" est un multiple de "b")</span>.
-Dans tous les cas, il est assez simple de voir que 1 est un diviseur de tous les nombres entiers naturel existant, et que chaque nombre entier naturel est divisible par lui même.
-De manière réciproque, tous les nombres dans "N" sont des multiples de 1.
-De plus, tous les multiples d'un certain nombre entier naturel "n" forment un ensemble, représentant un sous-ensemble de "N", et généralement noté "aN" (comme "2N", "3N", "18N"...).
+Ici, on peut voir que "b" appartient à l'ensemble des nombres entiers naturels privé de 0.
+En effet, <span class="important">nous ne pouvons pas diviser un nombre entier naturel par "0", nous devons donc obligatoirement dire que "b" est différent de "0"</span>.
+Si vous n'obligez pas "b" à être différent de "0", la division ne peut pas être définie, et l'égalité à gauche serait donc fausse.
+Or, même si "b = 0", l'égalité à droite peut être vraie (à condition que "a = 0").
+Néanmoins, nous allons garder le fait que la division n'est pas définie si "b = 0", même si "a = 0" : il existe un contexte où l'égalité utilisant la multiplication est vraie, mais pas celle utilisant la division.
+Cependant, si la division existe et que l'égalité est juste, alors rien n'empêche l'égalité utilisant la multiplication d'être juste aussi : la véracité de l'égalité utilisant la division implique la véracité de l'égalité utilisant la multiplication.
+Donc, <span class="important">si on ne force pas "b" à être différent de "0", la véracité de l'égalité utilisant la multiplication ne permet pas d'assurer la véracité de l'égalité avec la division, mais la véracité de l'égalité avec la division assure la véracité de l'égalité utilisant la multiplication : on transforme l'équivalence en implication</span>.
 </p>
+<math><mforall>a, b<min> N, <mexists> c, a / b = c <mimp> a = b <mtimes> c</math>
+<p>
+Comme pour la soustraction, la division est une opération très peu stable (et même bien moins stable que l'addition) : c'est pour cela qu'on va encore une fois surtout l'utiliser via une multiplication déjà définie.
+Par exemple, <span class="important">elle n'est pas une loi de composition : il existe des couples de nombres entiers naturels tels que leur division n'est pas un nombre entier naturel (par exemple "3 / 2")</span>.
+Cependant, <span class="important">pour tout nombre entier naturel "a" et "b", si la division de "a" par "b" existe et est bien définie, "b" est appelé un diviseur de "a" et "a" est dit divisible par "b"</span>.
+D'ailleurs, on peut en déduire que si "a" est divisible par "b", alors "a" est un multiple de "b" (il existe une valeur telle que le produit de cette valeur et "b" donne "a" : "a / b").
+De plus, "b" est différent de "0" et que "a" est un multiple de "b", alors "a" est divisible par "b" (encore une fois, l'équivalence est vraie si "b" est différent de "0").
+Ici, <span class="important">pour tout couple de nombres entiers naturel "(b, a)", le fait que "a" soit divisible par "b" (et donc, que "b" divise "a") est une relation binaire, que l'on note généralement avec un symbole "|"</span>.
+</p>
+<math><mforall> a, b <min> <mnatural>, <mexists> c <min> <mnatural>, a = b <mtimes> c <mequi> b | a</math>
+<p>
+Encore une fois, <span class="important">il est possible de faire plusieurs divisions dans un même calcul, avec le même système de découpe des calculs que vue plus haut</span>.
+Dans l'ordre des opérations, la division se situe à l'exacte même échelle que la multiplication (comme la soustraction se situe à la même échelle que l'addition) : l'ordre gauche droite fait le reste.
+Malheureusement, <span class="important">l'ordre de réalisation des divisions entre plusieurs divisions importe, et l'ordre des éléments autour du symbole importe aussi</span>.
+En effet, "(4 / 2) / 2 = 1", et "4 / (2 / 2) = 4" : l'ordre de réalisation importe.
+De plus, "4 / 2" est défini, mais pas "2 / 4" : l'ordre autour du symbole importe aussi (sauf dans le cas "n / n", où le résultat est toujours "1").
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>
 D'ailleurs, un des thèmes les plus traumatisants de toutes les mathématiques concernent justement la division : les nombres premiers.
 <span class="important"><definition name="prime_number"></span>.
 Ici, "6" ("3 * 2"), "8" ("2 * 4") ou "10" ("5 * 2") ne sont pas premiers.
 Cependant, "2", "3", "7" ou "83" sont premiers.
 </p>
+
+
+
+<h3>La puissance de nombres entiers naturels</h3>
 
 <p>
 La troisième opération la plus élémentaire entre deux nombres entiers naturels est la puissance.
