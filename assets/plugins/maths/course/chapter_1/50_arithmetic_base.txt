@@ -823,42 +823,133 @@ Malheureusement, <span class="important">l'ordre de réalisation des divisions e
 En effet, "(4 / 2) / 2 = 1", et "4 / (2 / 2) = 4" : l'ordre de réalisation importe.
 De plus, "4 / 2" est défini, mais pas "2 / 4" : l'ordre autour du symbole importe aussi (sauf dans le cas "n / n", où le résultat est toujours "1").
 </p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p>
 D'ailleurs, un des thèmes les plus traumatisants de toutes les mathématiques concernent justement la division : les nombres premiers.
 <span class="important"><definition name="prime_number"></span>.
-Ici, "6" ("3 * 2"), "8" ("2 * 4") ou "10" ("5 * 2") ne sont pas premiers.
-Cependant, "2", "3", "7" ou "83" sont premiers.
+Ici, "6" ("3 × 2"), "8" ("2 × 4") ou "4" ("2 × 2") ne sont pas premiers.
+Cependant, "2", "3", "5" ou "7" sont premiers.
+L'une des grosses questions par rapport aux nombres premiers est de savoir si il existe une façon de prédire la position des nombres premiers parmi les nombres entiers naturels.
+Encore aujourd'hui, nous ne sommes pas sur de la réponse, ce qui rend les nombres premiers assez imprévisibles.
+<span class="important">C'est pour cela que beaucoup de résultats ouverts concernent les nombres premiers : mêmes les mathématiques modernes n'ont pas tout découvert à leur sujet</span>.
+</p>
+
+<p>
+Bien que la division entre certains nombre (comme "5" et "2") n'est pas défini, il est possible de créer une opération très proche de la division qui est toujours définie : la division euclidienne.
+<span class="important"><definition name="natural_number-division_euclidean"></span>.
+Comme cette opération transforme deux nombres entiers naturels en deux autres nombres entiers naturels, elle est un peu à part des autres (qui transforment deux nombres entiers naturels en un seul autre nombre entier naturel).
+Pour deux nombres entiers naturels "a" et "b", la division euclidienne est une opération qui formalise l'existence de deux autres nombres entiers naturels "q" et "r" (inclus entre "0" et "b - 1", avec "0" et "b - 1" des valeurs possibles de "r") tels que :
+</p>
+<math>a = b <mtimes> q + r</math>
+<p>
+Ici, le fait que "a = b × q + r" implique que "b × q" est un multiple de "b" inférieur ou égal à "a", et le fait que "r" est strictement inférieur à "b" implique qu'additionner "b" à "b × q" donne un nouveau multiple de "b" égal à "b × (q + 1)" strictement supérieur à "a", étant le plus petit multiple de "b" strictement supérieur à "b × q", et donc que tous les multiples de "b" strictement supérieur à "b × q" sont strictement supérieur à "a" : <span class="important">cela veut donc dire que "b × q" est le plus grand multiple de "b" inférieur ou égal à "a"</span> (et la trichotomie assure qu'il est l'unique plus grand multiple de "b" inférieur ou égal à "a").
+En fait, cette opération vient de l'observation que si un nombre "a" n'est pas divisible par un autre nombre "b", on peut trouver un nombre très proche de "a" étant le plus grand multiple de "b" inférieur ou égal à "a" (et donc, tel qu'il existe un nombre entier naturel "q" tel que ce multiple s'écrit "q × b"), et que le nombre qu'il faut additionner au produit de ce multiple de "b" pour obtenir "a" n'est pas très grand non plus (et même, qu'il est inclus entre "0" et "b - 1", tous deux inclus).
+Dans le cas de "5" et de "2", on peut remarquer que "4" est multiple de "2", qu'il est le plus grand multiple de "2" inférieur ou égal à "5", et qu'il faut additionner "1" à "4" pour obtenir "5" (qui est bien inclus entre "0" et "1", tous deux inclus) : la division euclidienne de "5" et "2" permet donc décrire "5 = 2 × 2 + 1".
+Cependant, <span class="important">cette opération marche aussi si "a" est divisible par "b" : la seule différence est que le reste est nul</span>.
+Par exemple, la division euclidienne de "4" par "2" permet d'écrire : "4 = 2 × 2 + 0".
+Ici, pour des raisons similaires aux raisons évoquées dans la partie de la division, il n'est pas possible de faire une division euclidienne d'un nombre entier naturel "a" par "0".
+Cependant, il est tout à fait possible de faire la division euclidienne de "0" par un nombre entier naturel "a" : le quotient et le reste seront cependant tous les deux nuls.
+On peut le représenter assez simplement : ici, on place "9" points, et l'on va représenter la division euclidienne de "9" par "4", en regroupant en bleu et en vert "2" fois "4" (donnant le plus grand multiple de "4" inférieur à "9" : "8"), ce qui permet de voir que le quotient de cette division euclidienne et "2", et on regarde le nombre d'éléments restants et on les note en rouge, ici "1" élément, permettant de voir que le reste de notre division euclidienne est "1".
+</p>
+<graphic ratio_base>
+<background_color white>
+<base draw=0 width=10 height=10>
+<circle x=0 y=5/2 radius_x=3 radius_y=2/3 border_width=0 color=light_blue>
+<circle x=0 y=0 radius_x=3 radius_y=2/3 border_width=0 color=light_green>
+<circle x=-2 y=-5/2 radius_x=2/3 radius_y=2/3 border_width=0 color=light_red>
+<circle x=0 y=0 radius_x=4 radius_y=4 border_width=6 border_color=black color=transparent>
+
+<circle x=-2 y=5/2 radius=1/4 border_width=0 color=black>
+<circle x=-2/3 y=5/2 radius=1/4 border_width=0 color=black>
+<circle x=2/3 y=5/2 radius=1/4 border_width=0 color=black>
+<circle x=2 y=5/2 radius=1/4 border_width=0 color=black>
+
+<circle x=-2 y=0 radius=1/4 border_width=0 color=black>
+<circle x=-2/3 y=0 radius=1/4 border_width=0 color=black>
+<circle x=2/3 y=0 radius=1/4 border_width=0 color=black>
+<circle x=2 y=0 radius=1/4 border_width=0 color=black>
+
+<circle x=-2 y=-5/2 radius=1/4 border_width=0 color=black>
+
+</graphic>
+<p>
+En plus, on peut être sur qu'un quotient existe, car il existe un nombre qui est multiple de tous les nombres entiers naturels mais aussi inférieur ou égal à tous les nombres entiers naturels : "0".
+Donc, si on ne trouve pas de quotient pour une division euclidienne entre deux nombres, on est sur que "0" en sera un : <span class=important>il existera donc toujours un quotient, quelque soit le couple de nombre utilisé</span>.
+Si un quotient "q" existe, "q × b" est donc un multiple de "b" inférieur ou égal à "a", donc il existe un nombre entier naturel "r" tel que "q × b + r = a".
+Ce nombre est un nombre entier naturel : il est donc forcément supérieur ou égal à "0".
+De plus, on peut prouver qu'il doit forcément être strictement inférieur à "b" : si "q × b + r = a" est bien définit comme mentionné plus haut et que "r"est supérieur ou égal à "b", cela implique qu'il existe "c" tel que "r = b + c", et donc que "q × b + r = b × q + b + c = b × (q + 1) + c = a", ce qui impliquerait que "b × q" n'est pas le plus grand multiple de "b" inférieur ou égal à "a", car "b × (q + 1)" est un multiple de "b" supérieur à "b × q" et inférieur ou égal à "a", ce qui rendrait faux le fait que le produit du quotient et de "b" est le plus grand multiple de "b" inférieur ou égal à "a", que l'on a considéré juste car "q × b + r = a" est bien définit comme mentionné plus haut.
+Ceci est donc absurde : <span class="important">"r" doit forcément être strictement inférieur à "b", et donc être inclus en "0" et "b - 1", tous deux inclus</span>.
+Au final, <span class="important">cette opération peut se définir pour tous les couples composés d'un nombre entier naturel, puis d'un nombre entier naturel non nul</span>.
+De manière plus logique, <span class="important">pour tous couples composés d'un nombre entier naturel, puis d'un nombre entier naturel non nul, le quotient et le reste obtenus par la division euclidienne de ces deux nombres sont tous deux uniques</span> (<a href="demo#natural_number_division_euclidean_unicity">démontré ici</a>).
+</p>
+<math><mforall> (a, b) <min> <mnatural> <mtimes> <mnatural>*, <mexists>! (q, r) <min> <mnatural> <mtimes> [0, b - 1], a = q * b + r</math>
+<p>
+Il existe aussi une opération, nommée modulo, qui associe à chaque couple composé d'un nombre entier naturel et d'un nombre entier naturel non nul leur reste par leur division euclidienne.
+Elle n'a pas vraiment de symbole en mathématiques pure (on note généralement le module de "a" et "b" comme "a mod b"), mais son symbole usuel en informatique et en programmation est le symbole "%".
+Bien que cette division euclidienne puisse sembler secondaire, <span class="important">il existe tout un domaine d'étude des divisions euclidiennes, nommée arithmétique modulaire</span>.
+Elle étudie comment les nombres se comportent via cette division euclidienne.
+Le résultat clé de cette théorie est le suivant : <span class="important">si vous prenez un nombre entier naturel non nul "n", la relation binaire sur les nombres entiers naturels liant deux nombres "a" et "b" si ils ont le même reste après une division euclidienne où le diviseur est "n" est une relation d'équivalence, nommée la relation de congruence modulo "n"</span>.
+La démonstration est très rapide (et repose sur l'unicité du reste dans une division euclidienne) : la réflexitivé est immédiate ("a" a le même reste que "a" dans la division euclidienne par "n"), la symétrie aussi (si "a" a le même reste que "b" dans la division euclidienne par "n", "b" a le même reste que "a" dans la division euclidienne par "n") et la réflexivité aussi (si "a" a le même reste que "b" dans la division euclidienne par "n" et "b" a le même reste que "c" dans la division euclidienne par "n", alors "a" a le même reste que "c" dans la division euclidienne par "n").
+Une façon équivalente de dire et que "a" et "b" sont en relation si la différence entre le maximum entre "a" et "b" et le minimum entre "a" et "b" est un multiple de "n".
+Cette équivalence a le défaut de demander une soustraction (ce qui est la raison de pourquoi on utilise les notions de maximum / minimum : pour que la soustraction soit bien définie), mais l'avantage de ne pas avoir à faire intervenir le quotient et le reste explicitement (sauf pour des démonstrations).
+L'équivalence se vérifie assez simplement par un calcul.
+Si "a" est supérieur (ou égal) à "b", alors le calcul est le suivant (et si "b" est strictement supérieur à "a", alors le calcul est le même, mais on échange "a" et "b") :
+</p>
+<math>a = q <mtimes> n + r <mand> b = s <mtimes> n + r <mequi> a - b = (q <mtimes> n + r) - (s <mtimes> n + r) = q <mtimes> n - s <mtimes> n = (q - s) <mtimes> n</math>
+<p>
+Pour un nombre entier naturel "n" non nul, <span class="important">Si "a" et "b" sont liés, ils sont dit congrus entre eux modulo "n"</span>.
+Ici, on peut donc très facilement voir que tout nombre entier naturel "a" est congrus à son reste par la division euclidienne de "n" modulo "n".
+Pour la notation, en considérant un "n" fixé, on note "a" et "b" autour d'un symbole représentant 3 lignes horizontales les unes sur les autres, puis on note "[n]" pour savoir de quel "n" on parle (ce qui est nécessaire pour savoir de quelle relation on parle).
+</p>
+<math>a <mequiv> b [n] <mequi> n | a - b</math>
+<p>
+On peut citer quelques exemples assez simple :
+</p>
+<math>7 <mequiv> 3 [4]</math></br>
+<math>9 <mequiv> 1 [2]</math></br>
+<math>9 <mequiv> 0 [3]</math>
+<p>
+Cette relation a énormément de propriétés qui la rend intéressante.
+Par exemple, <span class="important">pour tous nombres entiers naturels "a", "b", "c" et "d", si "a" est congrus à "b" modulo "n" et "c" est congrus à "d" modulo "n", alors "a + b" est congrus à "b + c" modulo "n"</span>.
+À fortiori, si on connait les restes de "a" et "c", alors leur somme est congru à la somme des restes de "a" et "c" (étant généralement des bien plus petits nombres, plus simples à calculer).
+Cette propriété est très pratique pour simplifier des calculs.
+Tout cela se démontre avec de simples calculs :
+</p>
+<math>a = q <mtimes> n + r <mand> b = s <mtimes> n + r <mand> c = t <mtimes> n + r' <mand> d = u <mtimes> n + r'</math></br>
+<math><mimp></math></br>
+<math>a + c = (q <mtimes> n + r) + (t <mtimes> n + r') = (q <mtimes> n + t <mtimes> n) + (r + r') = (q + t) <mtimes> n + (r + r')</math></br>
+<math>b + d = (s <mtimes> n + r) + (u <mtimes> n + r') = (s <mtimes> n + u <mtimes> n) + (r + r') = (s + u) <mtimes> n + (r + r')</math></br>
+<math><mimp> max(a + c, b + d) - min(a + c, b + d) = (max(q + t, s + u) <mtimes> n + (r + r')) - (min(q + t, s + u) <mtimes> n + (r + r')) = (max(q + t, s + u) - min(q + t, s + u)) <mtimes> n</math></br>
+<math><mimp> n | max(a + c, b + d) - min(a + c, b + d)</math></br>
+<math><mimp> a + c <mequiv> b + d [n]</math>
+<p>
+On peut prendre un exemple simple :
+</p>
+<math>9 <mequiv> 1 [4]</math></br>
+<math>7 <mequiv> 3 [4]</math></br>
+<math>9 + 7 <mequiv> 1 + 3 <mequiv> 4 <mequiv> 0 [4]</math>
+<p>
+C'est exactement la même chose pour la multiplication.
+En effet, <span class="important">pour tous nombres entiers naturels "a", "b", "c" et "d", si "a" est congrus à "b" modulo "n" et "c" est congrus à "d" modulo "n", alors "a × b" est congrus à "b × c" modulo "n"</span>.
+À fortiori, si on connait les restes de "a" et "c", alors leur produit est congru au produit des restes de "a" et "c" (étant généralement des bien plus petits nombres, plus simples à calculer).
+Tout cela se démontre avec de simples calculs :
+</p>
+<math>a = q <mtimes> n + r <mand> b = s <mtimes> n + r <mand> c = t <mtimes> n + r' <mand> d = u <mtimes> n + r'</math></br>
+<math><mimp></math></br>
+<math>a + c = (q <mtimes> n + r) <mtimes> (t <mtimes> n + r') = (q <mtimes> n) <mtimes> (t <mtimes> n + r') + r <mtimes> (t <mtimes> n + r') = (q <mtimes> n) <mtimes> (t <mtimes> n) + (q <mtimes> n) <mtimes> r' + r <mtimes> (t <mtimes> n + r') + r <mtimes> r' = ((q <mtimes> n) <mtimes> t + q <mtimes> r' + r <mtimes> t) <mtimes> n + r <mtimes> r'</math></br>
+<math>b + d = (s <mtimes> n + r) <mtimes> (u <mtimes> n + r') = (s <mtimes> n) <mtimes> (u <mtimes> n + r') + r <mtimes> (u <mtimes> n + r') = (s <mtimes> n) <mtimes> (u <mtimes> n) + (s <mtimes> n) <mtimes> r' + r <mtimes> (u <mtimes> n + r') + r <mtimes> r' = ((s <mtimes> n) <mtimes> t + s <mtimes> r' + r <mtimes> t) <mtimes> n + r <mtimes> r'</math></br>
+<math><mimp> <mexists> v <min> <mnatural>, max(a <mtimes> c, b <mtimes> d) - min(a <mtimes> c, b <mtimes> d) = ... = v <mtimes> n</math></br>
+<math><mimp> n | max(a <mtimes> c, b <mtimes> d) - min(a <mtimes> c, b <mtimes> d)</math></br>
+<math><mimp> a <mtimes> c <mequiv> b <mtimes> d [n]</math>
+<p>
+On peut prendre un exemple simple :
+</p>
+<math>9 <mequiv> 2 [7]</math></br>
+<math>8 <mequiv> 1 [7]</math></br>
+<math>9 <mtimes> 7 <mequiv> 2 <mtimes> 1 <mequiv> 2 [7]</math>
+<p>
+Bien qu'elle puisse paraître abstraite, <span class="important">cette relation est très présente dans la vraie vie</span>.
+Par exemple, le calcul des heures se faire par une congruence modulo "24" (si vous voulez savoir quelle heure il sera dans 247 heures, vous prenez votre heure actuelle, y additionnez "247", et prenez le reste modulo "24").
+Nous la retrouverons beaucoup dans la suite de tout ça, dans des résultats parfois très importants en mathématiques.
 </p>
 
 

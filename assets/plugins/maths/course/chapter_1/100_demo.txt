@@ -1240,6 +1240,33 @@ En procédant de l'exacte même manière, on peut aussi prouver la distributivit
 </p>
 <math><mforall>a, b, c <min> <mnatural>, (b + c) <mtimes> a = b <mtimes> a + c <mtimes> a</math>
 
+<h4 id="natural_number_division_euclidean_unicity">1.2.2.1 : Uncitité du quotient et du reste d'une division euclidienne</h4>
+<p>
+Démontrons que, pour tout couple "(a, b)" avec "a" un nombre entier naturel et "b" un nombre entier naturel non nul, le quotient et le reste sont uniques.
+Considérons "q" un quotient et "r" un reste de la division euclidienne de "a" et de "b".
+</p>
+<math>a = q <mtimes> b + r</math>
+<p>
+Posons "q'" et "r'" quelconques tel que "q'" est aussi un quotient et "r'" est aussi un reste de cette division euclidienne :
+</p>
+<math>a = q' <mtimes> b + r'</math>
+<p>
+Nous savons ici que "q' × b" est le plus grand multiple de "b" inférieur ou égal à "a", comme "q × b".
+Comme "b" est non nul, par régularité de la multiplication.
+</p>
+<math>q' <mtimes> b = q <mtimes> b <mequi> q' = q</math>
+<p>
+Donc, "q' = q".
+On peut donc dire que "q' × b + r' = q × b + r'".
+Or, "q' × b + r' = a", donc "q × b + r' = a".
+Comme "q × b + r = a", on peut déduire par régularité de l'addition :
+</p>
+<math>q × b + r' = q × b + r <mequi> r' = r</math>
+<p>
+Donc, si des valeurs quelconques "q'" et "r'" sont le quotient et le reste de la division euclidienne de "a" par "b", ils sont forcément égaux à "q" et "r".
+Donc, "q" et "r" sont les uniques valeurs tels que "a = q × b + r".
+</p>
+<math><mforall> (a, b) <min> <mnatural> <mtimes> <mnatural>*, <mexists>! (q, r) <min> <mnatural> <mtimes> [0, b - 1], a = q * b + r</math>
 
 
 
