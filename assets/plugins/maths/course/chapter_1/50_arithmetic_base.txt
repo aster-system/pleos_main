@@ -742,6 +742,16 @@ Par définition de la multiplication, on peut déduire que l'ensemble des multip
 <math><mforall> b <min> <mnatural>, b <mnatural> = {x <min> <mnatural>, <mexists> c <min> <mnatural>, b <mtimes> c = x}</math></br>
 <math>3<mnatural> = {0, 3, 6, 9, ...}</math>
 <p>
+Il est possible d'utiliser ce concept de "multiple" pour créer une nouvelle opération entre deux nombres : le plus petit commun multiple.
+<span class="important"><definition name="natural_number-lcm"></span>.
+Il n'y a pas de symbole pour cette opération, mais pour deux nombres entiers naturels non nuls "a" et "b", leur plus petit commun multiple se note généralement "PPCM(a, b)".
+Ici, le plus petit commun multiple de "2" et de "3" est "6", multiple de "2" et "3" et plus petit nombre multiple de ces deux nombres.
+On peut être sur qu'il existe toujours (si on en trouve pas, on peut voir qu'il existe au moins un multiple de "a" et de "b" en même temps : "a × b", qui est le "PPCM" si il n'en existe pas de plus petit), et qu'il est unique (par le principe de trichotomie, il n'y en a qu'un seul "plus petit" que les autres).
+Dans certains contextes, il est possible d'élargir cette opération a plus de "2" nombres si nécessaire.
+</p>
+<math><mforall> a, b <min> <mnatural>*, PPCM(a, b) = min({m <min> <mnatural>*, a | m <mand> b | m})</math></br>
+<math>PPCM(2, 3) = 6</math>
+<p>
 Ce concept de multiple permet d'en introduire un nouveau : les nombres pairs.
 <span class="important"><definition name="natural_number-parity"></span>.
 Si un nombre n'est pas un un multiple de "2", il est dit impair.
@@ -832,6 +842,18 @@ L'une des grosses questions par rapport aux nombres premiers est de savoir si il
 Encore aujourd'hui, nous ne sommes pas sur de la réponse, ce qui rend les nombres premiers assez imprévisibles.
 <span class="important">C'est pour cela que beaucoup de résultats ouverts concernent les nombres premiers : mêmes les mathématiques modernes n'ont pas tout découvert à leur sujet</span>.
 </p>
+<p>
+Comme nous avons utilisé le concept de multiple pour créer une opération entre nombres entiers naturels (le plus petit commun multiplication), on peut utiliser le diviseur pour créer une opération similaire : le plus grand commun diviseur.
+<span class="important"><definition name="natural_number-gcd"></span>.
+Il n'y a pas de symbole pour cette opération, mais pour deux nombres entiers naturels non nuls "a" et "b", leur plus grand commun diviseur se note généralement "PGCD(a, b)".
+Ici, le plus grand commun diviseur de "6" et de "9" est "3", sui divise "6" et "9" et est le plus grand nombre qui divise ces deux nombres.
+On peut être sur qu'il existe toujours (si on en trouve pas, on peut voir qu'il existe au moins un diviseur de "a" et de "b" en même temps : "1", qui est le "PGCD" si il n'en existe pas de plus grand), et qu'il est unique (par le principe de trichotomie, il n'y en a qu'un seul "plus grand" que les autres).
+D'ailleurs, <span class="important">si le "PGCD" de "a" et de "b" est égal à "1" (et donc, qu'il n'existe pas de nombre plus complexe qui les divise tous les deux en même temps), ils sont dits premier entre eux</span>.
+C'est par exemple le cas de "4" et "9" : ils n'ont pas de diviseur commun autre que "1" (bien ques les deux soient divisibles par des nombres différents de "1").
+Dans certains contextes, il est possible d'élargir cette opération a plus de "2" nombres si nécessaire.
+</p>
+<math><mforall> a, b <min> <mnatural>*, PGCD(a, b) = max({m <min> <mnatural>*, m | a <mand> m | b})</math></br>
+<math>PGCD(6, 9) = 3</math>
 
 <p>
 Bien que la division entre certains nombre (comme "5" et "2") n'est pas défini, il est possible de créer une opération très proche de la division qui est toujours définie : la division euclidienne.
